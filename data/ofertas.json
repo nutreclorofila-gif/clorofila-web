@@ -76,7 +76,9 @@
         "hora_inicio": "19:00",
         "hora_fin": "22:30",
         "venta_desde": "2026-10-14",
-        "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-8062"
+        "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-8062",
+        "estado": "agotado",
+        "_leeme_estado": "25/11: Leo pasó esa noche al viernes 4/12; en Tikzet el 27/11 figura agotado (aviso de la secretaria)."
       },
       {
         "iso": "2026-12-04",
