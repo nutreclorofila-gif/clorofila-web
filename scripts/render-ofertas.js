@@ -2049,8 +2049,21 @@ for (const archivo of archivos) {
           const w = datos.talleres['pastas-sin-gluten'];
           if (w.estado === 'sin-fecha' || !w.fecha_iso) {
             // Igual que el tapeo: el evento pospuesto conserva su fecha.
-            delete nodo.offers;
             nodo.eventStatus = 'https://schema.org/EventPostponed';
+            /* Sin offers, Search Console marca «Falta el campo offers» (aviso
+               del 26/11). Se declara el precio con disponibilidad «sin stock»:
+               es lo cierto mientras no hay una fecha a la venta. */
+            if (w.precio_num) {
+              nodo.offers = {
+                '@type': 'Offer',
+                url: 'https://clorofila.uy/pastas',
+                priceCurrency: 'UYU',
+                price: String(w.precio_num),
+                availability: 'https://schema.org/OutOfStock'
+              };
+            } else {
+              delete nodo.offers;
+            }
           } else {
             nodo.startDate = w.fecha_iso + 'T' + w.hora_inicio + ':00-03:00';
             nodo.endDate = w.fecha_iso + 'T' + w.hora_fin + ':00-03:00';
