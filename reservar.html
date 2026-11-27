@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es-UY">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Marca que el JS corre. Sin esto, el menú del celular y las respuestas de
+     las preguntas quedan invisibles: las abre y cierra pagina.js. Va inline y
+     arriba de todo para que la clase llegue antes del primer pintado. -->
+<script>document.documentElement.className+=' js'</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#0E1A13">
+<title>Pago por transferencia — Clorofila</title>
+<meta name="description" content="Datos para transferir y formulario para mandar el comprobante de una seña o una inscripción en Clorofila.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://clorofila.uy/reservar">
+<meta property="og:title" content="Pago por transferencia — Clorofila">
+<meta property="og:description" content="Datos para transferir y formulario para mandar el comprobante de una seña o una inscripción en Clorofila.">
+<meta property="og:image" content="https://clorofila.uy/og/og-home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="El grupo cocinando alrededor de la mesa larga de Clorofila">
+<meta name="twitter:image:alt" content="El grupo cocinando alrededor de la mesa larga de Clorofila">
+<meta property="og:locale" content="es_UY">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://clorofila.uy/og/og-home.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
+<link rel="stylesheet" href="base.css?v=74">
+<style>
+/* /reservar (27/11, pedido de Leo): una sola dirección para pagar una seña o
+   una inscripción por transferencia y mandar el comprobante. No está en el
+   menú ni en el sitemap: se manda por WhatsApp o por mail. */
+.pago{max-width:640px;margin-inline:auto;padding-block:clamp(2.5rem,5vw,4rem) clamp(3rem,6vw,5rem)}
+.pago h1{font-size:var(--th-pagina);margin-bottom:.8rem}
+.pago .bajada{color:var(--cal-med);font-size:var(--t-cuerpo);margin-bottom:2rem}
+.pago h2{font-size:var(--th-sub);margin-block:2.5rem 1rem}
+.pago .comanda{margin-bottom:1rem}
+.copiar{margin-left:.6rem;font:inherit;font-size:var(--t-nota);color:var(--miel);background:none;border:1px solid var(--linea);border-radius:var(--r-sm,6px);padding:.15rem .55rem;cursor:pointer}
+.copiar:focus-visible{outline:2px solid var(--miel);outline-offset:2px}
+.form-pago{display:grid;gap:1.1rem}
+.form-pago label{display:grid;gap:.4rem;font-size:var(--t-chico);color:var(--cal)}
+.form-pago input{font:inherit;font-size:var(--t-cuerpo);color:var(--cal);background:transparent;border:1px solid var(--linea);border-radius:var(--r-sm,6px);padding:.7rem .8rem;min-height:44px;width:100%}
+.form-pago input:focus-visible{outline:2px solid var(--miel);outline-offset:2px}
+.form-pago input[type=file]{padding:.55rem .6rem}
+.form-pago .ayuda{font-size:var(--t-nota);color:var(--cal-baja)}
+.form-pago .btn{justify-self:start;margin-top:.4rem}
+@media (max-width:640px){.form-pago .btn{justify-self:stretch;justify-content:center}}
+.trampa{position:absolute;left:-9999px}
+.dudas{margin-top:2rem;font-size:var(--t-chico);color:var(--cal-baja)}
+.tilde{width:56px;height:56px;border-radius:50%;border:1px solid rgba(143,192,138,.45);background:rgba(143,192,138,.1);color:var(--brote);display:flex;align-items:center;justify-content:center;font-size:var(--t-mayor);margin-bottom:1.2rem}
+</style>
+<!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
+<script src="consent.js?v=20261008" defer></script>
+</head>
+<body data-producto="reservar" data-sin-vista>
+<a href="#principal" class="saltar">Ir al contenido principal</a>
+<div class="cookie-banner" id="cookie-banner" role="status" aria-label="Aviso de cookies">
+  <p>Mantené la mejor experiencia para tu navegador. <a href="/privacidad">Cookies</a></p>
+  <div class="cookie-banner-actions">
+    <button type="button" id="cookie-decline">Rechazar</button>
+    <button type="button" id="cookie-accept">Aceptar</button>
+  </div>
+</div>
+
+<nav class="nav" id="nav" aria-label="Principal">
+  <div class="nav-caja">
+    <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
+    <button type="button" class="cerrar-menu" id="cerrar-menu" aria-label="Cerrar menú">✕</button>
+    <ul class="nav-links" id="nav-links">
+      <li class="solo-menu"><a href="/">Inicio</a></li>
+      <li><a href="/curso">Curso</a></li>
+      <li><a href="/talleres">Talleres</a></li>
+      <li><a data-set="href=menu_experiencias" href="/tapeo">Experiencias</a></li>
+      <li><a href="/grupos">Grupos</a></li>
+      <li><a href="/team-building">Empresas</a></li>
+      <li class="nav-sec nav-corte"><a href="/articulos">Artículos</a></li>
+      <li class="nav-sec"><a href="/sobre">Sobre Clorofila</a></li>
+      <li class="nav-sec"><a href="/gift-card">Regalar</a></li>
+      <li class="nav-sec"><a href="/contacto">Contacto</a></li>
+      <li><a href="/curso" class="nav-cta">Ver el curso</a></li>
+    </ul>
+    <button class="hamburguesa" id="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
+  </div>
+</nav>
+
+<main id="principal">
+<div class="env pago">
+
+  <h1>Pagá tu seña o tu inscripción.</h1>
+  <p class="bajada">Para confirmar tu lugar, hacé la transferencia y mandanos el comprobante acá abajo.</p>
+
+  <!-- DATOS DE LA CUENTA: LOS COMPLETA LEO. No publicar mientras quede
+       «COMPLETAR» en este bloque. Los números van tal cual los pase Leo. -->
+  <h2>Datos para transferir.</h2>
+  <div class="comanda" data-falta-leo>
+    <div class="comanda-cabeza"><span class="comanda-titulo">BROU</span><span class="comanda-estado">Caja de ahorro en pesos</span></div>
+    <ul class="comanda-datos">
+      <li><strong>Cuenta</strong><span><span data-copiable>COMPLETAR: número de cuenta</span></span></li>
+      <li><strong>Titular</strong><span>COMPLETAR: titular de la cuenta</span></li>
+    </ul>
+  </div>
+  <div class="comanda" data-falta-leo>
+    <div class="comanda-cabeza"><span class="comanda-titulo">Abitab o RedPagos</span><span class="comanda-estado">Depósito en efectivo</span></div>
+    <ul class="comanda-datos">
+      <li><strong>Cuenta</strong><span><span data-copiable>COMPLETAR: cuenta para Abitab o RedPagos</span></span></li>
+      <li><strong>A nombre de</strong><span>COMPLETAR: titular</span></li>
+    </ul>
+  </div>
+
+  <h2>Mandanos el comprobante.</h2>
+  <form class="form-pago" name="reservar" method="POST" action="/reservar-enviado" data-netlify="true" netlify-honeypot="sitio" enctype="multipart/form-data">
+    <input type="hidden" name="form-name" value="reservar">
+    <p class="trampa" aria-hidden="true"><label>No completes este campo <input type="text" name="sitio" tabindex="-1" autocomplete="off"></label></p>
+    <label>Nombre y apellido
+      <input type="text" name="nombre" required autocomplete="name">
+    </label>
+    <label>Teléfono o mail
+      <input type="text" name="contacto" required autocomplete="tel">
+    </label>
+    <label>Actividad y fecha
+      <input type="text" name="actividad" required>
+      <span class="ayuda">Por ejemplo: tapeo del viernes 4 de diciembre, o curso de febrero.</span>
+    </label>
+    <label>Monto que transferiste
+      <input type="text" name="monto" required inputmode="numeric">
+    </label>
+    <label>Comprobante
+      <input type="file" name="comprobante" required accept="image/*,application/pdf">
+      <span class="ayuda">Una foto o una captura de la transferencia, o el PDF del banco.</span>
+    </label>
+    <button type="submit" class="btn btn-primario" data-producto="reservar">Enviar el comprobante</button>
+  </form>
+
+  <p class="dudas">¿Alguna duda? Escribinos al <a href="https://wa.me/59894064148" target="_blank" rel="noopener noreferrer" class="enlace-vivo">094 064 148</a> o a <a href="mailto:nutreclorofila@gmail.com" class="enlace-vivo">nutreclorofila@gmail.com</a>.</p>
+
+</div>
+</main>
+
+<footer class="pie">
+  <div class="pie-caja">
+    <div class="pie-marca">
+      <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
+      <p class="pie-lema">Cocinamos y comemos de manera creativa, energética y nutritiva.</p>
+      <p class="dato" style="color:var(--cal-baja);text-transform:none;letter-spacing:.02em"><a href="/contacto">Maldonado 1976 esq. Blanes, Parque Rodó, Montevideo</a></p>
+    </div>
+    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Todos los talleres</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
+            <li><a href="/tapeo">Cena y Taller de Tapeo</a></li><li><a href="/gift-card">Gift card</a></li><li><a href="/grupos">Experiencia gastronómica para grupos</a></li><li><a href="/team-building">Team building para empresas</a></li></ul></div>
+    <div><h2>Clorofila</h2><ul><li><a href="/leonardo">Leonardo Lemes</a></li><li><a href="/sobre">Sobre Clorofila</a></li><li><a href="/articulos">Artículos</a></li><li><a href="/servicios">Eventos y consultoría</a></li></ul></div>
+    <div><h2>Contacto</h2><ul><li><a href="https://wa.me/59894064148" target="_blank" rel="noopener noreferrer">094 064 148</a></li><li><a href="mailto:nutreclorofila@gmail.com">nutreclorofila@gmail.com</a></li><li><a href="https://instagram.com/clorofilaclases" target="_blank" rel="noopener noreferrer">@clorofilaclases</a></li></ul></div>
+  </div>
+  <p class="pie-fin">© 2026 Clorofila · Montevideo, Uruguay · <a href="/privacidad">Privacidad y cookies</a></p>
+</footer>
+
+
+<script src="track.js?v=20261015" defer></script>
+<script src="pagina.js?v=39" defer></script>
+<script>
+// Botón «Copiar» al lado de cada número de cuenta: en el celular, copiar a mano
+// un número largo es donde más errores hay. Sin portapapeles, no aparece.
+(function () {
+  if (!navigator.clipboard) return;
+  document.querySelectorAll('[data-copiable]').forEach(function (el) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'copiar'; b.textContent = 'Copiar';
+    b.addEventListener('click', function () {
+      navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+        b.textContent = 'Copiado';
+        setTimeout(function () { b.textContent = 'Copiar'; }, 2000);
+      });
+    });
+    el.after(b);
+  });
+})();
+</script>
+</body>
+</html>
