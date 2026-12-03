@@ -76,16 +76,9 @@
         "hora_inicio": "19:00",
         "hora_fin": "22:30",
         "venta_desde": "2026-10-14",
-        "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-8062"
-      },
-      {
-        "iso": "2026-12-04",
-        "texto": "viernes 4 de diciembre",
-        "hora_inicio": "19:00",
-        "hora_fin": "22:30",
-        "venta_desde": "2026-11-19",
-        "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-6062",
-        "_leeme": "21/11: Leo la pasó del viernes 11/12 al viernes 4/12 (aviso de Inscripciones; el 11/12 está de vacaciones, del 10/12 al mediodía al 13/12). Mismo evento de Tikzet, sin compras al cambiarla. 12 lugares, $2.600."
+        "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-8062",
+        "estado": "agotado",
+        "_leeme_estado": "25/11: Leo pasó esa noche al viernes 4/12; en Tikzet el 27/11 figura agotado (aviso de la secretaria)."
       },
       {
         "iso": "2026-12-18",
@@ -94,7 +87,7 @@
         "hora_fin": "22:30",
         "venta_desde": "2026-11-21",
         "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-4e08",
-        "_leeme": "21/11: Leo decidió tener dos fechas en diciembre, el 4 y el 18 (aviso de Inscripciones). Evento de Tikzet 7daaeca1. 12 lugares, $2.600."
+        "_leeme": "3/12: el viernes 4/12 se canceló y los anotados pasaron a esta fecha (Leo: «Ok pasalo para el 18/12», aviso de Inscripciones). Evento de Tikzet 7daaeca1. 12 lugares, $2.600."
       }
     ],
     "_leeme_mas_fechas": "mas_fechas: las fechas que vienen después de la segunda, en orden. Cuando pasa una fecha, la siguiente se corre sola (en el build y en el navegador, con estados.json). Sin link de Tikzet («link»: null), el botón de esa fecha lleva a WhatsApp."
@@ -211,16 +204,17 @@
       "nombre_corto": "Pastas sin gluten",
       "linea_corta": "Amasás, estirás y armás cada forma vos.",
       "estado": "abierto",
-      "fecha_iso": "2026-11-07",
-      "fecha_texto": "sábado 7 de noviembre",
+      "fecha_iso": "2026-12-19",
+      "fecha_texto": "sábado 19 de diciembre",
       "hora": "15:00 a 18:30 h",
       "hora_inicio": "15:00",
       "hora_fin": "18:30",
       "precio": "$2.700",
       "precio_num": "2700",
-      "venta_desde": "2026-10-14",
+      "venta_desde": "2026-12-03",
       "cupos_total": 12,
-      "link_compra": "https://www.tikzet.com/events/taller-de-pastas-sin-gluten-12c3"
+      "link_compra": "https://www.tikzet.com/events/taller-de-pastas-sin-gluten-b69f",
+      "_leeme_estado": "3/12: fecha nueva, sábado 19/12 de 15 a 18:30 (dato de Inscripciones, Tikzet 3/12: 12 de 12 libres)."
     },
     "alfajores": {
       "nombre": "Alfajores sin gluten",

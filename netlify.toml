@@ -535,3 +535,15 @@
   from = "/empresas"
   to   = "/team-building"
   status = 301
+
+# /eventos-y-consultoria era una dirección vieja y Google la sigue mostrando 2.ª
+# para «team building gastronómico montevideo» (26/11, optimizando Google)
+[[redirects]]
+  from = "/eventos-y-consultoria"
+  to   = "/team-building"
+  status = 301
+
+[[redirects]]
+  from = "/eventos-y-consultoria.html"
+  to   = "/team-building"
+  status = 301
