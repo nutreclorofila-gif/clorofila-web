@@ -74,6 +74,21 @@
 .llevar li{border-top:1px solid var(--linea);padding-block:.7rem;font-size:var(--t-chico);color:var(--cal-med);display:flex;gap:.8rem}
 .llevar li::before{content:"—";color:var(--brote);flex-shrink:0}
 .dudas{margin-top:1.5rem;font-size:var(--t-chico);color:var(--cal-baja)}
+/* Datos para transferir la gift card: copiados de /gift-card (3/12). */
+.medios{margin-top:1.25rem;border-top:1px solid var(--linea)}
+.medio{padding-block:1rem;border-bottom:1px solid var(--linea)}
+.medio:last-child{border-bottom:0;padding-bottom:0}
+.medio h4{font-family:var(--texto);font-size:var(--t-cuerpo);font-weight:600;letter-spacing:0;color:var(--cal)}
+.medio p{margin-top:.3rem;color:var(--cal-med);font-size:var(--t-chico)}
+.medio .enlace-vivo{display:inline;padding-block:0}
+.cuenta{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .9rem}
+.numero{font-variant-numeric:tabular-nums;font-size:var(--t-bajada);letter-spacing:.02em;color:var(--cal);font-weight:500}
+.copiar{min-height:40px;padding:.35rem .9rem;border:1.5px solid var(--linea-fuerte);border-radius:999px;font-family:var(--texto);font-size:var(--t-nota);color:var(--cal);background:none;cursor:pointer;transition:border-color .2s,background-color .2s}
+.copiar:hover{border-color:var(--cal)}
+.copiar[data-copiado]{border-color:var(--brote);color:var(--brote)}
+html:not(.js) .copiar{display:none}
+.gc-transferencia{margin-top:1.5rem}
+.gc-transferencia[hidden],[data-gc-monto][hidden]{display:none}
 </style>
 <!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
 <script src="consent.js?v=20261008" defer></script>
@@ -162,7 +177,31 @@
   <div data-para="gift-card">
     <div class="comanda">
       <div class="comanda-cabeza"><span class="comanda-titulo">Tu pedido</span><span class="comanda-estado">Gift card</span></div>
-      <ul class="comanda-datos"><li><strong>Vale por</strong><span>La actividad o el monto que elegiste</span></li><li><strong>Validez</strong><span>Un año desde la compra</span></li></ul>
+      <ul class="comanda-datos"><li data-gc-monto hidden><strong>Valor</strong><span data-gc-monto-texto></span></li><li><strong>Vale por</strong><span>La actividad o el monto que elegiste</span></li><li><strong>Validez</strong><span>Un año desde la compra</span></li></ul>
+    </div>
+    <!-- ?p=gift-card&forma=transferencia&monto=2600 (3/12, pedido de «Ordenar»):
+         el Tally obrgK5 pregunta cómo paga y, si es por transferencia, manda acá.
+         Los datos de la cuenta se copian de /gift-card, nunca se tipean.
+         Textos nuevos pendientes del ok de Leo: «Valor», «Pagás por transferencia.»,
+         la frase del comprobante y el botón «Mandar el comprobante». -->
+    <div class="gc-transferencia" data-gc-transferencia hidden>
+      <h2>Pagás por transferencia.</h2>
+      <div class="medios">
+          <div class="medio">
+            <h4>Transferencia al BROU</h4>
+            <p>Caja de ahorro en pesos, a nombre de Leonardo Lemes.</p>
+            <p class="cuenta"><span class="numero">001056536-00001</span> <button type="button" class="copiar" data-copiar="001056536-00001" aria-label="Copiar el número de cuenta del BROU">Copiar</button></p>
+          </div>
+          <div class="medio">
+            <h4>Abitab o RedPagos</h4>
+            <p>Depositás en la misma cuenta del BROU, con su número en el formato anterior.</p>
+            <p class="cuenta"><span class="numero">197-0351645</span> <button type="button" class="copiar" data-copiar="197-0351645" aria-label="Copiar el número de cuenta para Abitab o RedPagos">Copiar</button></p>
+          </div>
+      </div>
+      <p>Mandanos el comprobante por WhatsApp o respondiendo el mail que te llegó.</p>
+      <div class="acciones">
+        <a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20te%20mando%20el%20comprobante%20de%20la%20gift%20card." target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-producto="gift-card">Mandar el comprobante</a>
+      </div>
     </div>
     <div class="acciones">
       <a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20compr%C3%A9%20una%20gift%20card%20y%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" class="btn btn-linea" data-producto="gift-card">Tengo una pregunta</a>
@@ -262,6 +301,22 @@
     document.querySelectorAll(elegido === 'curso' ? 'ol[data-solo-reserva]' : '[data-solo-reserva]').forEach(function (el) { el.remove(); });
   }
   var bloque = document.querySelector('[data-para="' + elegido + '"]');
+  /* Gift card por transferencia: muestra el valor y los datos de la cuenta.
+     El monto llega del formulario como entero (2600). Si falta o es raro, la
+     página anda igual, sin la cifra. */
+  if (elegido === 'gift-card') {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('forma') === 'transferencia') {
+      var tr = document.querySelector('[data-gc-transferencia]');
+      if (tr) tr.hidden = false;
+      var m = qs.get('monto');
+      if (m && /^\d{3,6}$/.test(m) && Number(m) >= 100) {
+        var fila = document.querySelector('[data-gc-monto]');
+        fila.querySelector('[data-gc-monto-texto]').textContent = '$' + m.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        fila.hidden = false;
+      }
+    }
+  }
   if (bloque) bloque.classList.add('activo');
   document.body.setAttribute('data-producto', elegido === 'canje' ? 'gift-card-canje' : elegido);
   // Si esa propuesta no tiene fecha cargada, no ofrecemos agregarla al calendario.
@@ -314,6 +369,38 @@
   else window.addEventListener('analytics:listo', medirGA);
   if (window.__metaAvisado) medirMeta();
   else window.addEventListener('meta:listo', medirMeta);
+})();
+</script>
+<script>
+/* Copiar el número de cuenta: en el celular, seleccionar un número largo
+   para pegarlo en la app del banco es donde más se equivoca la gente. */
+(function(){
+  document.querySelectorAll('.copiar').forEach(function(b){
+    /* Si el navegador no deja copiar (permiso negado, página sin https), el
+       número queda seleccionado para copiarlo a mano: el botón nunca queda
+       mudo. */
+    function seleccionar(){
+      var n=b.parentNode.querySelector('.numero'),r=document.createRange();
+      r.selectNodeContents(n);
+      var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+      // Segundo intento, el método viejo: anda en navegadores que niegan
+      // el portapapeles moderno. Si tampoco, el número queda seleccionado.
+      var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      if(ok){listo();return;}
+      b.textContent='Seleccionado';
+    }
+    function listo(){
+      b.setAttribute('data-copiado','');
+      b.textContent='Copiado';
+    }
+    b.addEventListener('click',function(){
+      var p=navigator.clipboard?navigator.clipboard.writeText(b.getAttribute('data-copiar')):Promise.reject();
+      p.then(listo,seleccionar).then(function(){
+        setTimeout(function(){b.removeAttribute('data-copiado');b.textContent='Copiar';},2500);
+      });
+    });
+  });
 })();
 </script>
 </body>
