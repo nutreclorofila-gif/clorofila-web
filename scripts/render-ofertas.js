@@ -2088,6 +2088,30 @@ for (const archivo of archivos) {
           tocado = true;
         }
 
+        /* Gift card (3/12, «que las gift cards se vendan cuando busquen en la
+           web»): una oferta por cada actividad que se puede regalar, con el
+           mismo precio que la propuesta. Siempre a la venta: no depende de que
+           haya fecha, porque quien la recibe elige la fecha dentro del año. */
+        if (nodo['@id'] === 'https://clorofila.uy/gift-card#producto') {
+          const pastasG = datos.talleres['pastas-sin-gluten'] || {};
+          const ofertasG = [
+            ['Gift card: Cena y Taller de Tapeo', datos.tapeo.precio_num],
+            ['Gift card: Taller de Pastas sin gluten', pastasG.precio_num],
+            ['Gift card: curso de cocina, pago total', String(datos.curso.precio_total || '').replace(/\D/g, '')]
+          ].filter(function (o) { return o[1]; }).map(function (o) {
+            return {
+              '@type': 'Offer',
+              name: o[0],
+              url: 'https://clorofila.uy/gift-card',
+              priceCurrency: 'UYU',
+              price: String(o[1]),
+              availability: 'https://schema.org/InStock'
+            };
+          });
+          if (ofertasG.length) nodo.offers = ofertasG; else delete nodo.offers;
+          tocado = true;
+        }
+
         Object.keys(nodo).forEach(function (k) { recorrer(nodo[k]); });
       })(ld);
 
