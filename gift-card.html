@@ -55,6 +55,7 @@
 .valores-foto img{width:100%;height:100%;object-fit:cover}
 .afiche{position:relative;z-index:2;margin:-3rem .25rem 0;background:#E1E4DB;color:var(--tinta);border-radius:6px;padding:2rem 1.5rem;transform:rotate(-1.2deg);box-shadow:0 1px 2px rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.35)}
 .afiche h2{color:var(--tinta)}
+.afiche h3{color:var(--tinta);font-size:var(--t-chico);font-weight:600;margin:1.1rem 0 .2rem;scroll-margin-top:6rem}
 .carta{margin-top:1.25rem}
 .carta li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:1rem;font-family:var(--display);font-size-adjust:var(--display-ajuste);font-weight:600;font-size:clamp(1.1rem,1rem + .6vw,1.35rem);line-height:1.25;letter-spacing:-.01em;color:var(--tinta);padding-block:.75rem;border-top:1px dashed rgba(14,26,19,.3)}
 .carta a{color:var(--tinta);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:rgba(14,26,19,.35)}
@@ -142,7 +143,7 @@ html:not(.js) .copiar{display:none}
     <span class="senal"><span lang="en">Gift card</span> de Clorofila</span>
     <h1>Podés regalar una clase de cocina en Clorofila.</h1>
     <p class="bajada">Elegís la actividad o el monto, pagás y completás un formulario. Cuando confirmamos el pago, te mandamos por mail la tarjeta con el código.</p>
-    <p class="hero-regalar"><a href="#como-se-compra" class="btn btn-primario" data-producto="gift-card">Regalar una gift card</a></p>
+    <p class="hero-regalar"><a href="#regalar-taller" class="btn btn-primario" data-producto="gift-card">Regalar un taller</a> <a href="#regalar-monto" class="btn btn-linea" data-producto="gift-card">Regalar un monto</a></p>
     <p class="hero-canje">¿Te regalaron una? <a data-set="href=regalo.canje_href" href="https://tally.so/r/LZAVVl" target="_blank" rel="noopener noreferrer" class="btn btn-linea" data-producto="gift-card-canje"><!--o:regalo.canje_boton-->Usar mi gift card<!--/o--></a></p>
   </div>
 </header>
@@ -152,9 +153,13 @@ html:not(.js) .copiar{display:none}
     <figure class="valores-foto"><picture><source srcset="img-tapeo-mesa-700.webp 700w, img-tapeo-mesa.webp 1200w" sizes="(max-width: 899px) 100vw, 60vw" type="image/webp"><img src="img-tapeo-mesa.jpg" width="1200" height="675" alt="Un grupo cocinando en una clase de Clorofila" loading="eager" decoding="async"></picture></figure>
     <article class="afiche">
       <h2>Qué podés regalar.</h2>
+      <h3 id="regalar-taller">Un taller o el curso</h3>
       <ul class="carta">
         <!--o:html:regalo.opciones_html--><li><a href="/tapeo">Cena y Taller de Tapeo</a><span class="valor">$2.600</span></li><li><a href="/pastas">Taller de Pastas sin gluten</a><span class="valor">$2.700</span></li><li><a href="/curso">Curso de cocina, pago total</a><span class="valor">$12.200</span></li><!--/o-->
-        <li><span>Otro monto, el que elijas</span></li>
+      </ul>
+      <h3 id="regalar-monto">Un monto</h3>
+      <ul class="carta">
+        <li><span>El monto que elijas, para usar en Clorofila</span></li>
       </ul>
       <p class="afiche-nota"><!--o:regalo.validez_nota-->La gift card vale por un año desde la compra. Si elegiste una actividad, vale por esa actividad aunque cambie el precio. Si elegiste otro monto, vale por ese monto.<!--/o--></p>
     </article>
