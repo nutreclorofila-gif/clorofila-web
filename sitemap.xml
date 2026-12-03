@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://clorofila.uy/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://clorofila.uy/servicios</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -41,6 +41,16 @@
     <image:image>
       <image:loc>https://clorofila.uy/img-tapeo-mesa.jpg</image:loc>
       <image:title>Experiencia gastronómica para grupos en Montevideo — Clorofila</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clorofila.uy/lugares</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://clorofila.uy/og/og-servicios.jpg</image:loc>
+      <image:title>Taller de cocina para bodegas, retiros y hoteles — Clorofila</image:title>
     </image:image>
   </url>
   <url>
@@ -77,7 +87,7 @@
   </url>
   <url>
     <loc>https://clorofila.uy/talleres</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -109,7 +119,7 @@
   </url>
   <url>
     <loc>https://clorofila.uy/articulos</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -181,6 +191,26 @@
     <image:image>
       <image:loc>https://clorofila.uy/og/og-guia-practica-del-tofu.jpg</image:loc>
       <image:title>Guía práctica del tofu</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clorofila.uy/articulos/despedida-de-soltera-clase-de-cocina-montevideo</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://clorofila.uy/og/og-tapeo.jpg</image:loc>
+      <image:title>Despedida de soltera en Montevideo: cómo elegir una clase de cocina</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://clorofila.uy/articulos/cumpleanos-adultos-clase-de-cocina-montevideo</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image>
+      <image:loc>https://clorofila.uy/og/og-tapeo.jpg</image:loc>
+      <image:title>Cumpleaños de adultos con clase de cocina en Montevideo</image:title>
     </image:image>
   </url>
   <url>

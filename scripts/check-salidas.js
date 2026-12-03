@@ -23,7 +23,7 @@ const ACTIVIDAD = {
   '/curso': 'curso', '/programa': 'curso',
   '/talleres': 'talleres', '/pastas': 'talleres',
   '/tapeo': 'experiencias', '/experiencias': 'experiencias', '/grupos': 'experiencias',
-  '/servicios': 'eventos', '/team-building': 'eventos',
+  '/servicios': 'eventos', '/team-building': 'eventos', '/lugares': 'eventos',
   '/articulos': 'articulos',
 };
 const actividadDe = (ruta) =>
