@@ -1572,7 +1572,12 @@ datos.regalo = Object.assign({ tarjeta_link: '' }, datos.regalo);
      valor de la gift card que eligió. El primero que se probó (12/10)
      cobraba $2.600 fijos y no servía para el curso ni para las pastas. */
   r.tarjeta_html = r.tarjeta_link
-    ? 'Pagás en Mercado Pago y escribís el valor de la gift card que elegiste. <a href="' + enlace(r.tarjeta_link) + '" target="_blank" rel="noopener noreferrer" class="enlace-vivo" data-producto="gift-card">Pagar con tarjeta</a>'
+    /* 4/12: primero el formulario y después el pago. Quien elige tarjeta en
+       el formulario sale de Tally a Mercado Pago con el valor ya cargado: el
+       link suelto ya no se muestra, porque saltearía el formulario. */
+    ? (r.cobro_automatico === true
+      ? 'Al terminar el formulario, te mostramos cómo pagar con tarjeta, en cuotas sin recargo: hasta 12 con OCA, Amex o Cabal, y hasta 10 con Visa o Mastercard.'
+      : 'Elegís tarjeta en el formulario y, al enviarlo, te mostramos el link de Mercado Pago y el valor que tenés que escribir.')
     : '<a href="' + escapar(wa) + '" target="_blank" rel="noopener noreferrer" class="enlace-vivo" data-producto="gift-card">Escribinos</a> y te mandamos el link de Mercado Pago.';
   /* Usar una gift card recibida. Hasta que exista el formulario de canje,
      se hace por WhatsApp con el código. */
@@ -2085,6 +2090,30 @@ for (const archivo of archivos) {
               delete nodo.offers;
             }
           }
+          tocado = true;
+        }
+
+        /* Gift card (3/12, «que las gift cards se vendan cuando busquen en la
+           web»): una oferta por cada actividad que se puede regalar, con el
+           mismo precio que la propuesta. Siempre a la venta: no depende de que
+           haya fecha, porque quien la recibe elige la fecha dentro del año. */
+        if (nodo['@id'] === 'https://clorofila.uy/gift-card#producto') {
+          const pastasG = datos.talleres['pastas-sin-gluten'] || {};
+          const ofertasG = [
+            ['Gift card: Cena y Taller de Tapeo', datos.tapeo.precio_num],
+            ['Gift card: Taller de Pastas sin gluten', pastasG.precio_num],
+            ['Gift card: curso de cocina, pago total', String(datos.curso.precio_total || '').replace(/\D/g, '')]
+          ].filter(function (o) { return o[1]; }).map(function (o) {
+            return {
+              '@type': 'Offer',
+              name: o[0],
+              url: 'https://clorofila.uy/gift-card',
+              priceCurrency: 'UYU',
+              price: String(o[1]),
+              availability: 'https://schema.org/InStock'
+            };
+          });
+          if (ofertasG.length) nodo.offers = ofertasG; else delete nodo.offers;
           tocado = true;
         }
 
