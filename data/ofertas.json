@@ -260,6 +260,8 @@
   "regalo": {
     "_leeme": "La página /gift-card. Los valores salen solos de los precios de arriba (tapeo, pastas y el pago total del curso). tarjeta_link es el link de Mercado Pago sin monto definido (la persona escribe el monto), el que Leo pasó el 12/10 para todas las opciones. Si se vacía, la página dice «escribinos y te mandamos el link».",
     "tarjeta_link": "https://link.mercadopago.com.uy/clorofilaestudio",
+    "_leeme_cobro_automatico": "4/12: primero el formulario y después el pago. Con cobro_automatico en false, quien elige tarjeta cae en /gracias?p=gift-card&forma=tarjeta&monto=N, que muestra el link de Mercado Pago y el monto para escribirlo. Pasar a true recién cuando «Ordenar» active el cobro automático de Mercado Pago (clave y ok de Leo): ahí /gift-card dice que el formulario lleva a Mercado Pago con el valor ya cargado.",
+    "cobro_automatico": false,
     "_leeme_formulario": "formulario_link es el formulario que se completa después de pagar la gift card. El 18/10 Leo decidió pasar las ventas a Tikzet; no cambiar este link hasta que exista el evento.",
     "formulario_link": "https://tally.so/r/obrgK5",
     "_leeme_canje": "canje_link es el formulario para usar una gift card recibida. Vacío, la página dice «escribinos al 094 064 148 con el código». El 12/10 se cargó el formulario «Usar mi gift card» (LZAVVl); no publicar la web hasta que ese formulario esté activo en Tally.",

@@ -184,6 +184,16 @@ html:not(.js) .copiar{display:none}
          Los datos de la cuenta se copian de /gift-card, nunca se tipean.
          Textos nuevos pendientes del ok de Leo: «Valor», «Pagás por transferencia.»,
          la frase del comprobante y el botón «Mandar el comprobante». -->
+    <!-- ?p=gift-card&forma=tarjeta&monto=2600 (4/12): mientras no esté el cobro
+         automático de Mercado Pago, quien elige tarjeta cae acá y paga con el
+         link, escribiendo el valor. Textos tomados de /gift-card. -->
+    <div class="gc-transferencia" data-gc-tarjeta hidden>
+      <h2>Con tarjeta.</h2>
+      <p>Pagás en Mercado Pago y escribís el valor de la gift card que elegiste<span data-gc-monto-frase></span>.</p>
+      <div class="acciones">
+        <a data-set="href=regalo.tarjeta_link" href="https://link.mercadopago.com.uy/clorofilaestudio" target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-producto="gift-card">Pagar con tarjeta</a>
+      </div>
+    </div>
     <div class="gc-transferencia" data-gc-transferencia hidden>
       <h2>Pagás por transferencia.</h2>
       <div class="medios">
@@ -306,14 +316,17 @@ html:not(.js) .copiar{display:none}
      página anda igual, sin la cifra. */
   if (elegido === 'gift-card') {
     var qs = new URLSearchParams(location.search);
-    if (qs.get('forma') === 'transferencia') {
-      var tr = document.querySelector('[data-gc-transferencia]');
+    var forma = qs.get('forma');
+    if (forma === 'transferencia' || forma === 'tarjeta') {
+      var tr = document.querySelector(forma === 'tarjeta' ? '[data-gc-tarjeta]' : '[data-gc-transferencia]');
       if (tr) tr.hidden = false;
       var m = qs.get('monto');
       if (m && /^\d{3,6}$/.test(m) && Number(m) >= 100) {
         var fila = document.querySelector('[data-gc-monto]');
         fila.querySelector('[data-gc-monto-texto]').textContent = '$' + m.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
         fila.hidden = false;
+        var frase = document.querySelector('[data-gc-monto-frase]');
+        if (frase) frase.textContent = ': ' + fila.querySelector('[data-gc-monto-texto]').textContent;
       }
     }
   }
