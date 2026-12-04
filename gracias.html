@@ -193,6 +193,7 @@ html:not(.js) .copiar{display:none}
       <div class="acciones">
         <a data-set="href=regalo.tarjeta_link" href="https://link.mercadopago.com.uy/clorofilaestudio" target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-producto="gift-card">Pagar con tarjeta</a>
       </div>
+      <p>Mandanos el comprobante por WhatsApp o respondiendo el mail que te llegó.</p>
     </div>
     <div class="gc-transferencia" data-gc-transferencia hidden>
       <h2>Pagás por transferencia.</h2>
@@ -316,8 +317,11 @@ html:not(.js) .copiar{display:none}
      página anda igual, sin la cifra. */
   if (elegido === 'gift-card') {
     var qs = new URLSearchParams(location.search);
-    var forma = qs.get('forma');
-    if (forma === 'transferencia' || forma === 'tarjeta') {
+    /* Tally manda el texto de la opción («Transferencia (BROU, Abitab o
+       RedPagos)», «Tarjeta (Mercado Pago)»): se reconoce por cómo empieza. */
+    var crudo = (qs.get('forma') || '').trim().toLowerCase();
+    var forma = crudo.indexOf('transferencia') === 0 ? 'transferencia' : (crudo.indexOf('tarjeta') === 0 ? 'tarjeta' : '');
+    if (forma) {
       var tr = document.querySelector(forma === 'tarjeta' ? '[data-gc-tarjeta]' : '[data-gc-transferencia]');
       if (tr) tr.hidden = false;
       var m = qs.get('monto');
