@@ -194,6 +194,7 @@ html:not(.js) .copiar{display:none}
   <div data-para="gift-card">
     <div class="comanda">
       <div class="comanda-cabeza"><span class="comanda-titulo">Tu pedido</span><span class="comanda-estado">Gift card</span></div>
+      <span data-gc-precios hidden data-set="data-tapeo=tapeo.precio_num;data-pastas=talleres.pastas-sin-gluten.precio_num;data-curso=curso.precio_total" data-tapeo="2600" data-pastas="2700" data-curso="$12.200"></span>
       <ul class="comanda-datos"><li data-gc-monto hidden><strong>Valor</strong><span data-gc-monto-texto></span></li><li><strong>Vale por</strong><span>La actividad o el monto que elegiste</span></li><li><strong>Validez</strong><span>Un año desde la compra</span></li></ul>
     </div>
     <!-- ?p=gift-card&forma=transferencia&monto=2600 (3/12, pedido de «Ordenar»):
@@ -403,16 +404,9 @@ html:not(.js) .copiar{display:none}
       var cobrar = forma === 'tarjeta' && pago !== 'rechazado' && pedido.envio;
       var tr = forma && !cobrar && document.querySelector({ tarjeta: '[data-gc-tarjeta]', transferencia: '[data-gc-transferencia]', whatsapp: '[data-gc-whatsapp]' }[forma]);
       if (tr) tr.hidden = false;
-      var m = qs.get('monto');
-      if (m && /^\d{3,6}$/.test(m) && Number(m) >= 100) {
-        var fila = document.querySelector('[data-gc-monto]');
-        fila.querySelector('[data-gc-monto-texto]').textContent = '$' + m.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-        fila.hidden = false;
-        var frase = document.querySelector('[data-gc-monto-frase]');
-        if (frase) frase.textContent = ': ' + fila.querySelector('[data-gc-monto-texto]').textContent;
-        var ym = document.querySelector('[data-gc-yendo-monto]');
-        if (ym) ym.textContent = ' para pagar ' + fila.querySelector('[data-gc-monto-texto]').textContent;
-      }
+      // Con tapeo, pastas o curso vale el precio fijo de ofertas.json, no el
+      // monto tipeado: quien escribió 260 no tiene que transferir 260 (4/12).
+      ponerMonto(precioFijo(qs.get('actividad')) || qs.get('monto'));
       prellenarWhatsApp(pedido);
       // Pago rechazado con número de envío: se puede pedir el cobro otra vez.
       if (pago === 'rechazado' && pedido.envio) {
@@ -442,6 +436,25 @@ html:not(.js) .copiar{display:none}
     }
     poner('[data-gc-wa-comprobante]', 'Hola Leonardo, te mando el comprobante de la gift card' + de + '.');
     poner('[data-gc-wa-coordinar]', 'Hola Leonardo, quiero coordinar el pago de la gift card' + de + '.');
+  }
+  function ponerMonto(m) {
+    m = String(m || '').replace(/\D/g, '');
+    if (!/^\d{3,6}$/.test(m) || Number(m) < 100) return;
+    var fila = document.querySelector('[data-gc-monto]');
+    var texto = '$' + m.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    fila.querySelector('[data-gc-monto-texto]').textContent = texto;
+    fila.hidden = false;
+    var frase = document.querySelector('[data-gc-monto-frase]');
+    if (frase) frase.textContent = ': ' + texto;
+    var ym = document.querySelector('[data-gc-yendo-monto]');
+    if (ym) ym.textContent = ' para pagar ' + texto;
+  }
+  function precioFijo(actividad) {
+    var a = String(actividad || '').toLowerCase();
+    var el = document.querySelector('[data-gc-precios]');
+    if (!a || !el) return '';
+    var clave = /tapeo/.test(a) ? 'tapeo' : (/pasta/.test(a) ? 'pastas' : (/curso/.test(a) ? 'curso' : ''));
+    return clave ? (el.getAttribute('data-' + clave) || '').replace(/\D/g, '') : '';
   }
   function montoVisible() {
     var f = document.querySelector('[data-gc-monto]');
@@ -495,6 +508,7 @@ html:not(.js) .copiar{display:none}
       '&forma=' + encodeURIComponent(qs.get('forma') || 'Tarjeta (Mercado Pago)') +
       '&monto=' + encodeURIComponent(qs.get('monto') || '') +
       '&email=' + encodeURIComponent(pedido.email || '') +
+      (qs.get('actividad') ? '&actividad=' + encodeURIComponent(qs.get('actividad')) : '') +
       (prueba ? '&amb=prueba' : '');
     var reloj = setTimeout(sinCobro, 10000);
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
@@ -509,6 +523,11 @@ html:not(.js) .copiar{display:none}
       clearTimeout(reloj);
       var ir = document.querySelector('[data-gc-ir]');
       if (ir) { ir.href = d.link; ir.hidden = false; }
+      // El monto que cobra Mercado Pago es el del webhook, no el de la URL.
+      if (d.monto) {
+        ponerMonto(d.monto);
+        if (window.__gcFaltaPagar) document.querySelector('[data-bajada]').textContent = 'Te llevamos a Mercado Pago para pagar ' + montoVisible() + '.';
+      }
       window.location.href = d.link;
     }).catch(function () { clearTimeout(reloj); sinCobro(); });
   }
