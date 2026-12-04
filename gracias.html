@@ -14,12 +14,12 @@
 (function () {
   try {
     var u = new URL(location.href), q = u.searchParams;
-    window.__gcPedido = { envio: q.get('envio') || '', email: q.get('email') || '' };
-    if (q.has('email') || q.has('envio')) {
-      q.delete('email'); q.delete('envio');
+    window.__gcPedido = { envio: q.get('envio') || '', email: q.get('email') || '', nombre: q.get('nombre') || '' };
+    if (q.has('email') || q.has('envio') || q.has('nombre')) {
+      q.delete('email'); q.delete('envio'); q.delete('nombre');
       history.replaceState(null, '', u.pathname + (q.toString() ? '?' + q.toString() : '') + u.hash);
     }
-  } catch (e) { window.__gcPedido = { envio: '', email: '' }; }
+  } catch (e) { window.__gcPedido = { envio: '', email: '', nombre: '' }; }
 })();
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -105,7 +105,7 @@ html:not(.js) .copiar{display:none}
 .gc-transferencia{margin-top:1.5rem}
 .gc-despues{margin-top:1.5rem}
 .tilde[hidden]{display:none}
-.gc-transferencia[hidden],[data-gc-monto][hidden],[data-gc-ir][hidden]{display:none}
+.gc-transferencia[hidden],[data-gc-monto][hidden],[data-gc-ir][hidden],[data-gc-reintentar][hidden]{display:none}
 </style>
 <!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
 <script src="consent.js?v=20261008" defer></script>
@@ -217,9 +217,21 @@ html:not(.js) .copiar{display:none}
       <h2>Con tarjeta.</h2>
       <p>Pagás en Mercado Pago y escribís el valor de la gift card que elegiste<span data-gc-monto-frase></span>.</p>
       <div class="acciones">
-        <a data-set="href=regalo.tarjeta_link" href="https://link.mercadopago.com.uy/clorofilaestudio" target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-producto="gift-card">Pagar con tarjeta</a>
+        <button type="button" class="btn btn-primario" data-gc-reintentar hidden data-producto="gift-card">Probar de nuevo con tarjeta</button>
+        <a data-set="href=regalo.tarjeta_link" href="https://link.mercadopago.com.uy/clorofilaestudio" target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-gc-link-manual data-producto="gift-card">Pagar con tarjeta</a>
       </div>
-      <p data-gc-tarjeta-comprobante>Mandanos el comprobante por WhatsApp o respondiendo el mail que te llegó.</p>
+      <div data-gc-tarjeta-comprobante>
+        <p>Mandanos el comprobante por WhatsApp o respondiendo el mail que te llegó.</p>
+        <div class="acciones">
+          <a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20te%20mando%20el%20comprobante%20de%20la%20gift%20card." target="_blank" rel="noopener noreferrer" class="btn btn-linea" data-gc-wa-comprobante data-producto="gift-card">Mandar el comprobante</a>
+        </div>
+      </div>
+    </div>
+    <!-- forma «Por WhatsApp o en el estudio» (4/12): se coordina el pago por chat. -->
+    <div class="gc-transferencia" data-gc-whatsapp hidden>
+      <div class="acciones">
+        <a href="https://wa.me/59894064148" target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-gc-wa-coordinar data-producto="gift-card">Escribir por WhatsApp</a>
+      </div>
     </div>
     <div class="gc-transferencia" data-gc-transferencia hidden>
       <h2>Pagás por transferencia.</h2>
@@ -231,13 +243,13 @@ html:not(.js) .copiar{display:none}
           </div>
           <div class="medio">
             <h4>Abitab o RedPagos</h4>
-            <p>Depositás en la misma cuenta del BROU, con su número en el formato anterior.</p>
+            <p>Depositás en Abitab o RedPagos con este número de cuenta:</p>
             <p class="cuenta"><span class="numero">197-0351645</span> <button type="button" class="copiar" data-copiar="197-0351645" aria-label="Copiar el número de cuenta para Abitab o RedPagos">Copiar</button></p>
           </div>
       </div>
       <p>Mandanos el comprobante por WhatsApp o respondiendo el mail que te llegó.</p>
       <div class="acciones">
-        <a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20te%20mando%20el%20comprobante%20de%20la%20gift%20card." target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-producto="gift-card">Mandar el comprobante</a>
+        <a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20te%20mando%20el%20comprobante%20de%20la%20gift%20card." target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-gc-wa-comprobante data-producto="gift-card">Mandar el comprobante</a>
       </div>
     </div>
     <div class="acciones">
@@ -345,11 +357,18 @@ html:not(.js) .copiar{display:none}
   var queLlega = elegido === 'curso' ? 'la confirmación de tu lugar' : 'la gift card';
   var textosPago = {
     ok: 'Listo, el pago quedó aprobado. En unos minutos te llega ' + queLlega + ' por mail.',
-    pendiente: 'El pago está en proceso. Cuando Mercado Pago lo apruebe, te llega ' + queLlega + ' por mail.',
+    pendiente: 'Cuando Mercado Pago lo apruebe, te llega ' + queLlega + ' por mail.',
     rechazado: 'El pago no se pudo hacer. Podés probar con otra tarjeta o pagar por transferencia:'
   };
   if ((elegido === 'gift-card' || elegido === 'curso') && textosPago[pago]) {
     document.querySelector('[data-bajada]').textContent = textosPago[pago];
+    // Leo, 4/12: sin tilde ni «recibimos» cuando el pago no está hecho.
+    var titulosPago = { pendiente: 'Tu pago está en proceso.', rechazado: 'El pago no se hizo.' };
+    if (titulosPago[pago]) {
+      document.querySelector('[data-titulo]').textContent = titulosPago[pago];
+      var tildeP = document.querySelector('.tilde');
+      if (tildeP) tildeP.hidden = true;
+    }
     if (pago === 'rechazado' && bloque) {
       /* Primero la transferencia. En la gift card, el link de Mercado Pago
          queda de respaldo; en el curso, solo la transferencia (el texto del
@@ -378,11 +397,11 @@ html:not(.js) .copiar{display:none}
     /* Tally manda el texto de la opción («Transferencia (BROU, Abitab o
        RedPagos)», «Tarjeta (Mercado Pago)»): se reconoce por cómo empieza. */
     var crudo = (qs.get('forma') || '').trim().toLowerCase();
-    var forma = crudo.indexOf('transferencia') === 0 ? 'transferencia' : (crudo.indexOf('tarjeta') === 0 ? 'tarjeta' : '');
+    var forma = crudo.indexOf('transferencia') === 0 ? 'transferencia' : (crudo.indexOf('tarjeta') === 0 ? 'tarjeta' : (crudo.indexOf('por whatsapp') === 0 ? 'whatsapp' : ''));
     if (forma || pago === 'rechazado') {
       var pedido = window.__gcPedido || {};
       var cobrar = forma === 'tarjeta' && pago !== 'rechazado' && pedido.envio;
-      var tr = forma && !cobrar && document.querySelector(forma === 'tarjeta' ? '[data-gc-tarjeta]' : '[data-gc-transferencia]');
+      var tr = forma && !cobrar && document.querySelector({ tarjeta: '[data-gc-tarjeta]', transferencia: '[data-gc-transferencia]', whatsapp: '[data-gc-whatsapp]' }[forma]);
       if (tr) tr.hidden = false;
       var m = qs.get('monto');
       if (m && /^\d{3,6}$/.test(m) && Number(m) >= 100) {
@@ -394,12 +413,35 @@ html:not(.js) .copiar{display:none}
         var ym = document.querySelector('[data-gc-yendo-monto]');
         if (ym) ym.textContent = ' para pagar ' + fila.querySelector('[data-gc-monto-texto]').textContent;
       }
+      prellenarWhatsApp(pedido);
+      // Pago rechazado con número de envío: se puede pedir el cobro otra vez.
+      if (pago === 'rechazado' && pedido.envio) {
+        var re = document.querySelector('[data-gc-reintentar]');
+        var man = document.querySelector('[data-gc-link-manual]');
+        if (re) {
+          re.hidden = false;
+          if (man) man.className = man.className.replace('btn-primario', 'btn-linea');
+          re.addEventListener('click', function () { re.hidden = true; pedirCobro(qs, pedido); });
+        }
+      }
       if (cobrar) pedirCobro(qs, pedido);
       /* Leo, 4/12: «parece como si ya pagaras». Con forma de pago y sin vuelta
          de Mercado Pago, el título dice que falta pagar y la bajada dice qué
          hacer ahora. La confirmación por mail va después de los datos. */
       if (forma && !pago) marcarFaltaPagar(forma, cobrar);
     }
+  }
+  /* WhatsApp con el nombre y el monto, si vinieron (4/12). Sin ellos, igual anda. */
+  function prellenarWhatsApp(pedido) {
+    var m = montoVisible(), n = (pedido.nombre || '').trim().slice(0, 60);
+    var de = (n ? ' de ' + n : '') + (m ? ', ' + m : '');
+    function poner(sel, texto) {
+      document.querySelectorAll(sel).forEach(function (a) {
+        a.href = 'https://wa.me/59894064148?text=' + encodeURIComponent(texto);
+      });
+    }
+    poner('[data-gc-wa-comprobante]', 'Hola Leonardo, te mando el comprobante de la gift card' + de + '.');
+    poner('[data-gc-wa-coordinar]', 'Hola Leonardo, quiero coordinar el pago de la gift card' + de + '.');
   }
   function montoVisible() {
     var f = document.querySelector('[data-gc-monto]');
@@ -413,7 +455,9 @@ html:not(.js) .copiar{display:none}
     document.querySelector('[data-titulo]').textContent = 'Recibimos tu pedido. Te falta un solo paso: el pago.';
     document.querySelector('[data-bajada]').textContent = forma === 'transferencia'
       ? 'Transferí' + (m ? ' ' + m : '') + ' con los datos de abajo y mandanos el comprobante.'
-      : (cobrar ? 'Te llevamos a Mercado Pago para pagar' + (m ? ' ' + m : '') + '.' : bajadaTarjetaManual());
+      : forma === 'whatsapp'
+        ? 'Escribinos al 094 064 148 con tu nombre y el monto y coordinamos el pago.'
+        : (cobrar ? 'Te llevamos a Mercado Pago para pagar' + (m ? ' ' + m : '') + '.' : bajadaTarjetaManual());
     var tilde = document.querySelector('.tilde');
     if (tilde) tilde.hidden = true;
     var yp = document.querySelector('[data-gc-yendo] > p');
@@ -432,6 +476,7 @@ html:not(.js) .copiar{display:none}
     var yendo = document.querySelector('[data-gc-yendo]');
     var respaldo = document.querySelector('[data-gc-tarjeta]');
     var listo = false;
+    if (yendo && respaldo && respaldo.parentNode) respaldo.parentNode.insertBefore(yendo, respaldo);
     if (yendo) yendo.hidden = false;
     function sinCobro() {
       if (listo) return;
@@ -447,7 +492,7 @@ html:not(.js) .copiar{display:none}
       : 'https://script.google.com/macros/s/AKfycbx_6sxNkJU6tpCNUNxwhvQLi4xSk_nX7RvxYJqJMQ78mNvkDc2NNzCaKbz6RY21kPomVQ/exec';
     var url = base + '?pagar=gift&formato=json' +
       '&envio=' + encodeURIComponent(pedido.envio) +
-      '&forma=' + encodeURIComponent(qs.get('forma') || '') +
+      '&forma=' + encodeURIComponent(qs.get('forma') || 'Tarjeta (Mercado Pago)') +
       '&monto=' + encodeURIComponent(qs.get('monto') || '') +
       '&email=' + encodeURIComponent(pedido.email || '') +
       (prueba ? '&amb=prueba' : '');
