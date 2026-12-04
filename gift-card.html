@@ -55,6 +55,8 @@
 .valores-foto img{width:100%;height:100%;object-fit:cover}
 .afiche{position:relative;z-index:2;margin:-3rem .25rem 0;background:#E1E4DB;color:var(--tinta);border-radius:6px;padding:2rem 1.5rem;transform:rotate(-1.2deg);box-shadow:0 1px 2px rgba(0,0,0,.25),0 18px 40px rgba(0,0,0,.35)}
 .afiche h2{color:var(--tinta)}
+.hero-wa{margin-top:1rem;color:var(--cal-med)}
+.afiche-boton{margin-top:1.25rem}
 .afiche h3{color:var(--tinta);font-size:var(--t-chico);font-weight:600;margin:1.1rem 0 .2rem;scroll-margin-top:6rem}
 .carta{margin-top:1.25rem}
 .carta li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:1rem;font-family:var(--display);font-size-adjust:var(--display-ajuste);font-weight:600;font-size:clamp(1.1rem,1rem + .6vw,1.35rem);line-height:1.25;letter-spacing:-.01em;color:var(--tinta);padding-block:.75rem;border-top:1px dashed rgba(14,26,19,.3)}
@@ -143,7 +145,8 @@ html:not(.js) .copiar{display:none}
     <span class="senal"><span lang="en">Gift card</span> de Clorofila</span>
     <h1>Podés regalar una clase de cocina en Clorofila.</h1>
     <p class="bajada">Completás un formulario con la actividad o el monto y pagás por transferencia o con tarjeta. Cuando confirmamos el pago, te mandamos por mail la gift card con su código.</p>
-    <p class="hero-regalar"><a href="#regalar-taller" class="btn btn-primario" data-producto="gift-card">Regalar un taller</a> <a href="#regalar-monto" class="btn btn-linea" data-producto="gift-card">Regalar un monto</a></p>
+    <p class="hero-regalar"><a data-set="href=regalo.formulario_link" href="https://tally.so/r/obrgK5" target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-producto="gift-card">Regalar un taller</a> <a data-set="href=regalo.formulario_link" href="https://tally.so/r/obrgK5" target="_blank" rel="noopener noreferrer" class="btn btn-linea" data-producto="gift-card">Regalar un monto</a></p>
+    <p class="hero-wa">¿Preferís comprarla por WhatsApp? <a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20quiero%20comprar%20una%20gift%20card." target="_blank" rel="noopener noreferrer" class="enlace-vivo" data-producto="gift-card">Escribinos al 094 064 148</a>.</p>
     <p class="hero-canje">¿Te regalaron una? <a data-set="href=regalo.canje_href" href="https://tally.so/r/LZAVVl" target="_blank" rel="noopener noreferrer" class="btn btn-linea" data-producto="gift-card-canje"><!--o:regalo.canje_boton-->Usar mi gift card<!--/o--></a></p>
   </div>
 </header>
@@ -155,12 +158,13 @@ html:not(.js) .copiar{display:none}
       <h2>Qué podés regalar.</h2>
       <h3 id="regalar-taller">Un taller o el curso</h3>
       <ul class="carta">
-        <!--o:html:regalo.opciones_html--><li><a href="/tapeo">Cena y Taller de Tapeo</a><span class="valor">$2.600</span></li><li><a href="/pastas">Taller de Pastas sin gluten</a><span class="valor">$2.700</span></li><li><a href="/curso">Curso de cocina, pago total</a><span class="valor">$12.200</span></li><!--/o-->
+        <!--o:html:regalo.opciones_html--><li><span>Cena y Taller de Tapeo</span><span class="valor">$2.600</span></li><li><span>Taller de Pastas sin gluten</span><span class="valor">$2.700</span></li><li><span>Curso de cocina, pago total</span><span class="valor">$12.200</span></li><!--/o-->
       </ul>
       <h3 id="regalar-monto">Un monto</h3>
       <ul class="carta">
         <li><span>El monto que elijas, para usar en Clorofila</span></li>
       </ul>
+      <p class="afiche-boton"><a data-set="href=regalo.formulario_link" href="https://tally.so/r/obrgK5" target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-producto="gift-card">Completar el formulario</a></p>
       <p class="afiche-nota"><!--o:regalo.validez_nota-->La gift card vale por un año desde la compra. Si elegiste una actividad, vale por esa actividad aunque cambie el precio. Si elegiste otro monto, vale por ese monto.<!--/o--></p>
     </article>
   </div>
@@ -179,7 +183,7 @@ html:not(.js) .copiar{display:none}
       <li class="paso">
         <span class="paso-num" aria-hidden="true">2</span>
         <h3>Pagás el valor que elegiste.</h3>
-        <p>Al terminar el formulario ves el monto y cómo pagar, por transferencia o con tarjeta.</p>
+        <p>Primero completá el formulario (paso 1): sin él no sabemos para quién es la gift card. Al terminarlo ves el monto y cómo pagar, por transferencia o con tarjeta.</p>
         <div class="medios">
           <div class="medio">
             <h4>Transferencia al BROU</h4>
@@ -188,7 +192,7 @@ html:not(.js) .copiar{display:none}
           </div>
           <div class="medio">
             <h4>Abitab o RedPagos</h4>
-            <p>Depositás en la misma cuenta del BROU, con su número en el formato anterior.</p>
+            <p>Depositás en Abitab o RedPagos con este número de cuenta:</p>
             <p class="cuenta"><span class="numero">197-0351645</span> <button type="button" class="copiar" data-copiar="197-0351645" aria-label="Copiar el número de cuenta para Abitab o RedPagos">Copiar</button></p>
           </div>
           <div class="medio">

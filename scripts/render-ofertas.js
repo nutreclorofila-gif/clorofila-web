@@ -1562,7 +1562,8 @@ datos.regalo = Object.assign({ tarjeta_link: '' }, datos.regalo);
     ['Curso de cocina, pago total', '/curso', datos.curso.precio_total || '']
   ].filter(function (o) { return o[2]; });
   r.opciones_html = opciones.map(function (o) {
-    return '<li><a href="' + o[1] + '">' + escapar(o[0]) + '</a><span class="valor">' + escapar(o[2]) + '</span></li>';
+    // Sin link: el nombre llevaba a reservar la actividad, no a regalarla (4/12).
+    return '<li><span>' + escapar(o[0]) + '</span><span class="valor">' + escapar(o[2]) + '</span></li>';
   }).join('');
   // La misma lista en una línea, para llms.txt.
   r.valores_texto = opciones.map(function (o) { return o[0].replace(', pago total', ' con pago total') + ' (' + o[2] + ')'; }).join(', ') +
