@@ -7,6 +7,21 @@
      las preguntas quedan invisibles: las abre y cierra pagina.js. Va inline y
      arriba de todo para que la clase llegue antes del primer pintado. -->
 <script>document.documentElement.className+=' js'</script>
+<script>
+/* Gift card con tarjeta (4/12): el formulario manda acá el mail y el número de
+   envío para pedir el link de pago. Se guardan y se sacan de la dirección antes
+   de que cargue la analítica: un mail en la URL no puede llegar a GA4 ni a Meta. */
+(function () {
+  try {
+    var u = new URL(location.href), q = u.searchParams;
+    window.__gcPedido = { envio: q.get('envio') || '', email: q.get('email') || '' };
+    if (q.has('email') || q.has('envio')) {
+      q.delete('email'); q.delete('envio');
+      history.replaceState(null, '', u.pathname + (q.toString() ? '?' + q.toString() : '') + u.hash);
+    }
+  } catch (e) { window.__gcPedido = { envio: '', email: '' }; }
+})();
+</script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -88,7 +103,7 @@
 .copiar[data-copiado]{border-color:var(--brote);color:var(--brote)}
 html:not(.js) .copiar{display:none}
 .gc-transferencia{margin-top:1.5rem}
-.gc-transferencia[hidden],[data-gc-monto][hidden]{display:none}
+.gc-transferencia[hidden],[data-gc-monto][hidden],[data-gc-ir][hidden]{display:none}
 </style>
 <!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
 <script src="consent.js?v=20261008" defer></script>
@@ -187,6 +202,15 @@ html:not(.js) .copiar{display:none}
     <!-- ?p=gift-card&forma=tarjeta&monto=2600 (4/12): mientras no esté el cobro
          automático de Mercado Pago, quien elige tarjeta cae acá y paga con el
          link, escribiendo el valor. Textos tomados de /gift-card. -->
+    <!-- Cobro automático (4/12): con envio, la página le pide el link de pago al
+         webhook de Ordenar y lleva a Mercado Pago con el monto cargado. Si no hay
+         cobro (todavía sin clave), error o más de 10 segundos: el bloque de abajo. -->
+    <div class="gc-transferencia" data-gc-yendo hidden>
+      <p>Ya casi está. Te llevamos a Mercado Pago<span data-gc-yendo-monto></span>.</p>
+      <div class="acciones">
+        <a href="#" class="btn btn-primario" data-gc-ir hidden data-producto="gift-card">Ir a pagar</a>
+      </div>
+    </div>
     <div class="gc-transferencia" data-gc-tarjeta hidden>
       <h2>Con tarjeta.</h2>
       <p>Pagás en Mercado Pago y escribís el valor de la gift card que elegiste<span data-gc-monto-frase></span>.</p>
@@ -354,7 +378,9 @@ html:not(.js) .copiar{display:none}
     var crudo = (qs.get('forma') || '').trim().toLowerCase();
     var forma = crudo.indexOf('transferencia') === 0 ? 'transferencia' : (crudo.indexOf('tarjeta') === 0 ? 'tarjeta' : '');
     if (forma || pago === 'rechazado') {
-      var tr = forma && document.querySelector(forma === 'tarjeta' ? '[data-gc-tarjeta]' : '[data-gc-transferencia]');
+      var pedido = window.__gcPedido || {};
+      var cobrar = forma === 'tarjeta' && pago !== 'rechazado' && pedido.envio;
+      var tr = forma && !cobrar && document.querySelector(forma === 'tarjeta' ? '[data-gc-tarjeta]' : '[data-gc-transferencia]');
       if (tr) tr.hidden = false;
       var m = qs.get('monto');
       if (m && /^\d{3,6}$/.test(m) && Number(m) >= 100) {
@@ -363,8 +389,49 @@ html:not(.js) .copiar{display:none}
         fila.hidden = false;
         var frase = document.querySelector('[data-gc-monto-frase]');
         if (frase) frase.textContent = ': ' + fila.querySelector('[data-gc-monto-texto]').textContent;
+        var ym = document.querySelector('[data-gc-yendo-monto]');
+        if (ym) ym.textContent = ' para pagar ' + fila.querySelector('[data-gc-monto-texto]').textContent;
       }
+      if (cobrar) pedirCobro(qs, pedido);
     }
+  }
+  function pedirCobro(qs, pedido) {
+    var yendo = document.querySelector('[data-gc-yendo]');
+    var respaldo = document.querySelector('[data-gc-tarjeta]');
+    var listo = false;
+    if (yendo) yendo.hidden = false;
+    function sinCobro() {
+      if (listo) return;
+      listo = true;
+      if (yendo) yendo.hidden = true;
+      if (respaldo) respaldo.hidden = false;
+    }
+    // Con &amb=prueba se usa el despliegue de pruebas, que cobra en el sandbox.
+    var prueba = qs.get('amb') === 'prueba';
+    var base = prueba
+      ? 'https://script.google.com/macros/s/AKfycbwJ9pcRrugKyr7mjVN_pjB9dhfoPGbA3P2CbBJjucL5mrqsuOO0X0aqbSRNms9fMATnyw/exec'
+      : 'https://script.google.com/macros/s/AKfycbx_6sxNkJU6tpCNUNxwhvQLi4xSk_nX7RvxYJqJMQ78mNvkDc2NNzCaKbz6RY21kPomVQ/exec';
+    var url = base + '?pagar=gift&formato=json' +
+      '&envio=' + encodeURIComponent(pedido.envio) +
+      '&forma=' + encodeURIComponent(qs.get('forma') || '') +
+      '&monto=' + encodeURIComponent(qs.get('monto') || '') +
+      '&email=' + encodeURIComponent(pedido.email || '') +
+      (prueba ? '&amb=prueba' : '');
+    var reloj = setTimeout(sinCobro, 10000);
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      if (listo) return;
+      var ok = false;
+      try {
+        var h = new URL(d.link).hostname;
+        ok = d.cobro === true && /^https:/.test(d.link) && /(^|\.)(mercadopago\.com(\.uy)?|mercadolibre\.com|mpago\.la)$/.test(h);
+      } catch (e) { ok = false; }
+      if (!ok) { clearTimeout(reloj); sinCobro(); return; }
+      listo = true;
+      clearTimeout(reloj);
+      var ir = document.querySelector('[data-gc-ir]');
+      if (ir) { ir.href = d.link; ir.hidden = false; }
+      window.location.href = d.link;
+    }).catch(function () { clearTimeout(reloj); sinCobro(); });
   }
   if (bloque) bloque.classList.add('activo');
   document.body.setAttribute('data-producto', elegido === 'canje' ? 'gift-card-canje' : elegido);
