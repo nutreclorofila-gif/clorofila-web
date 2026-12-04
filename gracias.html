@@ -508,6 +508,7 @@ html:not(.js) .copiar{display:none}
       '&forma=' + encodeURIComponent(qs.get('forma') || 'Tarjeta (Mercado Pago)') +
       '&monto=' + encodeURIComponent(qs.get('monto') || '') +
       '&email=' + encodeURIComponent(pedido.email || '') +
+      (pedido.nombre ? '&nombre=' + encodeURIComponent(pedido.nombre) : '') +
       (qs.get('actividad') ? '&actividad=' + encodeURIComponent(qs.get('actividad')) : '') +
       (prueba ? '&amb=prueba' : '');
     var reloj = setTimeout(sinCobro, 10000);
