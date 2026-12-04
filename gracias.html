@@ -103,6 +103,7 @@
 .copiar[data-copiado]{border-color:var(--brote);color:var(--brote)}
 html:not(.js) .copiar{display:none}
 .gc-transferencia{margin-top:1.5rem}
+.gc-codigo{font-weight:600}
 .gc-despues{margin-top:1.5rem}
 .tilde[hidden]{display:none}
 .gc-transferencia[hidden],[data-gc-monto][hidden],[data-gc-ir][hidden],[data-gc-reintentar][hidden]{display:none}
@@ -408,6 +409,7 @@ html:not(.js) .copiar{display:none}
       // monto tipeado: quien escribió 260 no tiene que transferir 260 (4/12).
       ponerMonto(precioFijo(qs.get('actividad')) || qs.get('monto'));
       prellenarWhatsApp(pedido);
+      if (pedido.envio) buscarCodigo(pedido, 0);
       // Pago rechazado con número de envío: se puede pedir el cobro otra vez.
       if (pago === 'rechazado' && pedido.envio) {
         var re = document.querySelector('[data-gc-reintentar]');
@@ -426,9 +428,9 @@ html:not(.js) .copiar{display:none}
     }
   }
   /* WhatsApp con el nombre y el monto, si vinieron (4/12). Sin ellos, igual anda. */
-  function prellenarWhatsApp(pedido) {
+  function prellenarWhatsApp(pedido, codigo) {
     var m = montoVisible(), n = (pedido.nombre || '').trim().slice(0, 60);
-    var de = (n ? ' de ' + n : '') + (m ? ', ' + m : '');
+    var de = (n ? ' de ' + n : '') + (m ? ', ' + m : '') + (codigo ? ' (' + codigo + ')' : '');
     function poner(sel, texto) {
       document.querySelectorAll(sel).forEach(function (a) {
         a.href = 'https://wa.me/59894064148?text=' + encodeURIComponent(texto);
@@ -455,6 +457,24 @@ html:not(.js) .copiar{display:none}
     if (!a || !el) return '';
     var clave = /tapeo/.test(a) ? 'tapeo' : (/pasta/.test(a) ? 'pastas' : (/curso/.test(a) ? 'curso' : ''));
     return clave ? (el.getAttribute('data-' + clave) || '').replace(/\D/g, '') : '';
+  }
+  /* Código del pedido (GC-…). La fila se crea mientras la persona llega acá:
+     4 intentos, cada 2 s; si no aparece, no se muestra nada. Es el código de
+     canje: no se guarda ni va a la analítica (4/12). */
+  function buscarCodigo(pedido, intento) {
+    var url = 'https://script.google.com/macros/s/AKfycbx_6sxNkJU6tpCNUNxwhvQLi4xSk_nX7RvxYJqJMQ78mNvkDc2NNzCaKbz6RY21kPomVQ/exec?codigo=1&formato=json&envio=' + encodeURIComponent(pedido.envio);
+    function otraVez() { if (intento < 3) setTimeout(function () { buscarCodigo(pedido, intento + 1); }, 2000); }
+    fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+      var c = d && typeof d.codigo === 'string' && /^GC-[A-Za-z0-9-]{1,20}$/.test(d.codigo) ? d.codigo : '';
+      if (!c) { otraVez(); return; }
+      document.querySelectorAll('[data-gc-transferencia], [data-gc-whatsapp], [data-gc-tarjeta]').forEach(function (b) {
+        var linea = document.createElement('p');
+        linea.className = 'gc-codigo';
+        linea.textContent = 'Tu código de pedido: ' + c;
+        b.insertBefore(linea, b.firstChild);
+      });
+      prellenarWhatsApp(pedido, c);
+    }).catch(otraVez);
   }
   function montoVisible() {
     var f = document.querySelector('[data-gc-monto]');
