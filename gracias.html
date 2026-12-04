@@ -103,6 +103,8 @@
 .copiar[data-copiado]{border-color:var(--brote);color:var(--brote)}
 html:not(.js) .copiar{display:none}
 .gc-transferencia{margin-top:1.5rem}
+.gc-despues{margin-top:1.5rem}
+.tilde[hidden]{display:none}
 .gc-transferencia[hidden],[data-gc-monto][hidden],[data-gc-ir][hidden]{display:none}
 </style>
 <!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
@@ -393,7 +395,38 @@ html:not(.js) .copiar{display:none}
         if (ym) ym.textContent = ' para pagar ' + fila.querySelector('[data-gc-monto-texto]').textContent;
       }
       if (cobrar) pedirCobro(qs, pedido);
+      /* Leo, 4/12: «parece como si ya pagaras». Con forma de pago y sin vuelta
+         de Mercado Pago, el título dice que falta pagar y la bajada dice qué
+         hacer ahora. La confirmación por mail va después de los datos. */
+      if (forma && !pago) marcarFaltaPagar(forma, cobrar);
     }
+  }
+  function montoVisible() {
+    var f = document.querySelector('[data-gc-monto]');
+    return f && !f.hidden ? f.querySelector('[data-gc-monto-texto]').textContent : '';
+  }
+  function bajadaTarjetaManual() {
+    return 'Pagás en Mercado Pago con el botón de abajo y escribís el valor de la gift card' + (montoVisible() ? ': ' + montoVisible() : '') + '.';
+  }
+  function marcarFaltaPagar(forma, cobrar) {
+    var m = montoVisible();
+    document.querySelector('[data-titulo]').textContent = 'Recibimos tu pedido. Te falta un solo paso: el pago.';
+    document.querySelector('[data-bajada]').textContent = forma === 'transferencia'
+      ? 'Transferí' + (m ? ' ' + m : '') + ' con los datos de abajo y mandanos el comprobante.'
+      : (cobrar ? 'Te llevamos a Mercado Pago para pagar' + (m ? ' ' + m : '') + '.' : bajadaTarjetaManual());
+    var tilde = document.querySelector('.tilde');
+    if (tilde) tilde.hidden = true;
+    var yp = document.querySelector('[data-gc-yendo] > p');
+    if (yp) yp.hidden = true;
+    var bloqueGc = document.querySelector('[data-para="gift-card"]');
+    var acc = bloqueGc && bloqueGc.querySelector(':scope > .acciones');
+    if (bloqueGc) {
+      var nota = document.createElement('p');
+      nota.className = 'gc-despues';
+      nota.textContent = 'Cuando Leonardo confirma el pago, te mandamos por mail la gift card lista para regalar. Normalmente la recibís el mismo día.';
+      bloqueGc.insertBefore(nota, acc || null);
+    }
+    window.__gcFaltaPagar = true;
   }
   function pedirCobro(qs, pedido) {
     var yendo = document.querySelector('[data-gc-yendo]');
@@ -405,6 +438,7 @@ html:not(.js) .copiar{display:none}
       listo = true;
       if (yendo) yendo.hidden = true;
       if (respaldo) respaldo.hidden = false;
+      if (window.__gcFaltaPagar) document.querySelector('[data-bajada]').textContent = bajadaTarjetaManual();
     }
     // Con &amb=prueba se usa el despliegue de pruebas, que cobra en el sandbox.
     var prueba = qs.get('amb') === 'prueba';
