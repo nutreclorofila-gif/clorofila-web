@@ -193,7 +193,7 @@ html:not(.js) .copiar{display:none}
       <div class="acciones">
         <a data-set="href=regalo.tarjeta_link" href="https://link.mercadopago.com.uy/clorofilaestudio" target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-producto="gift-card">Pagar con tarjeta</a>
       </div>
-      <p>Mandanos el comprobante por WhatsApp o respondiendo el mail que te llegó.</p>
+      <p data-gc-tarjeta-comprobante>Mandanos el comprobante por WhatsApp o respondiendo el mail que te llegó.</p>
     </div>
     <div class="gc-transferencia" data-gc-transferencia hidden>
       <h2>Pagás por transferencia.</h2>
@@ -312,6 +312,38 @@ html:not(.js) .copiar{display:none}
     document.querySelectorAll(elegido === 'curso' ? 'ol[data-solo-reserva]' : '[data-solo-reserva]').forEach(function (el) { el.remove(); });
   }
   var bloque = document.querySelector('[data-para="' + elegido + '"]');
+  /* Vuelta de Mercado Pago (4/12, cobro automático): ?pago=ok, pendiente o
+     rechazado, en la gift card y en el curso. Si el pago no salió, se muestran
+     los datos para transferir y, de respaldo, el link sin monto. */
+  var pago = (new URLSearchParams(location.search).get('pago') || '').toLowerCase();
+  var queLlega = elegido === 'curso' ? 'la confirmación de tu lugar' : 'la gift card';
+  var textosPago = {
+    ok: 'Listo, el pago quedó aprobado. En unos minutos te llega ' + queLlega + ' por mail.',
+    pendiente: 'El pago está en proceso. Cuando Mercado Pago lo apruebe, te llega ' + queLlega + ' por mail.',
+    rechazado: 'El pago no se pudo hacer. Podés probar con otra tarjeta o pagar por transferencia:'
+  };
+  if ((elegido === 'gift-card' || elegido === 'curso') && textosPago[pago]) {
+    document.querySelector('[data-bajada]').textContent = textosPago[pago];
+    if (pago === 'rechazado' && bloque) {
+      /* Primero la transferencia. En la gift card, el link de Mercado Pago
+         queda de respaldo; en el curso, solo la transferencia (el texto del
+         link habla de la gift card). */
+      var trB = document.querySelector('[data-gc-transferencia]');
+      var taB = elegido === 'gift-card' ? document.querySelector('[data-gc-tarjeta]') : null;
+      var acc = bloque.querySelector(':scope > .acciones');
+      [trB, taB].forEach(function (b) {
+        if (!b) return;
+        b.hidden = false;
+        bloque.insertBefore(b, acc || null);
+      });
+      var dup = document.querySelector('[data-gc-tarjeta-comprobante]');
+      if (dup) dup.remove();
+      if (elegido === 'curso' && trB) {
+        var wa = trB.querySelector('a[href*="wa.me"]');
+        if (wa) wa.href = 'https://wa.me/59894064148?text=' + encodeURIComponent('Hola Leonardo, te mando el comprobante del curso.');
+      }
+    }
+  }
   /* Gift card por transferencia: muestra el valor y los datos de la cuenta.
      El monto llega del formulario como entero (2600). Si falta o es raro, la
      página anda igual, sin la cifra. */
@@ -321,8 +353,8 @@ html:not(.js) .copiar{display:none}
        RedPagos)», «Tarjeta (Mercado Pago)»): se reconoce por cómo empieza. */
     var crudo = (qs.get('forma') || '').trim().toLowerCase();
     var forma = crudo.indexOf('transferencia') === 0 ? 'transferencia' : (crudo.indexOf('tarjeta') === 0 ? 'tarjeta' : '');
-    if (forma) {
-      var tr = document.querySelector(forma === 'tarjeta' ? '[data-gc-tarjeta]' : '[data-gc-transferencia]');
+    if (forma || pago === 'rechazado') {
+      var tr = forma && document.querySelector(forma === 'tarjeta' ? '[data-gc-tarjeta]' : '[data-gc-transferencia]');
       if (tr) tr.hidden = false;
       var m = qs.get('monto');
       if (m && /^\d{3,6}$/.test(m) && Number(m) >= 100) {

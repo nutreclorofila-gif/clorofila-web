@@ -1576,7 +1576,7 @@ datos.regalo = Object.assign({ tarjeta_link: '' }, datos.regalo);
        el formulario sale de Tally a Mercado Pago con el valor ya cargado: el
        link suelto ya no se muestra, porque saltearía el formulario. */
     ? (r.cobro_automatico === true
-      ? 'Elegís tarjeta en el formulario y, al enviarlo, te lleva a Mercado Pago con el valor ya cargado.'
+      ? 'Con tarjeta, en cuotas sin recargo: hasta 12 con OCA, Amex o Cabal, y hasta 10 con Visa o Mastercard.'
       : 'Elegís tarjeta en el formulario y, al enviarlo, te mostramos el link de Mercado Pago y el valor que tenés que escribir.')
     : '<a href="' + escapar(wa) + '" target="_blank" rel="noopener noreferrer" class="enlace-vivo" data-producto="gift-card">Escribinos</a> y te mandamos el link de Mercado Pago.';
   /* Usar una gift card recibida. Hasta que exista el formulario de canje,
