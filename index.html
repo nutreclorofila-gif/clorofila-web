@@ -40,6 +40,8 @@
 /* Banda de fin de año (10/11), hasta el 20/12. */
 .fin-de-ano-portada{background:var(--musgo);border-block:1px solid var(--linea)}
 .fin-de-ano-portada[data-estado="sin-fecha"]{display:none}
+/* Grupos (11/12): bloque fijo; mientras se ve el de fin de año dice lo mismo, así que se oculta */
+.fin-de-ano-portada:not([data-estado="sin-fecha"]) ~ .grupos-portada{display:none}
 .fin-de-ano-caja{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2.5rem}
 .fin-de-ano-caja h2{font-size:var(--th-seccion);margin-bottom:.5rem}
 .fin-de-ano-caja p{color:var(--cal-med);max-width:52ch}
@@ -366,7 +368,7 @@ main h3{line-height:1.15}
 <header class="hero">
   <div class="hero-caja">
     <div class="hero-texto sube">
-      <h1>Aprendemos, compartimos y comemos mejor.</h1>
+      <h1>Elaborás cada plato entendiendo qué pasa con los ingredientes.</h1>
       <p class="hero-bajada">En el curso, los <a href="/talleres" class="enlace-vivo">talleres de cocina en Montevideo</a> y las cenas de Parque Rodó te proponemos un espacio de <strong>disfrute</strong>: cocinar y comer de manera creativa y nutritiva.</p>
       <div class="hero-acciones">
         <a href="#agenda" class="btn btn-primario">Ver las próximas fechas</a>
@@ -450,7 +452,7 @@ main h3{line-height:1.15}
         </figure>
         <div class="propuesta-texto">
           <span class="senal">Talleres intensivos de un día</span>
-          <h3>Elaborás pan sin gluten, pastas, fermentos y quesos.</h3>
+          <h3>Elaborás pan, pastas y alfajores sin gluten, fermentos y quesos vegetales.</h3>
           <p>Cada taller trabaja una sola técnica en una clase, de la primera mezcla hasta la mesa.</p>
           <div class="tira-talleres"><!--o:html:talleres_tira_html--><a href="/pastas" data-estado="abierto"><strong>Pastas sin gluten</strong><span>Amasás, estirás y armás cada forma vos.</span><small>sábado 19 de diciembre</small></a><a href="/talleres#alfajores" data-estado="abierto"><strong>Alfajores sin gluten</strong><span>Armás la masa, la ganache y los rellenos con técnica pastelera.</span><small>martes 15 de diciembre</small></a><a href="/talleres#fermentacion"><strong>Fermentación de vegetales</strong><span>Hacemos chucrut, kimchi y encurtidos.</span></a><a href="/talleres#pan-sin-gluten"><strong>Pan sin gluten con masa madre</strong><span>Trabajamos la hidratación, la fermentación y la miga, con masa madre real y sin aditivos.</span></a><a href="/talleres#quesos-vegetales"><strong>Quesos vegetales</strong><span>Partimos del cajú y otras semillas para llegar a piezas madurables.</span></a><a href="/talleres" class="enlace-vivo">Ver todos los talleres</a><!--/o--></div>
         </div>
@@ -477,6 +479,19 @@ main h3{line-height:1.15}
   </div>
 </section>
 </div>
+
+<!-- Grupos (11/12, evaluaciones de la web): una línea propia en la portada, no un
+     enlace suelto debajo del tapeo. Sin precio: se define con cada grupo. -->
+<section class="seccion-sm fin-de-ano-portada grupos-portada">
+  <div class="env fin-de-ano-caja">
+    <div>
+      <h2>Armamos la noche solo para tu grupo.</h2>
+      <p>Puede ser un cumpleaños, una despedida o una salida con amigos. Entre todos cocinan cuatro tapas y después comparten la mesa. La fecha y el horario los eligen ustedes.</p>
+      <p>Si es con tu equipo de trabajo, el <a href="/team-building" class="enlace-vivo">team building gastronómico</a> está pensado para empresas.</p>
+    </div>
+    <a href="/grupos" class="btn btn-primario" data-producto="grupos">Ver la experiencia para grupos</a>
+  </div>
+</section>
 
 <section class="agenda seccion" id="agenda" data-set="data-agenda=tiene_agenda" data-agenda="si">
   <div class="env">
