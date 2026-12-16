@@ -87,7 +87,9 @@
         "hora_fin": "22:30",
         "venta_desde": "2026-11-21",
         "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-4e08",
-        "_leeme": "3/12: el viernes 4/12 se canceló y los anotados pasaron a esta fecha (Leo: «Ok pasalo para el 18/12», aviso de Inscripciones). Evento de Tikzet 7daaeca1. 12 lugares, $2.600."
+        "_leeme": "3/12: el viernes 4/12 se canceló y los anotados pasaron a esta fecha (Leo: «Ok pasalo para el 18/12», aviso de Inscripciones). Evento de Tikzet 7daaeca1. 12 lugares, $2.600.",
+        "estado": "agotado",
+        "_leeme_estado": "16/12: se vendió el último lugar; Tikzet en 0 (aviso de la tarea «Aviso: se llenó una fecha»)."
       }
     ],
     "_leeme_mas_fechas": "mas_fechas: las fechas que vienen después de la segunda, en orden. Cuando pasa una fecha, la siguiente se corre sola (en el build y en el navegador, con estados.json). Sin link de Tikzet («link»: null), el botón de esa fecha lleva a WhatsApp."
