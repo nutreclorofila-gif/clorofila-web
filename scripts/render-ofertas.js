@@ -912,13 +912,13 @@ datos.curso.cursada_boleta = intensivo
   ? [
       semanales.length ? (semanales.length > 1 ? 'Los grupos de ' : 'El grupo de ') + losDias(semanales) +
         (semanales.length > 1 ? ' tienen' : ' tiene') + ' 12 clases de 2 horas, una por semana, durante tres meses.' : '',
-      quincenal ? 'El de ' + losDias([quincenal]) + ' tiene ' + quincenal.clases + ' encuentros de ' + duracion(quincenal) + ', ' + ritmoQuincenal + '.' : '',
+      quincenal ? 'El de ' + losDias([quincenal]) + ' tiene ' + quincenal.clases + ' encuentros de ' + duracion(quincenal) + ', ' + ritmoQuincenal + '.' + (quincenal.formato ? ' ' + quincenal.formato : '') : '',
       frasesIntensivo
     ].filter(Boolean).join(' ')
   : quincenal && semanales.length
   ? 'El curso dura tres meses. ' + (semanales.length > 1 ? 'Los grupos de ' : 'El grupo de ') + losDias(semanales) +
     (semanales.length > 1 ? ' tienen' : ' tiene') + ' 12 clases de 2 horas, una por semana. ' +
-    'El de ' + losDias([quincenal]) + ' tiene ' + quincenal.clases + ' encuentros de ' + duracion(quincenal) + ', ' + ritmoQuincenal + '.'
+    'El de ' + losDias([quincenal]) + ' tiene ' + quincenal.clases + ' encuentros de ' + duracion(quincenal) + ', ' + ritmoQuincenal + '.' + (quincenal.formato ? ' ' + quincenal.formato : '')
   : quincenal
   ? 'Son tres meses: ' + quincenal.clases + ' encuentros de ' + duracion(quincenal) + ', ' + ritmoQuincenal + ', ' +
     losDias([quincenal]) + '.'

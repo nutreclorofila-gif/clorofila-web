@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-UY" data-cambios="2026-12-16 2026-12-19 2026-12-20 2027-02-03 2027-02-04 2027-03-11 2027-03-12 2027-03-14">
+<html lang="es-UY" data-cambios="2026-12-20 2027-03-11 2027-03-12 2027-03-14">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -40,6 +40,8 @@
 /* Banda de fin de año (10/11), hasta el 20/12. */
 .fin-de-ano-portada{background:var(--musgo);border-block:1px solid var(--linea)}
 .fin-de-ano-portada[data-estado="sin-fecha"]{display:none}
+/* Grupos (11/12): bloque fijo; mientras se ve el de fin de año dice lo mismo, así que se oculta */
+.fin-de-ano-portada:not([data-estado="sin-fecha"]) ~ .grupos-portada{display:none}
 .fin-de-ano-caja{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem 2.5rem}
 .fin-de-ano-caja h2{font-size:var(--th-seccion);margin-bottom:.5rem}
 .fin-de-ano-caja p{color:var(--cal-med);max-width:52ch}
@@ -366,13 +368,13 @@ main h3{line-height:1.15}
 <header class="hero">
   <div class="hero-caja">
     <div class="hero-texto sube">
-      <h1>Aprendemos, compartimos y comemos mejor.</h1>
-      <p class="hero-bajada">En el curso, los <a href="/talleres" class="enlace-vivo">talleres de cocina en Montevideo</a> y las cenas de Parque Rodó te proponemos un espacio de <strong>disfrute</strong>: cocinar y comer de manera creativa, energética y nutritiva.</p>
+      <h1>Elaborás cada plato entendiendo qué pasa con los ingredientes.</h1>
+      <p class="hero-bajada">En el curso, los <a href="/talleres" class="enlace-vivo">talleres de cocina en Montevideo</a> y las cenas de Parque Rodó te proponemos un espacio de <strong>disfrute</strong>: cocinar y comer de manera creativa y nutritiva.</p>
       <div class="hero-acciones">
         <a href="#agenda" class="btn btn-primario">Ver las próximas fechas</a>
         <a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20quiero%20info%20de%20Clorofila." target="_blank" rel="noopener noreferrer" class="btn btn-linea">Escribinos por WhatsApp</a>
       </div>
-      <p class="hero-proximo"><!--o:html:portada_proximo_html-->La próxima fecha abierta es el taller de <a href="/talleres#alfajores" class="enlace-vivo" data-producto="agenda">Alfajores sin gluten</a> del martes 15 de diciembre. Cuesta $2.600. <a href="#agenda" class="enlace-vivo">Ver todas las fechas</a>.<!--/o--></p>
+      <p class="hero-proximo"><!--o:html:portada_proximo_html-->La próxima fecha abierta es el taller de <a href="/pastas" class="enlace-vivo" data-producto="agenda">Pastas sin gluten</a> del sábado 19 de diciembre. Cuesta $2.700. <a href="#agenda" class="enlace-vivo">Ver todas las fechas</a>.<!--/o--></p>
     </div>
     <figure class="portada-foto">
       <picture>
@@ -439,7 +441,7 @@ main h3{line-height:1.15}
             <li>Tartas saladas y platos principales completos</li>
             <li>Chocolates, ganache, helados y budines</li>
           </ul>
-          <p class="curso-cuando"><!--o:curso.inicio_frase-->Dos grupos empiezan en febrero de 2027: el martes 2 y el miércoles 3. Otros tres empiezan en marzo de 2027: el miércoles 10, el jueves 11 y el sábado 13.<!--/o--></p>
+          <p class="curso-cuando"><!--o:curso.inicio_frase-->Los tres grupos empiezan en marzo de 2027: el miércoles 10, el jueves 11 y el sábado 13.<!--/o--></p>
           <a href="/curso" class="enlace-flecha enlace-salida">Ver el curso <span class="circulo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         </div>
       </div>
@@ -450,9 +452,9 @@ main h3{line-height:1.15}
         </figure>
         <div class="propuesta-texto">
           <span class="senal">Talleres intensivos de un día</span>
-          <h3>Elaborás pan sin gluten, pastas, fermentos y quesos.</h3>
+          <h3>Elaborás pan, pastas y alfajores sin gluten, fermentos y quesos vegetales.</h3>
           <p>Cada taller trabaja una sola técnica en una clase, de la primera mezcla hasta la mesa.</p>
-          <div class="tira-talleres"><!--o:html:talleres_tira_html--><a href="/pastas" data-estado="abierto"><strong>Pastas sin gluten</strong><span>Amasás, estirás y armás cada forma vos.</span><small>sábado 19 de diciembre</small></a><a href="/talleres#alfajores" data-estado="abierto"><strong>Alfajores sin gluten</strong><span>Armás la masa, la ganache y los rellenos con técnica pastelera.</span><small>martes 15 de diciembre</small></a><a href="/talleres#fermentacion"><strong>Fermentación de vegetales</strong><span>Hacemos chucrut, kimchi y encurtidos.</span></a><a href="/talleres#pan-sin-gluten"><strong>Pan sin gluten con masa madre</strong><span>Trabajamos la hidratación, la fermentación y la miga, con masa madre real y sin aditivos.</span></a><a href="/talleres#quesos-vegetales"><strong>Quesos vegetales</strong><span>Partimos del cajú y otras semillas para llegar a piezas madurables.</span></a><a href="/talleres" class="enlace-vivo">Ver todos los talleres</a><!--/o--></div>
+          <div class="tira-talleres"><!--o:html:talleres_tira_html--><a href="/pastas" data-estado="abierto"><strong>Pastas sin gluten</strong><span>Amasás, estirás y armás cada forma vos.</span><small>sábado 19 de diciembre</small></a><a href="/talleres#fermentacion"><strong>Fermentación de vegetales</strong><span>Hacemos chucrut, kimchi y encurtidos.</span></a><a href="/talleres#pan-sin-gluten"><strong>Pan sin gluten con masa madre</strong><span>Trabajamos la hidratación, la fermentación y la miga, con masa madre real y sin aditivos.</span></a><a href="/talleres#alfajores"><strong>Alfajores sin gluten</strong><span>Armás la masa, la ganache y los rellenos con técnica pastelera.</span></a><a href="/talleres#quesos-vegetales"><strong>Quesos vegetales</strong><span>Partimos del cajú y otras semillas para llegar a piezas madurables.</span></a><a href="/talleres" class="enlace-vivo">Ver todos los talleres</a><!--/o--></div>
         </div>
       </div>
     </div>
@@ -462,13 +464,13 @@ main h3{line-height:1.15}
 <section class="seccion" id="experiencia">
   <div class="env afiche-caja">
     <figure class="afiche-foto"><picture><source srcset="img-tapeo-leo-700.webp 700w, img-tapeo-leo.webp 1000w" sizes="(max-width: 900px) calc(100vw - 3rem), 44vw" type="image/webp"><img src="img-tapeo-leo.jpg" width="1000" height="666" alt="Leonardo Lemes explicando una preparación durante la Cena y Taller de Tapeo" loading="lazy" decoding="async"></picture></figure>
-    <article class="afiche" data-set="data-precio=tapeo.tiene_precio" data-precio="si">
+    <article class="afiche" data-set="data-precio=tapeo.tiene_precio" data-precio="no">
       <h2>Una noche donde cocinás, aprendés y compartís.</h2>
-      <span class="dato"><!--o:tapeo.dato_portada-->Una noche, el viernes 18 de diciembre<!--/o--></span>
+      <span class="dato"><!--o:tapeo.dato_portada-->Una noche, con fecha a confirmar<!--/o--></span>
       <h3>Cena y Taller de Tapeo</h3>
-      <p>Cocinamos entre todos, cada uno en su puesto. <!--o:tapeo.menu_corto-->Gyozas de hongos y verduras, gírgolas asadas, buñuelos de chucrut y croquetas de puerro<!--/o--> son las cuatro tapas de la noche. Después nos sentamos a comerlas con las dos copas de vino o kombucha que entran, y nos quedamos en la sobremesa. <!--o:tapeo.cupos_frase-->Cada noche tiene 12 lugares.<!--/o--></p>
+      <p>Cocinamos entre todos, cada uno en su puesto. <!--o:tapeo.menu_corto-->Gyozas de hongos y verduras, gírgolas asadas, buñuelos de chucrut y croquetas de puerro<!--/o--> son las cuatro tapas de la noche. Después nos sentamos a comerlas con las dos copas de vino o kombucha que entran, y nos quedamos en la sobremesa. <!--o:tapeo.cupos_frase-->Las fechas se abren según la demanda.<!--/o--></p>
       <div class="prop-pie">
-        <a href="/tapeo" class="btn" data-producto="tapeo"><!--o:tapeo.ver_boton-->Ver la cena de tapeo<!--/o--></a>
+        <a href="/tapeo" class="btn" data-producto="tapeo"><!--o:tapeo.ver_boton-->Ver cómo es la noche<!--/o--></a>
       </div>
       <p class="otras">¿La querés solo para tu grupo? <a href="/grupos" class="enlace-vivo">Experiencia gastronómica para grupos</a></p>
       <p class="otras">¿Para tu empresa? <a href="/team-building" class="enlace-vivo">Team building gastronómico</a></p>
@@ -478,13 +480,26 @@ main h3{line-height:1.15}
 </section>
 </div>
 
+<!-- Grupos (11/12, evaluaciones de la web): una línea propia en la portada, no un
+     enlace suelto debajo del tapeo. Sin precio: se define con cada grupo. -->
+<section class="seccion-sm fin-de-ano-portada grupos-portada">
+  <div class="env fin-de-ano-caja">
+    <div>
+      <h2>Armamos la noche solo para tu grupo.</h2>
+      <p>Puede ser un cumpleaños, una despedida o una salida con amigos. Entre todos cocinan cuatro tapas y después comparten la mesa. La fecha y el horario los eligen ustedes.</p>
+      <p>Si es con tu equipo de trabajo, el <a href="/team-building" class="enlace-vivo">team building gastronómico</a> está pensado para empresas.</p>
+    </div>
+    <a href="/grupos" class="btn btn-primario" data-producto="grupos">Ver la experiencia para grupos</a>
+  </div>
+</section>
+
 <section class="agenda seccion" id="agenda" data-set="data-agenda=tiene_agenda" data-agenda="si">
   <div class="env">
     <div class="agenda-cabeza">
       <h2>Próximas fechas</h2>
       <p class="dato" style="max-width:30ch;font-size:var(--t-nota);color:var(--cal-baja)"><a href="/talleres" class="enlace-vivo">Los talleres</a> que todavía no tienen fecha se abren por demanda. Dejanos tu interés y te avisamos cuando abramos uno.</p>
     </div>
-    <ul class="agenda-grid" tabindex="0" aria-label="Próximas fechas: deslizá para ver todas"><!--o:html:agenda_html--><li class="agenda-item" data-estado="abierto" data-tipo="taller"><span class="agenda-etiqueta">Fecha abierta</span><span class="agenda-dia" aria-hidden="true">15</span><p class="agenda-nombre">Alfajores sin gluten</p><p class="agenda-cuando">martes 15 de diciembre · 19:00 a 22:30 h</p><a href="/talleres#alfajores" class="agenda-link" data-producto="agenda">Ver el taller</a></li><li class="agenda-item" data-estado="abierto" data-tipo="tapeo"><span class="agenda-etiqueta">Inscripciones abiertas</span><span class="agenda-dia" aria-hidden="true">18</span><p class="agenda-nombre">Cena y Taller de Tapeo</p><p class="agenda-cuando">viernes 18 de diciembre · 19:00 a 22:30 h</p><a href="/tapeo" class="agenda-link" data-producto="agenda">Ver la cena de tapeo</a></li><li class="agenda-item" data-estado="abierto" data-tipo="taller"><span class="agenda-etiqueta">Fecha abierta</span><span class="agenda-dia" aria-hidden="true">19</span><p class="agenda-nombre">Pastas sin gluten</p><p class="agenda-cuando">sábado 19 de diciembre · 15:00 a 18:30 h</p><a href="/pastas" class="agenda-link" data-producto="agenda">Ver el taller</a></li><li class="agenda-item" data-estado="abierto" data-tipo="curso" data-inicio-iso="2027-02-02"><span class="agenda-etiqueta" data-cuenta>Grupos abiertos</span><span class="agenda-dia" aria-hidden="true">2</span><p class="agenda-nombre">Curso de cocina saludable</p><p class="agenda-cuando">Arranca el martes 2 de febrero de 2027 · 19:00 a 21:00 h</p><a href="/curso" class="agenda-link" data-producto="agenda">Ver el curso</a></li><li class="agenda-item" data-estado="abierto" data-tipo="curso" data-inicio-iso="2027-02-03"><span class="agenda-etiqueta" data-cuenta>Grupos abiertos</span><span class="agenda-dia" aria-hidden="true">3</span><p class="agenda-nombre">Curso de cocina saludable</p><p class="agenda-cuando">Arranca el miércoles 3 de febrero de 2027 · 10:00 a 12:00 h</p><a href="/curso" class="agenda-link" data-producto="agenda">Ver el curso</a></li><li class="agenda-item" data-estado="abierto" data-tipo="curso" data-inicio-iso="2027-03-10"><span class="agenda-etiqueta" data-cuenta>Grupos abiertos</span><span class="agenda-dia" aria-hidden="true">10</span><p class="agenda-nombre">Curso de cocina saludable</p><p class="agenda-cuando">Arranca el miércoles 10 de marzo de 2027 · 19:00 a 21:00 h</p><a href="/curso" class="agenda-link" data-producto="agenda">Ver el curso</a></li><li class="agenda-item" data-estado="abierto" data-tipo="curso" data-inicio-iso="2027-03-11"><span class="agenda-etiqueta" data-cuenta>Grupos abiertos</span><span class="agenda-dia" aria-hidden="true">11</span><p class="agenda-nombre">Curso de cocina saludable</p><p class="agenda-cuando">Arranca el jueves 11 de marzo de 2027 · 10:00 a 12:00 h</p><a href="/curso" class="agenda-link" data-producto="agenda">Ver el curso</a></li><li class="agenda-item" data-estado="abierto" data-tipo="curso" data-inicio-iso="2027-03-13"><span class="agenda-etiqueta" data-cuenta>Grupos abiertos</span><span class="agenda-dia" aria-hidden="true">13</span><p class="agenda-nombre">Curso de cocina saludable</p><p class="agenda-cuando">Arranca el sábado 13 de marzo de 2027 · 15:00 a 18:30 h</p><a href="/curso" class="agenda-link" data-producto="agenda">Ver el curso</a></li><!--/o--></ul>
+    <ul class="agenda-grid" tabindex="0" aria-label="Próximas fechas: deslizá para ver todas"><!--o:html:agenda_html--><li class="agenda-item" data-estado="abierto" data-tipo="taller"><span class="agenda-etiqueta">Fecha abierta</span><span class="agenda-dia" aria-hidden="true">19</span><p class="agenda-nombre">Pastas sin gluten</p><p class="agenda-cuando">sábado 19 de diciembre · 15:00 a 18:30 h</p><a href="/pastas" class="agenda-link" data-producto="agenda">Ver el taller</a></li><li class="agenda-item" data-estado="abierto" data-tipo="curso" data-inicio-iso="2027-03-10"><span class="agenda-etiqueta" data-cuenta>Grupos abiertos</span><span class="agenda-dia" aria-hidden="true">10</span><p class="agenda-nombre">Curso de cocina saludable</p><p class="agenda-cuando">Arranca el miércoles 10 de marzo de 2027 · 19:00 a 21:00 h</p><a href="/curso" class="agenda-link" data-producto="agenda">Ver el curso</a></li><li class="agenda-item" data-estado="abierto" data-tipo="curso" data-inicio-iso="2027-03-11"><span class="agenda-etiqueta" data-cuenta>Grupos abiertos</span><span class="agenda-dia" aria-hidden="true">11</span><p class="agenda-nombre">Curso de cocina saludable</p><p class="agenda-cuando">Arranca el jueves 11 de marzo de 2027 · 10:00 a 12:00 h</p><a href="/curso" class="agenda-link" data-producto="agenda">Ver el curso</a></li><li class="agenda-item" data-estado="abierto" data-tipo="curso" data-inicio-iso="2027-03-13"><span class="agenda-etiqueta" data-cuenta>Grupos abiertos</span><span class="agenda-dia" aria-hidden="true">13</span><p class="agenda-nombre">Curso de cocina saludable</p><p class="agenda-cuando">Arranca el sábado 13 de marzo de 2027 · 15:00 a 18:30 h</p><a href="/curso" class="agenda-link" data-producto="agenda">Ver el curso</a></li><li class="agenda-item" data-estado="sin-fecha" data-tipo="tapeo"><span class="agenda-etiqueta">Próxima fecha a confirmar</span><span class="agenda-dia" aria-hidden="true"></span><p class="agenda-nombre">Cena y Taller de Tapeo</p><p class="agenda-cuando">Se abre según la demanda</p><a href="/tapeo" class="agenda-link" data-producto="agenda">Ver cómo es la noche</a></li><!--/o--></ul>
   </div>
 </section>
 
@@ -623,7 +638,7 @@ main h3{line-height:1.15}
   <div class="pie-caja">
     <div class="pie-marca">
       <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
-      <p class="pie-lema">Cocinamos y comemos de manera creativa, energética y nutritiva.</p>
+      <p class="pie-lema">Cocinamos y comemos de manera creativa y nutritiva.</p>
       <p class="dato" style="color:var(--cal-baja);text-transform:none;letter-spacing:.02em"><a href="/contacto">Maldonado 1976 esq. Blanes, Parque Rodó, Montevideo</a></p>
     </div>
     <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Todos los talleres</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>

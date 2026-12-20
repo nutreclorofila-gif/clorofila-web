@@ -117,7 +117,8 @@ recetas. Enseñamos a entender."**, en las 27 páginas. Dice qué no hacemos,
 usa el mismo verbo negado y enseguida afirmado, y encima se apoya en el eje de
 la receta que Leo pidió dejar de usar como argumento. Quedó
 **"Cocinamos y comemos de manera creativa, energética y nutritiva."**, que son
-sus palabras del PDF. Sobrevivió tanto porque `npm run texto` sacaba el
+sus palabras del PDF. Desde el 11/12/2026 dice **"creativa y nutritiva"**: Leo
+pidió sacar «energética», que no explicaba nada. Sobrevivió tanto porque `npm run texto` sacaba el
 `<footer>` antes de revisar; desde el 13/9/2026 el pie se revisa (una vez, que
 es el mismo en todas) y esta forma tiene su propio detector.
 
