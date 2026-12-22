@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
-<link rel="stylesheet" href="base.css?v=74">
+<link rel="stylesheet" href="base.css?v=75">
 <style>
 /* /lugares (3/12): el taller de Clorofila llevado a bodegas, olivares,
    retiros, hoteles y posadas. Texto de G-fichas-por-rubro.md, aprobado en el
@@ -56,6 +56,10 @@
 .lug-grilla p{font-size:var(--t-chico)}
 .lug-cierre{padding-block:clamp(2.5rem,5vw,4rem);border-top:1px solid var(--linea)}
 .lug-cierre .btn{margin-top:1rem}
+.lug-foto{margin:0;line-height:0}
+.lug-foto img{width:100%;height:auto;border-radius:0 90px 0 90px}
+@media(min-width:900px){.lug-cabeza{display:grid;grid-template-columns:1.15fr .85fr;gap:3.5rem;align-items:center}}
+@media(max-width:899px){.lug-foto{margin-top:1.75rem}}
 </style>
 <!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
 <script src="consent.js?v=20261008" defer></script>
@@ -86,7 +90,7 @@
       <li class="nav-sec"><a href="/sobre">Sobre Clorofila</a></li>
       <li class="nav-sec"><a href="/gift-card">Regalar</a></li>
       <li class="nav-sec"><a href="/contacto">Contacto</a></li>
-      <li><a href="/curso" class="nav-cta">Ver el curso</a></li>
+      <li><a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20quisiera%20coordinar%20una%20llamada%20de%2015%20minutos%20para%20un%20taller%20en%20nuestro%20lugar.%20Somos%20__%20y%20estamos%20en%20__." target="_blank" rel="noopener noreferrer" class="nav-cta" data-producto="lugares">Conversemos</a></li>
     </ul>
     <button class="hamburguesa" id="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
   </div>
@@ -94,12 +98,15 @@
 
 <main id="principal">
 <header class="lug-hero">
-  <div class="env">
+  <div class="env lug-cabeza">
+    <div>
     <span class="senal">Bodegas, olivares, retiros y hoteles</span>
     <h1>Un taller de cocina en su bodega, su retiro o su hotel.</h1>
     <p class="bajada">Todos cocinan y todos comen lo mismo. Armamos un menú de estación que puede comer toda la mesa, incluso quien no come gluten o tiene una alergia, si nos avisan antes.</p>
     <p>Clorofila es un estudio de cocina saludable de Parque Rodó, Montevideo, que funciona desde 2013. Llevamos el taller a su lugar y el menú lo armamos con ustedes.</p>
     <a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20quisiera%20coordinar%20una%20llamada%20de%2015%20minutos%20para%20un%20taller%20en%20nuestro%20lugar.%20Somos%20__%20y%20estamos%20en%20__." target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-producto="lugares">Coordinar una llamada de 15 minutos</a>
+    </div>
+    <figure class="lug-foto"><picture><source srcset="img-tapeo-mesa-700.webp 700w, img-tapeo-mesa.webp 1200w" sizes="(max-width: 900px) calc(100vw - 3rem), 480px" type="image/webp"><img src="img-tapeo-mesa.jpg" width="1200" height="675" alt="Un grupo cocina en la mesa del estudio de Clorofila" fetchpriority="high" decoding="async"></picture></figure>
   </div>
 </header>
 

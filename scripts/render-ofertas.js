@@ -194,6 +194,19 @@ for (const [id, t] of Object.entries(datos.talleres)) {
   }
   t.id = id;
 }
+
+/* Sin fecha abierta pero con el mes ya decidido, se dice el mes (Leo, 12/12: «en
+   febrero volvemos con todos los talleres»). Pasado hasta_iso, o con el mes
+   vacío, todo vuelve solo a «se abre según la demanda». */
+const PROX = datos.proximas_fechas || {};
+const MES_PROX = (PROX.mes && PROX.hasta_iso && !esPasado(PROX.hasta_iso)) ? PROX.mes : '';
+const FRASE_PROX = 'Las próximas fechas son en ' + MES_PROX + '.';
+const DIA_PROX = MES_PROX ? MES_PROX.charAt(0).toUpperCase() + MES_PROX.slice(1) + ', día a confirmar' : '';
+if (MES_PROX) {
+  [datos.tapeo].concat(Object.values(datos.talleres)).forEach(function (x) {
+    if (x && x.estado === 'sin-fecha') x.fecha_texto = DIA_PROX;
+  });
+}
 for (const g of datos.curso.grupos) {
   if (esPasado(g.inicio_iso) && g.estado !== 'cerrado') g.estado = 'cerrado';
 }
@@ -211,7 +224,7 @@ t.estado_texto =
   t.estado === 'agotado' ? 'Agotado' :
   t.estado === 'ultimos' ? 'Últimos lugares' :
   t.estado === 'abierto' ? 'Inscripciones abiertas' :
-  'Próxima fecha a confirmar';
+  (MES_PROX ? 'Próximas fechas en ' + MES_PROX : 'Próxima fecha a confirmar');
 
 t.precio_texto = t.precio || '';
 // Sin fecha confirmada no se muestra precio: no está garantizado para la
@@ -251,7 +264,7 @@ function fechasTapeo(t) {
 // así que sin fecha publicaba "Sin fecha confirmada · 19:00 a 22:30 h · $2.600
 // por persona": justo el precio que la regla de arriba dice no publicar.
 t.linea = t.estado === 'sin-fecha'
-  ? 'Las fechas se publican según la demanda. Escribinos y te avisamos.'
+  ? (MES_PROX ? FRASE_PROX + ' Escribinos y te avisamos apenas salgan.' : 'Las fechas se publican según la demanda. Escribinos y te avisamos.')
   : [fechasTapeo(t), t.horario_texto, t.precio_texto].filter(Boolean).join(' · ');
 
 /* Los avisos de «no hay fecha» y «se llenó» iban fijos en el HTML y se ocultaban con CSS
@@ -260,9 +273,11 @@ t.linea = t.estado === 'sin-fecha'
    fecha abierta» (una revisión externa del 9/10 lo tomó al pie de la letra).
    Ahora el texto solo existe cuando no hay fecha. */
 t.aviso_sin_fecha = t.estado === 'sin-fecha'
-  ? 'Todavía no hay fecha abierta. Escribinos y te avisamos cuando abramos la próxima.' : '';
+  ? (MES_PROX ? FRASE_PROX + ' Escribinos y te avisamos apenas salgan.' : 'Todavía no hay fecha abierta. Escribinos y te avisamos cuando abramos la próxima.') : '';
 t.contacto_sin_fecha = t.estado === 'sin-fecha'
-  ? 'Todavía no hay fecha abierta. Dejanos tu mensaje y te avisamos cuando abramos la próxima.' : '';
+  ? (MES_PROX ? FRASE_PROX + ' Dejanos tu mensaje y te avisamos apenas salgan.' : 'Todavía no hay fecha abierta. Dejanos tu mensaje y te avisamos cuando abramos la próxima.') : '';
+// «Reservá tu lugar» arriba de «sin fecha» ofrecía algo que no se podía hacer (22/12).
+t.comanda_titulo = (t.estado === 'sin-fecha' || t.estado === 'agotado') ? 'Datos de la noche' : 'Reservá tu lugar';
 t.aviso_agotado = t.estado === 'agotado'
   ? 'Esta fecha se llenó. Escribinos y te anotamos para la próxima.' : '';
 // La versión corta, la de la ficha del tapeo en /experiencias.
@@ -354,11 +369,11 @@ t.wa_texto =
 t.cupos_frase =
   t.estado === 'agotado'   ? 'Esta fecha ya se llenó.' :
   t.estado === 'ultimos'   ? 'Quedan pocos lugares.' :
-  t.estado === 'sin-fecha' ? 'Las fechas se abren según la demanda.' :
+  t.estado === 'sin-fecha' ? (MES_PROX ? FRASE_PROX : 'Las fechas se abren según la demanda.') :
   'Cada noche tiene ' + t.cupos_total + ' lugares.';
 
 t.resumen_texto =
-  t.estado === 'sin-fecha' ? 'sin fecha abierta por ahora; las fechas se publican según la demanda' :
+  t.estado === 'sin-fecha' ? (MES_PROX ? 'próximas fechas en ' + MES_PROX + ', con el día a confirmar' : 'sin fecha abierta por ahora; las fechas se publican según la demanda') :
   t.estado === 'agotado'   ? 'fecha ' + t.fecha_texto + ', sin lugares disponibles' :
   (t.segunda_fecha && t.segunda_fecha.texto
     ? 'próximas fechas ' + unirConY(textosDeFechas(t)) + ', ' + t.horario_texto +
@@ -505,7 +520,7 @@ t.fechas_texto = fechasTapeo(t);
 t.dato_portada = (function () {
   const s = t.segunda_fecha;
   // Sin fecha decía «Una noche, el Sin fecha confirmada» (pasaba desde el 31/10).
-  if (t.estado === 'sin-fecha' || /^sin fecha/i.test(t.fecha_texto)) return 'Una noche, con fecha a confirmar';
+  if (t.estado === 'sin-fecha' || /^sin fecha/i.test(t.fecha_texto)) return MES_PROX ? 'Una noche, con próximas fechas en ' + MES_PROX : 'Una noche, con fecha a confirmar';
   const todas = textosDeFechas(t);
   // Con tres o más, nombrarlas todas no entra en la tarjeta.
   if (todas.length > 2) {
@@ -548,7 +563,7 @@ for (const [id, w] of Object.entries(datos.talleres)) {
     // línea de abajo y el aviso de la intro, /talleres decía trece veces que no
     // hay nada. Esto dice lo mismo contando cómo funciona, que es lo que la
     // persona necesita para saber qué hacer.
-    'Se abre por demanda';
+    (MES_PROX ? 'Próximas fechas en ' + MES_PROX : 'Se abre por demanda');
 
   // Una sola línea con lo que decide la compra: cuándo y cuánto.
   // Sin fecha, la línea repetía en cada tarjeta lo que ya dice el botón de
@@ -560,16 +575,17 @@ for (const [id, w] of Object.entries(datos.talleres)) {
   // Lo que lee llms.txt. Decía solo «Fecha abierta», sin día ni precio, y es
   // justo lo que preguntan a ChatGPT. Mismo criterio que tapeo.resumen_texto.
   w.resumen_texto =
-    w.estado === 'sin-fecha' ? 'sin fecha abierta por ahora; se abre según la demanda' :
+    w.estado === 'sin-fecha' ? (MES_PROX ? 'próximas fechas en ' + MES_PROX + ', con el día a confirmar' : 'sin fecha abierta por ahora; se abre según la demanda') :
     w.estado === 'agotado'   ? 'fecha ' + w.fecha_texto + ', sin lugares disponibles' :
     'próxima fecha ' + [w.fecha_texto, w.hora, w.precio].filter(Boolean).join(', ') +
       (w.cupos_total ? ', solo ' + w.cupos_total + ' lugares' : '');
 
   // Igual que en el tapeo: el aviso de «sin fecha» solo existe cuando no hay fecha.
   w.aviso_sin_fecha = w.estado === 'sin-fecha'
-    ? 'Este taller se abre por demanda, cuando se junta un grupo. Escribinos y te avisamos apenas haya fecha.' : '';
+    ? (MES_PROX ? FRASE_PROX + ' Escribinos y te avisamos apenas salgan.' : 'Este taller se abre por demanda, cuando se junta un grupo. Escribinos y te avisamos apenas haya fecha.') : '';
+  w.comanda_titulo = (w.estado === 'sin-fecha' || w.estado === 'agotado') ? 'Datos del taller' : 'Reservá tu lugar';
   w.contacto_sin_fecha = w.estado === 'sin-fecha'
-    ? 'Todavía no hay fecha abierta. Dejanos tu mensaje y te avisamos cuando abramos la próxima.' : '';
+    ? (MES_PROX ? FRASE_PROX + ' Dejanos tu mensaje y te avisamos apenas salgan.' : 'Todavía no hay fecha abierta. Dejanos tu mensaje y te avisamos cuando abramos la próxima.') : '';
   w.aviso_agotado = w.estado === 'agotado'
     ? 'Esta fecha se llenó. Escribinos y te anotamos para la próxima.' : '';
 
@@ -985,13 +1001,16 @@ datos.curso.inicio_frase = abiertos.length === 0 ? 'La próxima edición todaví
   : 'Cada grupo empieza en una fecha distinta: el ' + conO(abiertos.map(function (g, i) {
       return (i ? 'el ' : '') + sinArranca(g);
     })) + '.';
-// Versión corta para los rótulos: «Arranca el 7 de octubre o el 8 de octubre».
+datos.curso.cuando = abiertos.length === 0 ? 'Próxima edición a confirmar'
+  : mismoMes ? 'Empieza en ' + mismoMes : 'Inscripciones abiertas';
+// Versión corta para los rótulos. Con varios grupos decía «Arranca el 10, el 11 o
+// el 13»: sin sujeto, la forma que Leo marcó el 10/11 (regla 17 de la guía).
 datos.curso.inicio_corto = porMes.length > 1 && porMes.every(function (m) { return m.mes; })
   ? 'Arranca en ' + conO(porMes.map(function (m, i) {
       return (i ? 'en ' : '') + (i < porMes.length - 1 ? m.mes.replace(/ de \d{4}$/, '') : m.mes);
     }))
   : abiertos.length > 1
-  ? 'Arranca el ' + conO(abiertos.map(function (g, i) {
+  ? 'Los grupos empiezan el ' + enumerar(abiertos.map(function (g, i) {
       const t = sinArranca(g).replace(/^\S+\s+/, '');
       return (i ? 'el ' : '') + (mismoMes ? t.replace(/ de [a-zé]+( de \d{4})?$/, '') : t);
     })) + (mismoMes ? ' de ' + mismoMes : '')
@@ -1243,8 +1262,9 @@ abiertos.forEach(function (g) {
 // promete un día que no está.
 if (t.estado === 'sin-fecha' || !t.fecha_iso) {
   agenda.push({
-    iso: '9999-12-31', nombre: 'Cena y Taller de Tapeo',
-    fecha: 'Se abre según la demanda', hora: '', precio: '',
+    // Con el mes anunciado va en su lugar del calendario: febrero, antes que marzo (22/12).
+    iso: MES_PROX ? PROX.hasta_iso.slice(0, 8) + '01' : '9999-12-31', nombre: 'Cena y Taller de Tapeo',
+    fecha: DIA_PROX || 'Se abre según la demanda', hora: '', precio: '',
     estado: 'sin-fecha', etiqueta: t.estado_texto,
     link: '/tapeo', cta: t.ver_boton
   });
@@ -1280,7 +1300,7 @@ datos.agenda_html = agenda.map(function (e) {
      sigue diciendo el día exacto, así que no se pierde información. */
   /* El día va grande, como en una entrada. Es solo dibujo: el renglón de
      abajo ya dice la fecha completa, así que el lector de pantalla lo saltea. */
-  var dia = /^\d{4}-\d{2}-\d{2}/.test(e.iso) && e.iso.indexOf('9999') !== 0 ? parseInt(e.iso.slice(8, 10), 10) : 0;
+  var dia = e.estado === 'sin-fecha' ? (MES_PROX ? MES_PROX.charAt(0).toUpperCase() + MES_PROX.slice(1, 3) : '') : /^\d{4}-\d{2}-\d{2}/.test(e.iso) && e.iso.indexOf('9999') !== 0 ? parseInt(e.iso.slice(8, 10), 10) : 0;
   var tipo = e.link === '/tapeo' ? 'tapeo' : (e.link === '/curso' ? 'curso' : 'taller');
   return '<li class="agenda-item" data-estado="' + e.estado + '" data-tipo="' + tipo + '"' +
     (e.cuenta ? ' data-inicio-iso="' + escapar(e.cuenta) + '"' : '') + '>' +
@@ -1403,10 +1423,14 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
      distinguían nada entre uno y otro. */
   /* Sin «el día entero» ni «te llevás a casa»: pastas dura tres horas y media
      y lo que se cocina se comparte al cierre (Tikzet, 3/10). */
+  datos.talleres_aviso = MES_PROX ? 'tienen sus próximas fechas en ' + MES_PROX + '. Dejanos tu interés y te avisamos apenas salgan.'
+    : 'que todavía no tienen fecha se abren por demanda. Dejanos tu interés y te avisamos cuando abramos uno.';
+  // La carta de la portada: cuándo son los talleres, en pocas palabras (22/12).
+  datos.talleres_cuando = conFecha.length ? 'Hay fechas abiertas' : (MES_PROX ? 'Próximas fechas en ' + MES_PROX : 'Se abren según la demanda');
   datos.talleres_bajada = 'Cada taller trabaja una sola técnica en una clase, de la primera mezcla hasta la mesa. '
     + 'Los ingredientes van incluidos. '
     + (conFecha.length === 0
-        ? 'Ahora mismo ninguno tiene fecha: los abrimos según la demanda y te avisamos.'
+        ? (MES_PROX ? FRASE_PROX + ' Escribinos y te avisamos apenas salgan.' : 'Ahora mismo ninguno tiene fecha: los abrimos según la demanda y te avisamos.')
         : conFecha.length === 1
           ? 'Un taller tiene fecha abierta; los otros se abren según la demanda.'
           // «Hay 3 con fecha abierta» se leía sin sustantivo (revisión del 20/10).

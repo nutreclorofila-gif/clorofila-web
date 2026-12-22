@@ -354,7 +354,9 @@ h2 + p{margin-top:.55rem}
 .centrado{text-align:center}
 .centrado p,.centrado h2{margin-inline:auto}
 .centrado .senal{justify-content:center}
-.enlace-vivo{color:var(--brote);font-weight:600;border-bottom:1px solid transparent;transition:border-color .2s;display:inline-block;padding-block:.3rem}
+/* En línea (22/12): como bloque, en celular caía entero al renglón siguiente,
+   partía la oración y dejaba el punto final solo en otro renglón. */
+.enlace-vivo{color:var(--brote);font-weight:600;border-bottom:1px solid transparent;transition:border-color .2s}
 .enlace-vivo:hover{border-bottom-color:var(--brote)}
 /* Los enlaces vivos que cierran un bloque («Cómo llegar», «Ver el perfil
    completo», «Los talleres de un día») medían entre 29 y 37 px de alto. La
@@ -422,10 +424,10 @@ h2 + p{margin-top:.55rem}
 .comanda::before,.comanda::after{content:"";position:absolute;left:0;right:0;height:7px;background:radial-gradient(circle at 5px 0, transparent 0 5px, var(--musgo) 5.5px) 0 0/10px 7px repeat-x}
 .comanda::before{top:-6px;transform:rotate(180deg)}
 .comanda::after{bottom:-6px}
-.comanda-cabeza{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding-bottom:.75rem;border-bottom:1px dashed var(--linea-fuerte)}
+.comanda-cabeza{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem 1rem;padding-bottom:.75rem;border-bottom:1px dashed var(--linea-fuerte)}
 /* Sin letra de máquina ni mayúsculas espaciadas: eran lo que más delataba
    una plantilla (revisión del 30/9). Queda el papel dentado; el texto se lee. */
-.comanda-titulo{font-family:var(--display);font-size-adjust:var(--display-ajuste);font-weight:600;font-size:var(--t-bajada);letter-spacing:-.01em;color:var(--cal)}
+.comanda-titulo{white-space:nowrap;font-family:var(--display);font-size-adjust:var(--display-ajuste);font-weight:600;font-size:var(--t-bajada);letter-spacing:-.01em;color:var(--cal)}
 .comanda-estado{font-family:var(--texto);font-size:var(--t-nota);color:var(--brote);white-space:nowrap}
 [data-estado="ultimos"] .comanda-estado{color:var(--fermento)}
 [data-estado="agotado"] .comanda-estado,[data-estado="sin-fecha"] .comanda-estado{color:var(--cal-baja)}

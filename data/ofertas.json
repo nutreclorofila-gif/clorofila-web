@@ -1,5 +1,10 @@
 {
   "_leeme": "Este archivo manda sobre las fechas, precios y estado de cada propuesta. Editalo y publicá: la web se regenera sola. Ver docs/editar-ofertas.md antes de tocarlo. No se publica cuántos lugares quedan: es un dato que depende de que alguien lo actualice a mano.",
+  "proximas_fechas": {
+    "_leeme": "Lo que dicen el tapeo y los talleres cuando no tienen fecha abierta. Leo, 12/12: «en febrero volvemos con todos los talleres». Vale hasta hasta_iso; después el sitio vuelve solo a «se abre según la demanda». Con mes vacío, también. Al cargar una fecha en un taller, ese taller muestra su fecha y no esto.",
+    "mes": "febrero",
+    "hasta_iso": "2027-02-28"
+  },
   "tapeo": {
     "estado": "agotado",
     "_leeme_estado": "22/10: el 23/10 se llenó. Con la primera fecha agotada y otra con lugar después, la web muestra como primera la siguiente con lugar.",

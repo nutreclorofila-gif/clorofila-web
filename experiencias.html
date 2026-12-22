@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-UY">
+<html lang="es-UY" data-cambios="2027-03-01 2027-03-11 2027-03-12 2027-03-14">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -34,9 +34,9 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
-<link rel="stylesheet" href="base.css?v=74">
+<link rel="stylesheet" href="base.css?v=75">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://clorofila.uy/experiencias#page","url":"https://clorofila.uy/experiencias","name":"Experiencias gastronómicas — Clorofila Montevideo","inLanguage":"es-UY","about":{"@id":"https://clorofila.uy/#organization"},"mainEntity":{"@type":"ItemList","name":"Experiencias de cocina basada en plantas en Montevideo","description":"Actividades puntuales en Parque Rodó, Montevideo: se cocina en grupo y después se cena lo que se preparó.","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Event","@id":"https://clorofila.uy/tapeo#evento","name":"Cena y Taller de Tapeo","url":"https://clorofila.uy/tapeo","eventStatus":"https://schema.org/EventPostponed","maximumAttendeeCapacity":12,"startDate":"2026-12-18T19:00:00-03:00","endDate":"2026-12-18T22:30:00-03:00","location":{"@type":"Place","name":"Clorofila Estudio de Cocina","address":{"@type":"PostalAddress","streetAddress":"Maldonado 1976 esq. Blanes","addressLocality":"Montevideo","addressCountry":"UY"}},"description":"Una noche de cocina y mesa compartida en Clorofila: se cocina en grupo (Gyozas de hongos y verduras, gírgolas asadas, buñuelos de chucrut y croquetas de puerro) y después se cena todo lo preparado, con las dos copas de vino o kombucha que entran.","performer":{"@type":"Person","name":"Leonardo Lemes"},"image":"https://clorofila.uy/img-tapeo.jpg","organizer":{"@id":"https://clorofila.uy/#organization","@type":"Organization","name":"Clorofila","url":"https://clorofila.uy/"},"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode"}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://clorofila.uy/"},{"@type":"ListItem","position":2,"name":"Experiencias","item":"https://clorofila.uy/experiencias"}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://clorofila.uy/experiencias#page","url":"https://clorofila.uy/experiencias","name":"Experiencias gastronómicas — Clorofila Montevideo","inLanguage":"es-UY","about":{"@id":"https://clorofila.uy/#organization"},"mainEntity":{"@type":"ItemList","name":"Experiencias de cocina en Montevideo","description":"Actividades puntuales en Parque Rodó, Montevideo: se cocina en grupo y después se cena lo que se preparó.","numberOfItems":1,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Event","@id":"https://clorofila.uy/tapeo#evento","name":"Cena y Taller de Tapeo","url":"https://clorofila.uy/tapeo","eventStatus":"https://schema.org/EventPostponed","maximumAttendeeCapacity":12,"startDate":"2026-12-18T19:00:00-03:00","endDate":"2026-12-18T22:30:00-03:00","location":{"@type":"Place","name":"Clorofila Estudio de Cocina","address":{"@type":"PostalAddress","streetAddress":"Maldonado 1976 esq. Blanes","addressLocality":"Montevideo","addressCountry":"UY"}},"description":"Una noche de cocina y mesa compartida en Clorofila: se cocina en grupo (Gyozas de hongos y verduras, gírgolas asadas, buñuelos de chucrut y croquetas de puerro) y después se cena todo lo preparado, con las dos copas de vino o kombucha que entran.","performer":{"@type":"Person","name":"Leonardo Lemes"},"image":"https://clorofila.uy/img-tapeo.jpg","organizer":{"@id":"https://clorofila.uy/#organization","@type":"Organization","name":"Clorofila","url":"https://clorofila.uy/"},"eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode"}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://clorofila.uy/"},{"@type":"ListItem","position":2,"name":"Experiencias","item":"https://clorofila.uy/experiencias"}]}]}
   </script>
 <style>
 /* /experiencias — catálogo de actividades puntuales, distinto del curso
@@ -63,10 +63,16 @@
 .taller .taller-acciones{display:flex;flex-wrap:wrap;gap:.7rem;margin:0}
 .afiche .btn-primario{background:#0e1a13;border-color:#0e1a13;color:var(--cal)}
 .afiche .btn-primario:hover{background:#000;border-color:#000}
+/* El botón secundario salía en crema sobre la hoja crema: no se leía (22/12). */
+.afiche .btn-linea{border-color:rgba(14,26,19,.45);color:#0e1a13}
+.afiche .btn-linea:hover{border-color:#0e1a13;background:rgba(14,26,19,.06)}
 /* Dar display a los botones le ganaba por orden a las reglas de base.css que
    apagan uno u otro grupo segun el estado, y se veian los dos a la vez. */
 .taller[data-estado="agotado"] .solo-comprando{display:none}
 .taller:not([data-estado="agotado"]) .solo-agotado{display:none}
+/* Sin fecha también va el botón de aviso: decía «escribinos» sin dónde escribir (22/12). */
+.taller[data-estado="sin-fecha"] .taller-acciones.solo-comprando{display:none}
+.taller[data-estado="sin-fecha"] .taller-acciones.solo-agotado.solo-agotado{display:flex}
 @media (max-width:900px){
   .taller{grid-template-columns:1fr}
   .taller-foto img{height:auto;aspect-ratio:4/3}
@@ -141,8 +147,8 @@ html.js .taller-cuenta[data-cuenta="no"]{display:none}
       <div class="afiche">
         <h2>Cena y Taller de Tapeo</h2>
         <p class="taller-cuerpo"><!--o:tapeo.menu_corto-->Gyozas de hongos y verduras, gírgolas asadas, buñuelos de chucrut y croquetas de puerro<!--/o--> son las cuatro tapas que arma el grupo. Cuando están listas, nos sentamos a comerlas con las dos copas de vino o kombucha que entran.</p>
-        <p class="taller-etiquetas"><span class="taller-estado"><!--o:tapeo.estado_texto-->Próxima fecha a confirmar<!--/o--></span>. Es una noche, en grupo chico, con todo incluido.</p>
-        <p class="taller-linea"><!--o:tapeo.linea-->Las fechas se publican según la demanda. Escribinos y te avisamos.<!--/o--></p>
+        <p class="taller-etiquetas">Es una noche, en grupo chico, con todo incluido.</p>
+        <p class="taller-linea"><!--o:tapeo.linea-->Las próximas fechas son en febrero. Escribinos y te avisamos apenas salgan.<!--/o--></p>
         <p class="taller-cuenta" data-set="data-inicio-iso=tapeo.fecha_iso" data-inicio-iso="" data-cuenta></p>
         <p class="taller-nota solo-agotado"><!--o:tapeo.aviso_agotado_corto--><!--/o--></p>
         <p class="taller-acciones solo-comprando"><a href="/tapeo" class="btn btn-primario" data-producto="tapeo">Ver la experiencia completa</a></p>
@@ -163,7 +169,7 @@ html.js .taller-cuenta[data-cuenta="no"]{display:none}
       <p class="bajada">Es la Cena y Taller de Tapeo, pero solo con la gente que vos invitás. Puede ser una salida con amigos, un <a href="/articulos/cumpleanos-adultos-clase-de-cocina-montevideo" class="enlace-vivo">cumpleaños</a> o una despedida, de noche o al mediodía. Entre todos cocinan, aprenden y después se sientan a comer lo que prepararon.</p>
     </div>
     <div class="sube">
-      <p style="color:var(--cal-med)">Es en nuestro estudio de Parque Rodó e incluye insumos, recetario y la cena. No hace falta saber cocinar: Leonardo explica cada técnica y acompaña al grupo todo el tiempo. Si alguien no come gluten o tiene una alergia, lo vemos al coordinar y adaptamos el plato.</p>
+      <p style="color:var(--cal-med)">Es en nuestro estudio de Parque Rodó e incluye insumos, recetario y la cena. No hace falta saber cocinar: Leonardo explica cada técnica y acompaña al grupo todo el tiempo. Si alguien no come gluten o tiene una alergia, avisanos al coordinar y pensamos el menú completo para que lo pueda comer.</p>
       <p style="margin-top:1.2rem"><a href="/grupos" class="btn btn-primario" data-producto="grupos">Ver la experiencia para grupos</a></p>
     </div>
   </div>
