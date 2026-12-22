@@ -732,6 +732,9 @@ p .enlace-vivo{display:inline;padding-block:0}
 
 /* Lo que solo tiene sentido cuando hay una fecha publicada. */
 [data-estado="sin-fecha"] .solo-con-fecha{display:none}
+/* La invitación de fin de año se esconde sola al vencer (data-vence-iso),
+   igual que en la portada. */
+#fin-de-ano[data-estado="sin-fecha"]{display:none}
 [data-precio="no"] .solo-con-precio{display:none}
 .solo-sin-fecha.solo-sin-fecha{display:none}
 [data-estado="sin-fecha"] .solo-sin-fecha{display:block}
