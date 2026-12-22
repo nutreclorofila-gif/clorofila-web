@@ -205,7 +205,7 @@ const total = Number(t.cupos_total);
 
 // No se publica cuantos lugares quedan: es un dato que depende de que
 // alguien lo actualice a mano. Se muestra el cupo total, que es fijo.
-t.cupos_texto = t.estado === 'agotado' ? 'Sin lugares disponibles' : 'Solo ' + total + ' lugares';
+t.cupos_texto = t.estado === 'agotado' ? 'Sin lugares disponibles' : 'Cupo de ' + total + ' personas';
 
 t.estado_texto =
   t.estado === 'agotado' ? 'Agotado' :
@@ -599,7 +599,7 @@ for (const [id, w] of Object.entries(datos.talleres)) {
     'Reservar mi lugar';
 
   w.cupos_texto = w.estado === 'agotado' ? 'Sin lugares disponibles'
-                : (w.cupos_total ? 'Solo ' + w.cupos_total + ' lugares' : 'Cupos limitados');
+                : (w.cupos_total ? 'Cupo de ' + w.cupos_total + ' personas' : 'Cupos limitados');
   w.horario_texto = w.hora || '';
   w.precio_texto = w.precio || '';
   w.tiene_precio = (w.estado !== 'sin-fecha' && w.precio) ? 'si' : 'no';
