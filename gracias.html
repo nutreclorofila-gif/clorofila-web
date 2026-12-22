@@ -105,8 +105,7 @@ html:not(.js) .copiar{display:none}
 .gc-transferencia{margin-top:1.5rem}
 .gc-codigo{font-weight:600}
 .gc-despues{margin-top:1.5rem}
-.tilde[hidden],.gracias-foto[hidden],[data-solo-reserva][hidden],[data-seguir-curso][hidden]{display:none}
-.gracias [data-para][hidden]{display:none!important}
+.tilde[hidden]{display:none}
 .gc-transferencia[hidden],[data-gc-monto][hidden],[data-gc-ir][hidden],[data-gc-reintentar][hidden]{display:none}
 </style>
 <!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
@@ -149,8 +148,6 @@ html:not(.js) .copiar{display:none}
   <div class="tilde" aria-hidden="true">✓</div>
   <h1 data-titulo>Recibimos tu mensaje.</h1>
   <p class="bajada" data-bajada>Ya lo tenemos. Te escribimos en breve.</p>
-
-  <a href="/curso" class="btn btn-primario" data-seguir-curso hidden>Seguir</a>
 
   <ol class="pasos" data-solo-reserva>
     <li><strong>Te escribimos por WhatsApp</strong><span>Lo hacemos desde el 094 064 148. Guardalo en tus contactos para reconocer el mensaje cuando llegue.</span></li>
@@ -553,37 +550,7 @@ html:not(.js) .copiar{display:none}
       window.location.href = d.link;
     }).catch(function () { clearTimeout(reloj); sinCobro(); });
   }
-  /* Inscripción al curso recién enviada (?envio=, sin vuelta de Mercado Pago).
-     Desde el 4/12 Tally saltaba directo a la página de cobro y la inscripción
-     no se contaba en Google. Ahora pasa por acá, se cuenta y sigue a la misma
-     página de cobro, con los mismos datos. Si Google no contesta, sigue igual
-     a los 2,5 segundos: medir nunca frena un pago. */
-  var pedidoCurso = window.__gcPedido || {};
-  var inscripcion = elegido === 'curso' && !!pedidoCurso.envio && !pago;
-  var yaSigue = false;
-  function seguirAlCobro() {
-    if (yaSigue) return;
-    yaSigue = true;
-    window.location.replace(urlCobroCurso());
-  }
-  function urlCobroCurso() {
-    var qc = new URLSearchParams(location.search);
-    return 'https://script.google.com/macros/s/AKfycbx_6sxNkJU6tpCNUNxwhvQLi4xSk_nX7RvxYJqJMQ78mNvkDc2NNzCaKbz6RY21kPomVQ/exec?pagar=1' +
-      '&envio=' + encodeURIComponent(pedidoCurso.envio) +
-      '&forma=' + encodeURIComponent(qc.get('forma') || '') +
-      '&medio=' + encodeURIComponent(qc.get('medio') || '') +
-      '&email=' + encodeURIComponent(pedidoCurso.email || '');
-  }
-  if (inscripcion) {
-    document.querySelector('[data-titulo]').textContent = 'Recibimos tu inscripción.';
-    document.querySelector('[data-bajada]').textContent = 'Ahora se abre la página con lo que sigue.';
-    document.querySelectorAll('[data-solo-reserva], [data-para], .tilde, .gracias-foto').forEach(function (el) { el.hidden = true; });
-    // De respaldo, por si el navegador no deja seguir solo.
-    var seguir = document.querySelector('[data-seguir-curso]');
-    if (seguir) { seguir.href = urlCobroCurso(); seguir.hidden = false; }
-    setTimeout(seguirAlCobro, 2500);
-  }
-  if (bloque && !inscripcion) bloque.classList.add('activo');
+  if (bloque) bloque.classList.add('activo');
   document.body.setAttribute('data-producto', elegido === 'canje' ? 'gift-card-canje' : elegido);
   // Si esa propuesta no tiene fecha cargada, no ofrecemos agregarla al calendario.
   var cal = bloque && bloque.querySelector('[data-calendario]');
@@ -608,28 +575,10 @@ html:not(.js) .copiar{display:none}
   function marcar(clave) {
     try { window.sessionStorage.setItem(clave, '1'); } catch (e) { /* sin almacenamiento, se mide igual */ }
   }
-  /* El curso se cuenta al enviar el formulario. La vuelta de Mercado Pago puede
-     abrir otra pestaña, donde la marca de la visita no está: por eso queda
-     también anotada, sin datos de la persona, por 30 días en el navegador. */
-  function inscripcionReciente(clave) {
-    try { return Date.now() - Number(window.localStorage.getItem(clave) || 0) < 30 * 864e5; } catch (e) { return false; }
-  }
-  function anotarInscripcion(clave) {
-    try { window.localStorage.setItem(clave, String(Date.now())); } catch (e) { /* sin almacenamiento, se mide igual */ }
-  }
-  function yaContada(clave) {
-    if (inscripcion) return false;
-    return yaMedido(clave) || (elegido === 'curso' && inscripcionReciente(clave));
-  }
   function medirGA() {
     var clave = 'gracias_medido_' + elegido;
-    if (yaContada(clave) || typeof gtag !== 'function') return;
-    if (inscripcion) {
-      // Meta sale en el mismo momento; los 300 ms le dan tiempo a irse.
-      gtag('event', 'reserva_recibida', { producto: 'curso', event_callback: function () { setTimeout(seguirAlCobro, 300); } });
-      anotarInscripcion(clave);
-    }
-    else if (reserva) gtag('event', 'reserva_recibida', { producto: elegido });
+    if (yaMedido(clave) || typeof gtag !== 'function') return;
+    if (reserva) gtag('event', 'reserva_recibida', { producto: elegido });
     // La lista de espera es un contacto, no una reserva: mismo evento que el
     // temario, con otro method para poder separarlos en los informes.
     else if (elegido === 'espera') gtag('event', 'generate_lead', { producto: 'curso', method: 'lista_espera' });
@@ -642,12 +591,11 @@ html:not(.js) .copiar{display:none}
   }
   function medirMeta() {
     var clave = 'gracias_meta_' + elegido;
-    if (yaContada(clave) || typeof fbq !== 'function') return;
+    if (yaMedido(clave) || typeof fbq !== 'function') return;
     if (reserva) fbq('track', 'Schedule', { content_name: elegido });
     else if (elegido === 'gift-card') fbq('trackCustom', 'GiftCardPedida');
     else if (elegido === 'canje') fbq('trackCustom', 'GiftCardCanjeada');
     else fbq('track', 'CompleteRegistration', { content_name: elegido === 'espera' ? 'lista_espera' : 'programa' });
-    if (inscripcion) anotarInscripcion(clave);
     marcar(clave);
   }
   if (window.__analyticsAvisado) medirGA();

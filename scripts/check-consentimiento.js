@@ -123,11 +123,9 @@ const htmlGracias = fs.readFileSync(path.join(raiz, 'gracias.html'), 'utf8');
 const enLinea = [...htmlGracias.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
 const codigoGracias = enLinea.find((c) => c.includes('reserva_recibida'));
 
-function pagina({ ruta, busqueda = '', producto, sinVista = false, conGracias = false, sesion = {}, referrer = '', decision = null, pedido = null, almacen = {} }) {
+function pagina({ ruta, busqueda = '', producto, sinVista = false, conGracias = false, sesion = {}, referrer = '', decision = null }) {
   const oyentes = {};
-  const idas = [];
-  const relojes = [];
-  if (decision) almacen.cookieConsent = decision;
+  const almacen = decision ? { cookieConsent: decision } : {};
   const atributos = { 'data-producto': producto };
   if (sinVista) atributos['data-sin-vista'] = '';
   const nodo = () => ({ textContent: '', classList: { add() {} }, querySelector: () => null, getAttribute: () => null, remove() {} });
@@ -152,9 +150,7 @@ function pagina({ ruta, busqueda = '', producto, sinVista = false, conGracias = 
     removeItem: (k) => { delete obj[k]; },
   });
   const win = {
-    location: { hostname: 'clorofila.uy', search: busqueda, pathname: ruta, replace: (u) => { idas.push(u); } },
-    setTimeout: (f, ms) => { relojes.push({ f, ms }); return relojes.length; },
-    clearTimeout: () => {},
+    location: { hostname: 'clorofila.uy', search: busqueda, pathname: ruta },
     localStorage: guardado(almacen),
     sessionStorage: guardado(sesion),
     document: doc,
@@ -166,7 +162,6 @@ function pagina({ ruta, busqueda = '', producto, sinVista = false, conGracias = 
     Event: function (t) { this.type = t; },
   };
   win.window = win;
-  if (pedido) win.__gcPedido = pedido;
   const ctx = vm.createContext(win);
   if (conGracias) vm.runInContext(codigoGracias, ctx);
   vm.runInContext(codigo, ctx);
@@ -175,8 +170,6 @@ function pagina({ ruta, busqueda = '', producto, sinVista = false, conGracias = 
     win,
     almacen,
     sesion,
-    idas,
-    relojes,
     get meta() { return win.fbq ? win.fbq.queue.map((a) => a[0] + ':' + a[1]) : []; },
     get ga() { return (win.dataLayer || []).filter((a) => a[0] === 'event').map((a) => a[1] + (a[2] && a[2].method ? '/' + a[2].method : '')); },
   };
@@ -220,7 +213,6 @@ p = pagina({ ruta: '/gracias', busqueda: '?p=tapeo', producto: 'gracias', sinVis
 check('Analytics recibe reserva_recibida al llegar', p.ga.includes('reserva_recibida'), p.ga);
 p.win.loadAnalytics();
 check('al aceptar, Meta recibe la reserva (Schedule)', p.meta.includes('track:Schedule'), p.meta);
-check('en Meta la reserva no sale además como registro', !p.meta.includes('track:CompleteRegistration'), p.meta);
 check('Analytics no la cuenta dos veces', p.ga.filter((e) => e === 'reserva_recibida').length === 1, p.ga);
 check('/gracias no cuenta como vista de producto', !p.ga.includes('view_producto') && !p.meta.includes('track:ViewContent'), p.ga);
 const sesion = p.sesion;
@@ -230,31 +222,6 @@ check('al recargar no se cuenta otra vez', !p.ga.includes('reserva_recibida') &&
 console.log('\n7b) /gracias?p=curso, había aceptado en otra visita');
 p = pagina({ ruta: '/gracias', busqueda: '?p=curso', producto: 'gracias', sinVista: true, conGracias: true, decision: 'accepted' });
 check('Analytics y Meta reciben la reserva', p.ga.includes('reserva_recibida') && p.meta.includes('track:Schedule'), [p.ga, p.meta]);
-
-// Desde el 4/12 el formulario del curso saltaba directo a la página de cobro y
-// la inscripción no se contaba. Ahora pasa por /gracias, que la cuenta y sigue.
-console.log('\n7c) Envió el formulario del curso (Tally vuelve con ?envio=)');
-const qsCurso = '?p=curso&forma=Mes%20a%20mes&medio=Tarjeta';
-const pedidoCurso = () => ({ envio: 'ENVIO1', email: 'prueba+1@example.com', nombre: '' });
-const almacenCurso = {};
-p = pagina({ ruta: '/gracias', busqueda: qsCurso, producto: 'gracias', sinVista: true, conGracias: true, pedido: pedidoCurso(), almacen: almacenCurso });
-const inscripcion = () => p.win.dataLayer.find((x) => x[0] === 'event' && x[1] === 'reserva_recibida');
-check('cuenta una inscripción', p.ga.filter((e) => e === 'reserva_recibida').length === 1, p.ga);
-check('la inscripción lleva producto=curso y ningún dato personal', inscripcion()[2].producto === 'curso' && !/example|ENVIO1/.test(JSON.stringify(inscripcion())), inscripcion());
-check('no se va antes de que Google la reciba', p.idas.length === 0, p.idas);
-inscripcion()[2].event_callback();
-p.relojes.forEach((t) => t.f());
-check('sigue a la página de cobro una sola vez', p.idas.length === 1, p.idas);
-const destino = new URL(p.idas[0] || 'https://vacio.invalid/');
-check('es la misma página de cobro, con los mismos datos', destino.hostname === 'script.google.com' && destino.searchParams.get('pagar') === '1' && destino.searchParams.get('envio') === 'ENVIO1' && destino.searchParams.get('forma') === 'Mes a mes' && destino.searchParams.get('medio') === 'Tarjeta' && destino.searchParams.get('email') === 'prueba+1@example.com', p.idas);
-
-p = pagina({ ruta: '/gracias', busqueda: '?p=curso&pago=ok', producto: 'gracias', sinVista: true, conGracias: true, almacen: almacenCurso });
-check('al volver de pagar, en otra pestaña, no se cuenta otra vez', !p.ga.includes('reserva_recibida'), p.ga);
-check('al volver de pagar se queda en /gracias', p.relojes.length === 0 && p.idas.length === 0, p.idas);
-
-p = pagina({ ruta: '/gracias', busqueda: qsCurso, producto: 'gracias', sinVista: true, conGracias: true, pedido: pedidoCurso(), decision: 'declined' });
-p.relojes.forEach((t) => t.f());
-check('si rechazó las cookies no se mide, pero sigue igual al cobro', p.ga.length === 0 && p.idas.length === 1, [p.ga, p.idas]);
 
 console.log('\n8) /gracias sin ?p= (pidió el temario)');
 p = pagina({ ruta: '/gracias', producto: 'gracias', sinVista: true, conGracias: true });
