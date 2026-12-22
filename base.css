@@ -656,7 +656,9 @@ body:has(#cookie-banner.visible) .pie{padding-bottom:5.5rem}
 .art-firma a{color:var(--brote)}
 /* Lo mismo con los enlaces sueltos dentro de un párrafo de artículo o de su
    recuadro final («El programa completo está publicado…»). */
-.art-cuerpo p .enlace-vivo,.art-captura p .enlace-vivo{display:inline;padding-block:0}
+/* 22/12/2026: vale para todo párrafo del sitio, no solo los artículos. El
+   alto de toque de 44px lo da el ::after. */
+p .enlace-vivo{display:inline;padding-block:0}
 
 .art-cuerpo{max-width:720px;margin-inline:auto;padding-block:clamp(2.5rem,5vw,4rem)}
 /* La foto del artículo es la misma que se comparte en redes: una foto del estudio, no una ilustración. */
