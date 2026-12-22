@@ -2022,8 +2022,20 @@ for (const archivo of archivos) {
                inválido que después había que sacar del HTML, y eso no se podía
                deshacer: al cargar la fecha nueva el evento no volvía. Probado
                el 7/9/2026 poniendo el tapeo en "sin-fecha". */
-            delete nodo.offers;
             nodo.eventStatus = 'https://schema.org/EventPostponed';
+            /* Como en pastas: sin offers, Search Console avisa «Falta el campo
+               offers». Se declara el precio, sin stock mientras no hay fecha. */
+            if (t.precio_num) {
+              nodo.offers = {
+                '@type': 'Offer',
+                url: 'https://clorofila.uy/tapeo',
+                priceCurrency: 'UYU',
+                price: String(t.precio_num),
+                availability: 'https://schema.org/OutOfStock'
+              };
+            } else {
+              delete nodo.offers;
+            }
           } else {
             nodo.startDate = t.fecha_iso + 'T' + t.hora + ':00-03:00';
             nodo.endDate = t.fecha_iso + 'T' + t.hora_fin + ':00-03:00';

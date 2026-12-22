@@ -368,6 +368,46 @@
   status = 301
 
 [[redirects]]
+  from = "/grupos."
+  to   = "/grupos"
+  status = 301
+
+[[redirects]]
+  from = "/grupos,"
+  to   = "/grupos"
+  status = 301
+
+[[redirects]]
+  from = "/lugares."
+  to   = "/lugares"
+  status = 301
+
+[[redirects]]
+  from = "/lugares,"
+  to   = "/lugares"
+  status = 301
+
+[[redirects]]
+  from = "/contacto."
+  to   = "/contacto"
+  status = 301
+
+[[redirects]]
+  from = "/contacto,"
+  to   = "/contacto"
+  status = 301
+
+[[redirects]]
+  from = "/servicios."
+  to   = "/servicios"
+  status = 301
+
+[[redirects]]
+  from = "/servicios,"
+  to   = "/servicios"
+  status = 301
+
+[[redirects]]
   from = "/tapeo."
   to   = "/tapeo"
   status = 301
