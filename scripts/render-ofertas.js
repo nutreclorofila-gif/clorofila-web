@@ -1403,7 +1403,7 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
      distinguían nada entre uno y otro. */
   /* Sin «el día entero» ni «te llevás a casa»: pastas dura tres horas y media
      y lo que se cocina se comparte al cierre (Tikzet, 3/10). */
-  datos.talleres_bajada = 'Cada taller trabaja una sola técnica en una clase, de la primera mezcla hasta la mesa. '
+  datos.talleres_bajada = 'Cada taller de cocina trabaja una sola técnica en una clase, de la primera mezcla hasta la mesa. '
     + 'Los ingredientes van incluidos. '
     + (conFecha.length === 0
         ? 'Ahora mismo ninguno tiene fecha: los abrimos según la demanda y te avisamos.'
