@@ -702,7 +702,7 @@ datos.curso.tarjeta_li_html = pt ? '<li>Con tarjeta son ' + escapar(pt) + '.</li
 datos.curso.tarjeta_fila_html = pt ? '<li><strong>Con tarjeta</strong><span>' + escapar(pt) + '</span></li>' : '';
 datos.curso.precio_destacado = pt || datos.curso.precio_total;
 datos.curso.precio_destacado_nota = pt
-  ? datos.curso.precio_total + ' al contado, con la bonificación · o ' + datos.curso.precio_cuotas
+  ? datos.curso.precio_total + ' en un solo pago, o ' + datos.curso.precio_cuotas + ' mes a mes'
   : 'El curso completo, o ' + datos.curso.precio_cuotas;
 // llms.txt nombraba solo el contado y las 3 cuotas: faltaba la tarjeta, que la
 // página del curso muestra como precio destacado (23/11).
