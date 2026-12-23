@@ -1,17 +1,21 @@
 # Lo que cambia con la próxima publicación
 
 Rama `claude/web-acumulado`, al 23/12/2026. Sin publicar.
-Incluye `claude/google-23-12` hasta 4bfda40. La tanda anterior salió el 23/12 a las 00:11 (PR 53).
+Incluye `claude/google-23-12` hasta 3f77895. La tanda anterior salió el 23/12 a las 00:11 (PR 53).
 
 ## Lo que se va a ver distinto
 
 1. **Pastas:** el título dice «Taller de pastas sin gluten» en vez de «Pastas sin gluten».
 2. **Pie de todas las páginas:** el enlace al curso dice «Curso de cocina» en vez de «El curso».
+3. **Reseñas:** 52 en Google, en vez de 50.
+4. **Guía del bicarbonato:** aclara que el estudio se hizo solo con manzanas.
+5. **Fotos:** 14 páginas suman un tamaño intermedio, más liviano en el celular.
 
 ## Lo que cambia solo para Google
 
-3. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
-4. **Gift card:** la descripción es más corta, para que no salga cortada.
+6. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
+7. **Gift card:** la descripción es más corta, para que no salga cortada.
+8. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
 
 ## Qué espera
 
@@ -23,5 +27,5 @@ Incluye `claude/google-23-12` hasta 4bfda40. La tanda anterior salió el 23/12 a
 ## Reglas
 
 - Se publica solo cuando Leo escribe «publicá», «publica», «publicalo» o «publicala» en el chat de web.
-- Son cuatro cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
+- Son ocho cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
 - No hay vista previa de Netlify: está apagada a propósito porque gasta créditos.
