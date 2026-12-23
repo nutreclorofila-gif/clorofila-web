@@ -33,7 +33,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
-<link rel="stylesheet" href="/base.css?v=74">
+<link rel="stylesheet" href="/base.css?v=75">
 <style>
 .err{min-height:calc(100vh - var(--nav-h) - 12rem);display:flex;flex-direction:column;justify-content:center;padding-block:clamp(3rem,8vw,6rem)}
 .err-codigo{font-family:var(--dato);font-size:var(--t-dato);letter-spacing:.24em;color:var(--brote);margin-bottom:1.2rem}
@@ -56,7 +56,7 @@
 
 <nav class="nav" id="nav" aria-label="Principal">
   <div class="nav-caja">
-    <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
+    <a href="/" class="marca"><picture><source srcset="/logo-clorofila-360.webp 360w, /logo-clorofila.webp 600w" sizes="180px" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
     <button type="button" class="cerrar-menu" id="cerrar-menu" aria-label="Cerrar menú">✕</button>
     <ul class="nav-links" id="nav-links">
       <li class="solo-menu"><a href="/">Inicio</a></li>
@@ -69,7 +69,7 @@
       <li class="nav-sec"><a href="/sobre">Sobre Clorofila</a></li>
       <li class="nav-sec"><a href="/gift-card">Regalar</a></li>
       <li class="nav-sec"><a href="/contacto">Contacto</a></li>
-      <li><a href="/curso" class="nav-cta">Ver el curso</a></li>
+      <li><a href="/#que-hacemos" class="nav-cta">Ver propuestas</a></li>
     </ul>
     <button class="hamburguesa" id="hamburguesa" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">☰</button>
   </div>
@@ -80,19 +80,19 @@
   <h1>Acá no hay nada.</h1>
   <p>El enlace que seguiste no existe o cambió de lugar. Desde el inicio llegás a todo: el curso, los talleres, las cenas, los eventos y los artículos.</p>
   <div class="err-acciones">
-    <a href="/curso" class="btn btn-primario">Ver el curso</a>
-    <a href="/" class="btn btn-linea">Volver al inicio</a>
+    <a href="/" class="btn btn-primario">Volver al inicio</a>
+    <a href="/#que-hacemos" class="btn btn-linea">Ver todo lo que hacemos</a>
   </div>
 </main>
 
 <footer class="pie">
   <div class="pie-caja">
     <div class="pie-marca">
-      <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
+      <a href="/" class="marca"><picture><source srcset="/logo-clorofila-360.webp 360w, /logo-clorofila.webp 600w" sizes="180px" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
       <p class="pie-lema">Cocinamos y comemos de manera creativa y nutritiva.</p>
       <p class="dato" style="color:var(--cal-baja);text-transform:none;letter-spacing:.02em"><a href="/contacto">Maldonado 1976 esq. Blanes, Parque Rodó, Montevideo</a></p>
     </div>
-    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Todos los talleres</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
+    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Talleres de cocina</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
             <li><a href="/tapeo">Cena y Taller de Tapeo</a></li><li><a href="/gift-card">Gift card</a></li><li><a href="/grupos">Experiencia gastronómica para grupos</a></li><li><a href="/team-building">Team building para empresas</a></li></ul></div>
     <div><h2>Clorofila</h2><ul><li><a href="/leonardo">Leonardo Lemes</a></li><li><a href="/sobre">Sobre Clorofila</a></li><li><a href="/articulos">Artículos</a></li><li><a href="/servicios">Eventos y consultoría</a></li></ul></div>
     <div><h2>Contacto</h2><ul><li><a href="https://wa.me/59894064148" target="_blank" rel="noopener noreferrer">094 064 148</a></li><li><a href="mailto:nutreclorofila@gmail.com">nutreclorofila@gmail.com</a></li><li><a href="https://instagram.com/clorofilaclases" target="_blank" rel="noopener noreferrer">@clorofilaclases</a></li></ul></div>
@@ -101,7 +101,7 @@
 </footer>
 
 
-<script src="/track.js?v=20261015" defer></script>
+<script src="/track.js?v=20261222" defer></script>
 <script src="/pagina.js?v=39" defer></script>
 </body>
 </html>

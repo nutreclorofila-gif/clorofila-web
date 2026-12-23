@@ -34,7 +34,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
-<link rel="stylesheet" href="base.css?v=74">
+<link rel="stylesheet" href="base.css?v=75">
   <script type="application/ld+json">
   {"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://clorofila.uy/grupos#servicio", "name": "Experiencia gastronómica para grupos en Montevideo", "serviceType": "Experiencia gastronómica para grupos", "description": "La Cena y Taller de Tapeo solo para un grupo: amigos, cumpleaños, familias, despedidas de fin de año y equipos de trabajo. El grupo cocina cuatro tapas junto a Leonardo Lemes y después comparte la mesa. Incluye insumos, recetario y la cena. Propuesta a medida, por WhatsApp.", "url": "https://clorofila.uy/grupos", "image": "https://clorofila.uy/og/og-tapeo.jpg", "areaServed": {"@type": "City", "name": "Montevideo"}, "audience": {"@type": "PeopleAudience", "name": "Grupos de amigos, familias y equipos de trabajo"}, "provider": {"@id": "https://clorofila.uy/#organization", "@type": "Organization", "name": "Clorofila", "url": "https://clorofila.uy/"}, "location": {"@type": "Place", "name": "Clorofila Estudio de Cocina", "address": {"@type": "PostalAddress", "streetAddress": "Maldonado 1976 esq. Blanes", "addressLocality": "Montevideo", "addressCountry": "UY"}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://clorofila.uy/"}, {"@type": "ListItem", "position": 2, "name": "Experiencias", "item": "https://clorofila.uy/experiencias"}, {"@type": "ListItem", "position": 3, "name": "Experiencia gastronómica para grupos", "item": "https://clorofila.uy/grupos"}]}, {"@type": "FAQPage", "@id": "https://clorofila.uy/grupos#preguntas", "mainEntity": [{"@type": "Question", "name": "¿Hay que saber cocinar?", "acceptedAnswer": {"@type": "Answer", "text": "No. Leonardo acompaña al grupo todo el tiempo y explica cada técnica."}}, {"@type": "Question", "name": "¿Cuántas personas entran?", "acceptedAnswer": {"@type": "Answer", "text": "Entran hasta 20 personas en el espacio habitual y hasta 25 en el espacio del fondo."}}, {"@type": "Question", "name": "¿Cuánto dura?", "acceptedAnswer": {"@type": "Answer", "text": "De noche es de 19:00 a 22:30. Si prefieren el mediodía, coordinamos el horario al armar la propuesta."}}, {"@type": "Question", "name": "¿Se puede festejar un cumpleaños de adultos?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El grupo cocina junto cuatro tapas y el festejo es la mesa del final, con todo lo que prepararon. La fecha la eligen ustedes."}}, {"@type": "Question", "name": "¿Incluye bebida?", "acceptedAnswer": {"@type": "Answer", "text": "La bebida se arma en cada propuesta: puede ir incluida o sumarse aparte. Contanos qué prefieren."}}, {"@type": "Question", "name": "¿Y si alguien no come gluten o tiene una alergia?", "acceptedAnswer": {"@type": "Answer", "text": "Armamos un solo menú para todo el grupo. Si alguien no come gluten o tiene una alergia, avisanos al coordinar y pensamos el menú completo para que lo pueda comer, sin platos aparte: todos comen lo mismo."}}, {"@type": "Question", "name": "¿Sirve como actividad para equipos de trabajo o team building?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Es la misma experiencia gastronómica, en nuestro estudio o en la empresa, con una propuesta a medida."}}, {"@type": "Question", "name": "¿Se puede hacer otro taller en privado?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. La Cena y Taller de Tapeo es la propuesta principal. Si prefieren otra técnica, armamos en privado el taller de pastas sin gluten, el de alfajores sin gluten o el de pan sin gluten con masa madre. También podemos armar una propuesta a medida. Contanos cuántos son y qué fecha tienen en mente."}}, {"@type": "Question", "name": "¿Cuánto sale?", "acceptedAnswer": {"@type": "Answer", "text": "Depende de cuántos son, el formato y la fecha. Contanos y te armamos la propuesta."}}, {"@type": "Question", "name": "¿Cómo se reserva y qué pasa si cancelamos?", "acceptedAnswer": {"@type": "Answer", "text": "El día queda reservado con una seña del 20 % del total. Si el grupo cancela, la seña no se devuelve."}}]}]}
   </script>
@@ -79,6 +79,9 @@
 .pasos-grupo{margin:0;padding-left:1.4rem;display:grid;gap:.9rem;color:var(--cal-med)}
 .pasos-grupo li::marker{color:var(--cal);font-weight:600}
 @media (max-width:720px){.claves{grid-template-columns:1fr}}
+#fin-de-ano[data-estado="sin-fecha"]{display:none}
+/* La línea de reseñas iba pegada a los botones (22/12). */
+.hero-datos{margin-top:1.1rem}
 </style>
 <!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
 <script src="consent.js?v=20261008" defer></script>
@@ -95,7 +98,7 @@
 
 <nav class="nav" id="nav" aria-label="Principal">
   <div class="nav-caja">
-    <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
+    <a href="/" class="marca"><picture><source srcset="/logo-clorofila-360.webp 360w, /logo-clorofila.webp 600w" sizes="180px" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
     <button type="button" class="cerrar-menu" id="cerrar-menu" aria-label="Cerrar menú">✕</button>
     <ul class="nav-links" id="nav-links">
       <li class="solo-menu"><a href="/">Inicio</a></li>
@@ -125,7 +128,7 @@
       <!-- Recuadro de datos (23/11, mejoras frente a MDPAULA): lo que más repite el
            artículo que sale primero en Google. Datos tomados de las preguntas de abajo. -->
       <ul class="comanda-datos" aria-label="Datos de la experiencia">
-        <li><strong>Lugar</strong><span>Nuestro estudio en Parque Rodó</span></li>
+        <li><strong>Lugar</strong><span>Nuestro estudio en Parque Rodó, o vamos a tu lugar</span></li>
         <li><strong>Personas</strong><span>Hasta 20, o hasta 25 en el espacio del fondo</span></li>
         <li><strong>Horario</strong><span>De noche, de 19:00 a 22:30, o al mediodía</span></li>
         <li><strong>Incluye</strong><span>Los insumos, el recetario y la cena</span></li>
@@ -137,6 +140,7 @@
         <a href="#incluye" class="btn btn-linea">Ver qué incluye</a>
       </div>
       <p class="hero-datos"><b><!--o:google.puntaje_texto-->4,9<!--/o--></b> en <!--o:google.resenas_texto-->50 reseñas en Google<!--/o-->.</p>
+      <p style="margin-top:.8rem;font-size:var(--t-chico);color:var(--cal-med)">¿Es para tu empresa? <a href="/team-building" class="enlace-vivo">Experiencia gastronómica para empresas</a></p>
     </div>
     <figure class="hero-grupos-foto"><picture><source srcset="img-tapeo-mesa-700.webp 700w, img-tapeo-mesa.webp 1200w" sizes="(max-width: 900px) calc(100vw - 3rem), 44vw" type="image/webp"><img src="img-tapeo-mesa.jpg" width="1200" height="675" alt="La mesa larga de Clorofila con un grupo cocinando junto" loading="eager" fetchpriority="high" decoding="async"></picture></figure>
   </div>
@@ -162,7 +166,7 @@
       <ul class="lista-usos">
         <li><b>Juntadas de amigas y amigos</b>Es una salida distinta: en vez de ir a comer afuera, cocinan juntos y comen lo que hicieron.</li>
         <li><b>Cumpleaños de adultos</b>El festejo es la mesa del final, con todo lo que cocinó el grupo.</li>
-        <li><b>Despedidas de soltera y de soltero</b>Una noche para la novia o el novio y sus amigos: cocinan juntos y después comparten la mesa.</li>
+        <li><b>Despedidas de soltera y de soltero</b>Una noche para la novia o el novio y sus amigos: cocinan juntos y después comparten la mesa. En <a href="/articulos/despedida-de-soltera-clase-de-cocina-montevideo" class="enlace-vivo">la guía de despedidas</a> contamos qué mirar al elegir una clase de cocina.</li>
         <li><b>Reencuentros</b>Las amigas del liceo, la gente de la facultad o del trabajo de antes: una excusa para volver a juntarse.</li>
         <li><b>Familias</b>Cada uno tiene su puesto en la mesada y todos terminan en la misma mesa.</li>
         <li><b>Despedidas de fin de año</b>En diciembre podés cerrar el año con tu grupo o con tu equipo.</li>
@@ -221,13 +225,40 @@
      de nutreclorofila). Primero el grupo al final de la noche, después cocinando. -->
 <section class="seccion borde-sup fotos-grupo" aria-label="Fotos de la Cena y Taller de Tapeo">
   <div class="env fotos-grupo-caja">
-    <figure class="fotos-grande"><picture><source srcset="img-tapeo.webp 1600w" sizes="(max-width: 900px) calc(100vw - 3rem), 56vw" type="image/webp"><img src="img-tapeo.jpg" width="1600" height="1200" alt="Un grupo al final de la noche, detrás de la mesa con lo que prepararon" loading="lazy" decoding="async"></picture></figure>
-    <figure><picture><source srcset="img-tapeo-cocinando-480.webp 480w, img-tapeo-cocinando-700.webp 700w, img-tapeo-cocinando.webp 1200w" sizes="(max-width: 900px) calc(100vw - 3rem), 34vw" type="image/webp"><img src="img-tapeo-cocinando.jpg" width="1200" height="675" alt="El grupo cocinando alrededor de la mesa larga, de noche" loading="lazy" decoding="async"></picture></figure>
+    <figure class="fotos-grande"><picture><source srcset="img-tapeo-700.webp 700w, img-tapeo-1100.webp 1100w, img-tapeo.webp 1600w" sizes="(max-width: 900px) calc(100vw - 3rem), 56vw" type="image/webp"><img src="img-tapeo.jpg" width="1600" height="1200" alt="Un grupo al final de la noche, detrás de la mesa con lo que prepararon" loading="lazy" decoding="async"></picture></figure>
+    <figure><picture><source srcset="img-tapeo-cocinando-480.webp 480w, img-tapeo-cocinando-700.webp 700w, img-tapeo-cocinando-900.webp 900w, img-tapeo-cocinando.webp 1200w" sizes="(max-width: 900px) calc(100vw - 3rem), 34vw" type="image/webp"><img src="img-tapeo-cocinando.jpg" width="1200" height="675" alt="El grupo cocinando alrededor de la mesa larga, de noche" loading="lazy" decoding="async"></picture></figure>
     <figure><picture><source srcset="img-tapeo-manos-700.webp 700w, img-tapeo-manos.webp 1200w" sizes="(max-width: 900px) calc(100vw - 3rem), 34vw" type="image/webp"><img src="img-tapeo-manos.jpg" width="1200" height="675" alt="Participantes amasando juntos en la mesa" loading="lazy" decoding="async"></picture></figure>
   </div>
 </section>
 
-<section class="cierre seccion" id="fin-de-ano">
+<section class="seccion borde-sup" id="vamos-a-tu-lugar">
+  <div class="env">
+    <div class="para-quien sube">
+      <div>
+        <h2>Vamos a tu lugar.</h2>
+      </div>
+      <p>Si prefieren festejar en otro espacio, llevamos los anafes y todo lo necesario para cocinar. Lo definimos con ustedes al armar la propuesta. Si tienen una bodega, un hotel o un espacio de retiros, miren <a href="/lugares" class="enlace-vivo">la propuesta para bodegas y hoteles</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="seccion borde-sup" id="como-se-arma">
+  <div class="env">
+    <div class="para-quien sube">
+      <div>
+        <h2>Cómo se arma.</h2>
+      </div>
+      <ol class="pasos-grupo">
+        <li>Nos escribís cuántos son y qué fecha tienen en mente.</li>
+        <li>Te armamos la propuesta.</li>
+        <li>Si les sirve, reservamos la fecha con una seña del 20 % del total.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Temporada: pagina.js le pone data-estado="sin-fecha" al pasar la fecha y se esconde. Para fin de 2027, cambiar data-vence-iso. -->
+<section class="cierre seccion" id="fin-de-ano" data-estado="abierto" data-vence-iso="2026-12-20">
   <div class="env cierre-caja">
     <div class="sube">
       <h2>Despedí el año cocinando.</h2>
@@ -253,20 +284,6 @@
         <p>En la guía del <a href="/articulos/cumpleanos-adultos-clase-de-cocina-montevideo" class="enlace-vivo">cumpleaños de adultos con clase de cocina</a> contamos cómo es el festejo, paso a paso.</p>
         <p>Si es para una sola persona, podés regalarle una clase de cocina con la <a href="/gift-card" class="enlace-vivo"><span lang="en">gift card</span></a>.</p>
         <p style="margin-top:1.2rem"><a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20queremos%20festejar%20un%20cumplea%C3%B1os.%20Somos%20__%20y%20pensamos%20en%20la%20fecha%20__." target="_blank" rel="noopener noreferrer" class="btn btn-linea" data-producto="grupos">Pedir una propuesta para el festejo</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="seccion borde-sup" id="empresas">
-  <div class="env">
-    <div class="dos-col sube">
-      <div>
-        <h2>Para empresas.</h2>
-      </div>
-      <div>
-        <p>Para equipos de trabajo armamos la misma experiencia gastronómica, con una propuesta a medida. La hacemos en nuestro estudio o en la empresa.</p>
-        <p style="margin-top:1.2rem"><a href="/team-building" class="btn btn-linea" data-producto="team-building">Ver la propuesta para empresas</a></p>
       </div>
     </div>
   </div>
@@ -303,47 +320,6 @@
 </section>
 
 <!-- Pasos de la noche y formato «Vamos a tu lugar» (23/11, K-que-mejorar-23-11.md). -->
-<section class="seccion borde-sup" id="como-es-la-noche">
-  <div class="env">
-    <div class="para-quien sube">
-      <div>
-        <h2>Cómo es la noche.</h2>
-      </div>
-      <ol class="pasos-grupo">
-        <li>Cada uno tiene su puesto en la mesada y Leonardo explica cada técnica.</li>
-        <li>Entre todos preparan cuatro tapas y arman la mesa.</li>
-        <li>Al final se sientan a comer todo lo que prepararon.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="seccion borde-sup" id="vamos-a-tu-lugar">
-  <div class="env">
-    <div class="para-quien sube">
-      <div>
-        <h2>Vamos a tu lugar.</h2>
-      </div>
-      <p>Si prefieren festejar en otro espacio, vamos con los anafes y todo lo necesario para cocinar. Lo definimos con ustedes al armar la propuesta.</p>
-    </div>
-  </div>
-</section>
-
-<section class="seccion borde-sup" id="como-se-arma">
-  <div class="env">
-    <div class="para-quien sube">
-      <div>
-        <h2>Cómo se arma.</h2>
-      </div>
-      <ol class="pasos-grupo">
-        <li>Nos escribís cuántos son y qué fecha tienen en mente.</li>
-        <li>Te armamos la propuesta.</li>
-        <li>Si les sirve, reservamos la fecha con una seña del 20 % del total.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
 <section class="cierre seccion" id="pedir">
   <div class="env cierre-caja">
     <div class="sube">
@@ -352,7 +328,7 @@
     </div>
     <div class="sube" style="display:flex;flex-wrap:wrap;gap:.75rem">
       <a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20somos%20__%20y%20queremos%20hacer%20una%20experiencia%20el%20__%20por%20__." target="_blank" rel="noopener noreferrer" class="btn btn-primario" data-producto="grupos">Pedir una propuesta</a>
-      <a href="/tapeo" class="btn btn-linea" data-producto="tapeo">Ver las fechas abiertas del tapeo</a>
+      <a href="/tapeo" class="btn btn-linea" data-producto="tapeo">Ver la Cena y Taller de Tapeo</a>
     </div>
   </div>
 </section>
@@ -362,11 +338,11 @@
 <footer class="pie">
   <div class="pie-caja">
     <div class="pie-marca">
-      <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
+      <a href="/" class="marca"><picture><source srcset="/logo-clorofila-360.webp 360w, /logo-clorofila.webp 600w" sizes="180px" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
       <p class="pie-lema">Cocinamos y comemos de manera creativa y nutritiva.</p>
       <p class="dato" style="color:var(--cal-baja);text-transform:none;letter-spacing:.02em"><a href="/contacto">Maldonado 1976 esq. Blanes, Parque Rodó, Montevideo</a></p>
     </div>
-    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Todos los talleres</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
+    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Talleres de cocina</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
             <li><a href="/tapeo">Cena y Taller de Tapeo</a></li><li><a href="/gift-card">Gift card</a></li><li><a href="/grupos">Experiencia gastronómica para grupos</a></li><li><a href="/team-building">Team building para empresas</a></li></ul></div>
     <div><h2>Clorofila</h2><ul><li><a href="/leonardo">Leonardo Lemes</a></li><li><a href="/sobre">Sobre Clorofila</a></li><li><a href="/articulos">Artículos</a></li><li><a href="/servicios">Eventos y consultoría</a></li></ul></div>
     <div><h2>Contacto</h2><ul><li><a href="https://wa.me/59894064148" target="_blank" rel="noopener noreferrer">094 064 148</a></li><li><a href="mailto:nutreclorofila@gmail.com">nutreclorofila@gmail.com</a></li><li><a href="https://instagram.com/clorofilaclases" target="_blank" rel="noopener noreferrer">@clorofilaclases</a></li></ul></div>
@@ -375,7 +351,7 @@
 </footer>
 
 
-<script src="track.js?v=20261015" defer></script>
+<script src="track.js?v=20261222" defer></script>
 <script src="pagina.js?v=39" defer></script>
 </body>
 </html>

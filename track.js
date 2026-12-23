@@ -359,7 +359,10 @@
        no es anotarse. La conversión la cuenta /gracias?p=espera cuando se
        manda; acá queda solo que se abrió. */
     if (tallyLink && tallyLink.href.indexOf('EkMbWL') !== -1) {
-      ga('tally_form_open', 'curso', { method: 'lista_espera' });
+      /* Desde el 22/12 también está en /talleres, /tapeo y /pastas: ahí
+         se cuenta con su producto y no como curso. */
+      var de = productoDe(tallyLink);
+      ga('tally_form_open', /^(talleres|tapeo|pastas)$/.test(de) ? de : 'curso', { method: 'lista_espera' });
       return;
     }
     if (tallyLink) {

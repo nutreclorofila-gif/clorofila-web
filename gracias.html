@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-UY" data-cambios="2027-03-11 2027-03-12 2027-03-14">
+<html lang="es-UY" data-cambios="2027-03-01 2027-03-11 2027-03-12 2027-03-14">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -48,7 +48,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
-<link rel="stylesheet" href="base.css?v=74">
+<link rel="stylesheet" href="base.css?v=75">
 <style>
 /* Lo que sigue después de reservar. La página terminaba en los datos: quien
    acaba de comprar es el que más confianza tiene y no se le ofrecía nada. */
@@ -107,6 +107,7 @@ html:not(.js) .copiar{display:none}
 .gc-despues{margin-top:1.5rem}
 .tilde[hidden]{display:none}
 .gc-transferencia[hidden],[data-gc-monto][hidden],[data-gc-ir][hidden],[data-gc-reintentar][hidden]{display:none}
+figcaption{margin-bottom:1.1rem}
 </style>
 <!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
 <script src="consent.js?v=20261008" defer></script>
@@ -123,7 +124,7 @@ html:not(.js) .copiar{display:none}
 
 <nav class="nav" id="nav" aria-label="Principal">
   <div class="nav-caja">
-    <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
+    <a href="/" class="marca"><picture><source srcset="/logo-clorofila-360.webp 360w, /logo-clorofila.webp 600w" sizes="180px" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
     <button type="button" class="cerrar-menu" id="cerrar-menu" aria-label="Cerrar menú">✕</button>
     <ul class="nav-links" id="nav-links">
       <li class="solo-menu"><a href="/">Inicio</a></li>
@@ -156,7 +157,7 @@ html:not(.js) .copiar{display:none}
   </ol>
 <figure class="gracias-foto">
   <picture>
-    <source srcset="img-comunidad-color-700.webp 700w, img-comunidad-color.webp 1800w" sizes="(max-width: 900px) calc(100vw - 3rem), min(760px, 100vw)" type="image/webp">
+    <source srcset="img-comunidad-color-700.webp 700w, img-comunidad-color-1100.webp 1100w, img-comunidad-color.webp 1800w" sizes="(max-width: 900px) calc(100vw - 3rem), min(760px, 100vw)" type="image/webp">
     <img src="img-comunidad-color.jpg" width="1800" height="1013" alt="El grupo al final de una clase, detrás de la mesa con todo lo que cocinaron" loading="eager" decoding="async">
   </picture>
   <figcaption>Así termina una clase acá</figcaption>
@@ -195,7 +196,7 @@ html:not(.js) .copiar{display:none}
   <div data-para="gift-card">
     <div class="comanda">
       <div class="comanda-cabeza"><span class="comanda-titulo">Tu pedido</span><span class="comanda-estado">Gift card</span></div>
-      <span data-gc-precios hidden data-set="data-tapeo=tapeo.precio_num;data-pastas=talleres.pastas-sin-gluten.precio_num;data-curso=curso.precio_total" data-tapeo="2600" data-pastas="2700" data-curso="$12.200"></span>
+      <span data-gc-precios hidden data-set="data-tapeo=tapeo.precio_num;data-tapeo-dos=regalo.tapeo_para_dos_num;data-pastas=talleres.pastas-sin-gluten.precio_num;data-curso=curso.precio_total" data-tapeo="2600" data-tapeo-dos="5200" data-pastas="2700" data-curso="$12.200"></span>
       <ul class="comanda-datos"><li data-gc-monto hidden><strong>Valor</strong><span data-gc-monto-texto></span></li><li><strong>Vale por</strong><span>La actividad o el monto que elegiste</span></li><li><strong>Validez</strong><span>Un año desde la compra</span></li></ul>
     </div>
     <!-- ?p=gift-card&forma=transferencia&monto=2600 (3/12, pedido de «Ordenar»):
@@ -279,7 +280,7 @@ html:not(.js) .copiar{display:none}
   <div data-para="tapeo" data-estado-de="tapeo" data-estado="sin-fecha" data-set="data-precio=tapeo.tiene_precio" data-precio="no">
     <div class="comanda">
       <div class="comanda-cabeza"><span class="comanda-titulo">Tu reserva</span><span class="comanda-estado">Cena y Taller de Tapeo</span></div>
-      <ul class="comanda-datos"><li><strong>Fechas</strong><span><!--o:tapeo.fechas_texto-->Sin fecha confirmada<!--/o--></span></li><li><strong>Hora</strong><span><!--o:tapeo.horario_texto-->19:00 a 22:30 h<!--/o--></span></li><li><strong>Lugar</strong><span>Maldonado 1976 esq. Blanes, Parque Rodó</span></li></ul>
+      <ul class="comanda-datos"><li><strong>Fechas</strong><span><!--o:tapeo.fechas_texto-->Febrero, día a confirmar<!--/o--></span></li><li><strong>Hora</strong><span><!--o:tapeo.horario_texto-->19:00 a 22:30 h<!--/o--></span></li><li><strong>Lugar</strong><span>Maldonado 1976 esq. Blanes, Parque Rodó</span></li></ul>
     </div>
     <div class="acciones">
       <!--o:html:tapeo.calendario_html--><!--/o-->
@@ -310,11 +311,11 @@ html:not(.js) .copiar{display:none}
 <footer class="pie">
   <div class="pie-caja">
     <div class="pie-marca">
-      <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
+      <a href="/" class="marca"><picture><source srcset="/logo-clorofila-360.webp 360w, /logo-clorofila.webp 600w" sizes="180px" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
       <p class="pie-lema">Cocinamos y comemos de manera creativa y nutritiva.</p>
       <p class="dato" style="color:var(--cal-baja);text-transform:none;letter-spacing:.02em"><a href="/contacto">Maldonado 1976 esq. Blanes, Parque Rodó, Montevideo</a></p>
     </div>
-    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Todos los talleres</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
+    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Talleres de cocina</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
             <li><a href="/tapeo">Cena y Taller de Tapeo</a></li><li><a href="/gift-card">Gift card</a></li><li><a href="/grupos">Experiencia gastronómica para grupos</a></li><li><a href="/team-building">Team building para empresas</a></li></ul></div>
     <div><h2>Clorofila</h2><ul><li><a href="/leonardo">Leonardo Lemes</a></li><li><a href="/sobre">Sobre Clorofila</a></li><li><a href="/articulos">Artículos</a></li><li><a href="/servicios">Eventos y consultoría</a></li></ul></div>
     <div><h2>Contacto</h2><ul><li><a href="https://wa.me/59894064148" target="_blank" rel="noopener noreferrer">094 064 148</a></li><li><a href="mailto:nutreclorofila@gmail.com">nutreclorofila@gmail.com</a></li><li><a href="https://instagram.com/clorofilaclases" target="_blank" rel="noopener noreferrer">@clorofilaclases</a></li></ul></div>
@@ -323,7 +324,7 @@ html:not(.js) .copiar{display:none}
 </footer>
 
 
-<script src="track.js?v=20261015" defer></script>
+<script src="track.js?v=20261222" defer></script>
 <script src="pagina.js?v=39" defer></script>
 <script>
 // Muestra el bloque de la propuesta reservada: /gracias?p=tapeo o ?p=curso.
@@ -453,6 +454,9 @@ html:not(.js) .copiar{display:none}
     var a = String(actividad || '').toLowerCase();
     var el = document.querySelector('[data-gc-precios]');
     if (!a || !el) return '';
+    // «Para dos» vale el doble (22/12). Si algún día hay otra actividad para
+    // dos, no toma el precio de una persona: usa el monto que manda el formulario.
+    if (/para dos/.test(a)) return /tapeo/.test(a) ? (el.getAttribute('data-tapeo-dos') || '').replace(/\D/g, '') : '';
     var clave = /tapeo/.test(a) ? 'tapeo' : (/pasta/.test(a) ? 'pastas' : (/curso/.test(a) ? 'curso' : ''));
     return clave ? (el.getAttribute('data-' + clave) || '').replace(/\D/g, '') : '';
   }

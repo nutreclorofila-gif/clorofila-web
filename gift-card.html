@@ -13,7 +13,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#0E1A13">
 <title>Regalo gastronómico en Montevideo: gift card de cocina | Clorofila</title>
-<meta name="description" content="Para Navidad, un cumpleaños o una despedida: regalá el tapeo, el taller de pastas sin gluten, el curso o un monto. La gift card te llega por mail con su código.">
+<meta name="description" content="Para un cumpleaños, un aniversario o una despedida: regalá el tapeo, el taller de pastas sin gluten, el curso o un monto. La gift card te llega por mail con su código.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://clorofila.uy/gift-card">
 <meta property="og:type" content="website">
@@ -34,9 +34,9 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600&family=Karla:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
-<link rel="stylesheet" href="base.css?v=74">
+<link rel="stylesheet" href="base.css?v=75">
 <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://clorofila.uy/gift-card#page","url":"https://clorofila.uy/gift-card","inLanguage":"es-UY","name":"Gift card de Clorofila","description":"Cómo comprar una gift card para regalar una clase de cocina en Clorofila.","about":{"@id":"https://clorofila.uy/#organization"}},{"@type":"Product","@id":"https://clorofila.uy/gift-card#producto","name":"Gift card de clases de cocina en Clorofila","description":"Gift card para regalar la Cena y Taller de Tapeo, el Taller de Pastas sin gluten, el curso de cocina o un monto a elección, en Parque Rodó, Montevideo. Vale por un año.","image":"https://clorofila.uy/og/og-gift-card.jpg","brand":{"@id":"https://clorofila.uy/#organization"},"url":"https://clorofila.uy/gift-card","offers":[{"@type":"Offer","name":"Gift card: Cena y Taller de Tapeo","url":"https://clorofila.uy/gift-card","priceCurrency":"UYU","price":"2600","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Gift card: Taller de Pastas sin gluten","url":"https://clorofila.uy/gift-card","priceCurrency":"UYU","price":"2700","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Gift card: curso de cocina, pago total","url":"https://clorofila.uy/gift-card","priceCurrency":"UYU","price":"12200","availability":"https://schema.org/InStock"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://clorofila.uy/"},{"@type":"ListItem","position":2,"name":"Gift card","item":"https://clorofila.uy/gift-card"}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://clorofila.uy/gift-card#page","url":"https://clorofila.uy/gift-card","inLanguage":"es-UY","name":"Gift card de Clorofila","description":"Cómo comprar una gift card para regalar una clase de cocina en Clorofila.","about":{"@id":"https://clorofila.uy/#organization"}},{"@type":"Product","@id":"https://clorofila.uy/gift-card#producto","name":"Gift card de clases de cocina en Clorofila","description":"Gift card para regalar la Cena y Taller de Tapeo, el Taller de Pastas sin gluten, el curso de cocina o un monto a elección, en Parque Rodó, Montevideo. Vale por un año.","image":"https://clorofila.uy/og/og-gift-card.jpg","brand":{"@id":"https://clorofila.uy/#organization"},"url":"https://clorofila.uy/gift-card","offers":[{"@type":"Offer","name":"Gift card: Cena y Taller de Tapeo","url":"https://clorofila.uy/gift-card","priceCurrency":"UYU","price":"2600","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Gift card: Cena y Taller de Tapeo para dos","url":"https://clorofila.uy/gift-card","priceCurrency":"UYU","price":"5200","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Gift card: Taller de Pastas sin gluten","url":"https://clorofila.uy/gift-card","priceCurrency":"UYU","price":"2700","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Gift card: curso de cocina, pago total","url":"https://clorofila.uy/gift-card","priceCurrency":"UYU","price":"12200","availability":"https://schema.org/InStock"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://clorofila.uy/"},{"@type":"ListItem","position":2,"name":"Gift card","item":"https://clorofila.uy/gift-card"}]}]}
   </script>
 <style>
 /* /gift-card — desde el 12/10/2026. La gift card es la hoja clara girada,
@@ -103,6 +103,8 @@ html:not(.js) .copiar{display:none}
 .pasos-nota .enlace-vivo{display:inline;padding-block:0}
 
 @media print{.copiar{display:none}.afiche,.paso{transform:none;box-shadow:none}}
+/* Los dos botones iban pegados en celular (22/12). */
+.hero-regalar{display:flex;flex-wrap:wrap;gap:.7rem}
 </style>
 <!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
 <script src="consent.js?v=20261008" defer></script>
@@ -119,7 +121,7 @@ html:not(.js) .copiar{display:none}
 
 <nav class="nav" id="nav" aria-label="Principal">
   <div class="nav-caja">
-    <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
+    <a href="/" class="marca"><picture><source srcset="/logo-clorofila-360.webp 360w, /logo-clorofila.webp 600w" sizes="180px" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
     <button type="button" class="cerrar-menu" id="cerrar-menu" aria-label="Cerrar menú">✕</button>
     <ul class="nav-links" id="nav-links">
       <li class="solo-menu"><a href="/">Inicio</a></li>
@@ -158,7 +160,7 @@ html:not(.js) .copiar{display:none}
       <h2>Qué podés regalar.</h2>
       <h3 id="regalar-taller">Un taller o el curso</h3>
       <ul class="carta">
-        <!--o:html:regalo.opciones_html--><li><span>Cena y Taller de Tapeo</span><span class="valor">$2.600</span></li><li><span>Taller de Pastas sin gluten</span><span class="valor">$2.700</span></li><li><span>Curso de cocina, pago total</span><span class="valor">$12.200</span></li><!--/o-->
+        <!--o:html:regalo.opciones_html--><li><span>Cena y Taller de Tapeo</span><span class="valor">$2.600</span></li><li><span>Cena y Taller de Tapeo para dos</span><span class="valor">$5.200</span></li><li><span>Taller de Pastas sin gluten</span><span class="valor">$2.700</span></li><li><span>Curso de cocina, pago total</span><span class="valor">$12.200</span></li><!--/o-->
       </ul>
       <h3 id="regalar-monto">Un monto</h3>
       <ul class="carta">
@@ -208,7 +210,7 @@ html:not(.js) .copiar{display:none}
         <p>Tiene el nombre de quien la recibe y el tuyo, la actividad, la validez de un año y un código que empieza con GC.</p>
       </li>
     </ol>
-    <p>En <a href="/articulos/regalo-gastronomico-gift-card-montevideo" class="enlace-vivo">esta guía</a> contamos qué vive la persona que la recibe.</p>
+    <p style="margin-top:1.75rem">En <a href="/articulos/regalo-gastronomico-gift-card-montevideo" class="enlace-vivo">esta guía</a> contamos qué vive la persona que la recibe.</p>
       <p class="pasos-nota">Si te quedan dudas antes de comprar, <a href="https://wa.me/59894064148?text=Hola%20Leonardo%2C%20tengo%20una%20pregunta%20sobre%20la%20gift%20card." target="_blank" rel="noopener noreferrer" class="enlace-vivo" data-producto="gift-card">escribinos</a>.</p>
   </div>
 </section>
@@ -229,11 +231,11 @@ html:not(.js) .copiar{display:none}
 <footer class="pie">
   <div class="pie-caja">
     <div class="pie-marca">
-      <a href="/" class="marca"><picture><source srcset="/logo-clorofila.webp" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
+      <a href="/" class="marca"><picture><source srcset="/logo-clorofila-360.webp 360w, /logo-clorofila.webp 600w" sizes="180px" type="image/webp"><img src="/logo-clorofila.png" width="600" height="153" alt="Clorofila, estudio de cocina"></picture></a>
       <p class="pie-lema">Cocinamos y comemos de manera creativa y nutritiva.</p>
       <p class="dato" style="color:var(--cal-baja);text-transform:none;letter-spacing:.02em"><a href="/contacto">Maldonado 1976 esq. Blanes, Parque Rodó, Montevideo</a></p>
     </div>
-    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Todos los talleres</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
+    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Talleres de cocina</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
             <li><a href="/tapeo">Cena y Taller de Tapeo</a></li><li><a href="/gift-card">Gift card</a></li><li><a href="/grupos">Experiencia gastronómica para grupos</a></li><li><a href="/team-building">Team building para empresas</a></li></ul></div>
     <div><h2>Clorofila</h2><ul><li><a href="/leonardo">Leonardo Lemes</a></li><li><a href="/sobre">Sobre Clorofila</a></li><li><a href="/articulos">Artículos</a></li><li><a href="/servicios">Eventos y consultoría</a></li></ul></div>
     <div><h2>Contacto</h2><ul><li><a href="https://wa.me/59894064148" target="_blank" rel="noopener noreferrer">094 064 148</a></li><li><a href="mailto:nutreclorofila@gmail.com">nutreclorofila@gmail.com</a></li><li><a href="https://instagram.com/clorofilaclases" target="_blank" rel="noopener noreferrer">@clorofilaclases</a></li></ul></div>
@@ -243,7 +245,7 @@ html:not(.js) .copiar{display:none}
 
 
 
-<script src="track.js?v=20261015" defer></script>
+<script src="track.js?v=20261222" defer></script>
 <script src="pagina.js?v=39" defer></script>
 <script>
 /* Copiar el número de cuenta: en el celular, seleccionar un número largo
