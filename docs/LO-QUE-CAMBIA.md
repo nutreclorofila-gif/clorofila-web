@@ -14,7 +14,7 @@ Incluye `claude/google-23-12` hasta fc406e3. La tanda anterior salió el 23/12 a
 7. **Fotos:** 14 páginas suman un tamaño intermedio, más liviano en el celular.
 8. **Grupos y Empresas:** las frases de diciembre pasan a «Celebraciones», que sirve todo el año.
 9. **Grupos y Empresas, bebida:** dice que va aparte. Antes Grupos decía «incluida o aparte».
-10. **Grupos y Empresas, horario:** la noche es segura y el mediodía va «a confirmar». El título de Grupos pasa a «Una noche de cocina, solo para tu grupo».
+10. **Grupos y Empresas, horario:** la noche es segura y el mediodía va «a confirmar». El título de Grupos pasa a «Una noche de cocina, solo para tu grupo». Las guías de cumpleaños, despedidas y empresas, y Experiencias, dicen lo mismo sobre el horario y la bebida.
 11. **Empresas, Leonardo:** «con 25 años de oficio» en vez de «chef con 25 años de oficio». Falta que Leo lo vea.
 12. **Portada, curso:** el bloque del curso suma el precio y un botón. El arranque no cambia.
 13. **Portada, «Entender la cocina…»:** sube y queda después del curso y los talleres.
