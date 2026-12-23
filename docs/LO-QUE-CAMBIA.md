@@ -1,7 +1,7 @@
 # Lo que cambia con la próxima publicación
 
 Rama `claude/web-acumulado`, al 23/12/2026. Sin publicar.
-Incluye `claude/google-23-12` hasta «Reseñas de Google al día: 54». La tanda anterior salió el 23/12 a las 00:11 (PR 53).
+Incluye `claude/google-23-12` hasta fc406e3. La tanda anterior salió el 23/12 a las 00:11 (PR 53).
 
 ## Lo que se va a ver distinto
 
@@ -9,20 +9,22 @@ Incluye `claude/google-23-12` hasta «Reseñas de Google al día: 54». La tanda
 2. **Pie de todas las páginas:** el enlace al curso dice «Curso de cocina» en vez de «El curso».
 3. **Reseñas:** 54 en Google, en vez de 50.
 4. **Guía del bicarbonato:** aclara que el estudio se hizo solo con manzanas.
-5. **Fotos:** 14 páginas suman un tamaño intermedio, más liviano en el celular.
-6. **Grupos y Empresas:** las frases de diciembre pasan a «Celebraciones», que sirve todo el año.
-7. **Grupos y Empresas, bebida:** dice que va aparte. Antes Grupos decía «incluida o aparte».
-8. **Grupos y Empresas, horario:** la noche es segura y el mediodía va «a confirmar». El título de Grupos pasa a «Una noche de cocina, solo para tu grupo».
-9. **Empresas, Leonardo:** «con 25 años de oficio» en vez de «chef con 25 años de oficio». Falta que Leo lo vea.
-10. **Portada, curso:** el bloque del curso suma el precio y un botón. El arranque no cambia.
-11. **Portada, «Entender la cocina…»:** sube y queda después del curso y los talleres.
-12. **Curso:** el ahorro de $2.200 por pagar el curso completo se dice arriba y en positivo.
+5. **Guía del tofu:** contesta a qué sabe y para qué sirve.
+6. **Guía del aceite de oliva:** dice arriba a qué temperatura humea.
+7. **Fotos:** 14 páginas suman un tamaño intermedio, más liviano en el celular.
+8. **Grupos y Empresas:** las frases de diciembre pasan a «Celebraciones», que sirve todo el año.
+9. **Grupos y Empresas, bebida:** dice que va aparte. Antes Grupos decía «incluida o aparte».
+10. **Grupos y Empresas, horario:** la noche es segura y el mediodía va «a confirmar». El título de Grupos pasa a «Una noche de cocina, solo para tu grupo».
+11. **Empresas, Leonardo:** «con 25 años de oficio» en vez de «chef con 25 años de oficio». Falta que Leo lo vea.
+12. **Portada, curso:** el bloque del curso suma el precio y un botón. El arranque no cambia.
+13. **Portada, «Entender la cocina…»:** sube y queda después del curso y los talleres.
+14. **Curso:** el ahorro de $2.200 por pagar el curso completo se dice arriba y en positivo.
 
 ## Lo que cambia solo para Google
 
-13. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
-14. **Gift card:** la descripción es más corta, para que no salga cortada, y la marca va con el tipo que pide Google.
-15. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
+15. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
+16. **Gift card:** la descripción es más corta, para que no salga cortada, y la marca va con el tipo que pide Google.
+17. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
 
 ## Qué espera
 
@@ -34,5 +36,5 @@ Incluye `claude/google-23-12` hasta «Reseñas de Google al día: 54». La tanda
 ## Reglas
 
 - Se publica solo cuando Leo escribe «publicá», «publica», «publicalo» o «publicala» en el chat de web.
-- Son quince cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
+- Son diecisiete cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
 - No hay vista previa de Netlify: está apagada a propósito porque gasta créditos.
