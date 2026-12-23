@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-UY">
+<html lang="es-UY" data-cambios="2027-03-11 2027-03-12 2027-03-14">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -49,7 +49,7 @@
 .hero-talleres .bajada{color:var(--cal-med);max-width:54ch}
 .hero-fechas{list-style:none;padding:0;margin:1.25rem 0 0;display:grid;gap:.5rem;max-width:34rem}
 .hero-fechas:empty{display:none}
-.hero-fechas + .hero-datos{margin-top:1.1rem}
+.hero-fechas + .taller-nota{margin-top:1.1rem}
 .hero-fechas a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.15rem 1rem;min-height:44px;padding:.6rem 1rem;border:1px solid var(--linea-fuerte);border-radius:var(--r);text-decoration:none}
 .hero-fechas a:hover{border-color:var(--miel)}
 .hero-fechas strong{color:var(--cal);font-weight:600}
@@ -146,8 +146,8 @@
     <span class="senal">Talleres y clases de cocina en Parque Rodó, Montevideo</span>
     <h1>Elaborás pan, pastas y alfajores sin gluten, fermentos y quesos vegetales.</h1>
     <p class="bajada"><!--o:talleres_bajada-->Cada taller de cocina trabaja una sola técnica en una clase, de la primera mezcla hasta la mesa. Los ingredientes van incluidos. Ahora mismo ninguno tiene fecha: los abrimos según la demanda y te avisamos.<!--/o--></p>
+    <ul class="hero-fechas"><!--o:html:talleres_hero_html--><li><a href="/curso" data-producto="curso"><strong>Curso de cocina de tres meses</strong><span>Arranca el miércoles 10 de marzo de 2027 · $12.200</span></a></li><!--/o--></ul>
     <p class="taller-nota">¿No usás WhatsApp? <a href="https://tally.so/r/EkMbWL" target="_blank" rel="noopener noreferrer" class="enlace-vivo" data-producto="talleres">Dejanos tu correo</a> y te avisamos cuando haya fechas nuevas.</p>
-    <ul class="hero-fechas"><!--o:html:talleres_hero_html--><!--/o--></ul>
     <p class="hero-datos"><b><!--o:google.puntaje_texto-->4,9<!--/o--></b> en <!--o:google.resenas_texto-->50 reseñas en Google<!--/o-->.</p>
   </div>
 </header>
@@ -168,7 +168,7 @@
 
     <article id="pastas-sin-gluten" class="taller" data-estado-de="talleres.pastas-sin-gluten" data-estado="sin-fecha">
       <div>
-        <h2>Pastas sin gluten</h2>
+        <h2>Taller de pastas sin gluten</h2>
         <p class="taller-cuerpo">Trabajás dos masas base —una para pastas largas y cortas, otra para rellenas— y aprendés a combinar harinas para que la masa funcione también en tu casa. Armás spaghetti o linguini, farfalle, tortellini y anolini o sorrentinos, con sus rellenos y salsas. También aprendés a manejar la cocción para que todo salga bien.</p>
         <div class="taller-etiquetas">
           <span class="taller-etiqueta taller-estado"><!--o:talleres.pastas-sin-gluten.estado_texto-->Se abre por demanda<!--/o--></span>
@@ -181,7 +181,7 @@
 
     <article id="fermentacion" class="taller" data-estado-de="talleres.fermentacion" data-estado="sin-fecha">
       <div>
-        <h2>Fermentación de vegetales</h2>
+        <h2>Taller de fermentación de vegetales</h2>
         <p class="taller-cuerpo">Hacemos chucrut, kimchi y encurtidos. Vas a ver qué hacen las bacterias mientras el frasco descansa, cómo manejar la sal y el tiempo, y cómo darte cuenta de que está en punto.</p>
         <div class="taller-etiquetas">
           <span class="taller-etiqueta taller-estado"><!--o:talleres.fermentacion.estado_texto-->Se abre por demanda<!--/o--></span>
@@ -195,7 +195,7 @@
 
     <article id="pan-sin-gluten" class="taller" data-estado-de="talleres.pan-sin-gluten" data-estado="sin-fecha">
       <div>
-        <h2>Pan sin gluten con masa madre</h2>
+        <h2>Taller de pan sin gluten con masa madre</h2>
         <p class="taller-cuerpo">Cuando un pan sin gluten queda apelmazado, la causa no está en la harina sino en la hidratación, la fermentación y la estructura de la miga. Trabajamos esas tres variables con masa madre real y sin aditivos, hasta entender por qué pasa y cómo resolverlo.</p>
         <div class="taller-etiquetas">
           <span class="taller-etiqueta taller-estado"><!--o:talleres.pan-sin-gluten.estado_texto-->Se abre por demanda<!--/o--></span>
@@ -209,7 +209,7 @@
 
     <article id="quesos-vegetales" class="taller" data-estado-de="talleres.quesos-vegetales" data-estado="sin-fecha">
       <div>
-        <h2>Quesos vegetales</h2>
+        <h2>Taller de quesos vegetales</h2>
         <p class="taller-cuerpo">Elaborás quesos vegetales para cortar y para untar. Partimos del cajú y otras semillas para llegar a piezas madurables. Manejás las cuatro variables que le dan a un queso su sabor y su corte: acidez, proteína, grasa y tiempo.</p>
         <div class="taller-etiquetas">
           <span class="taller-etiqueta taller-estado"><!--o:talleres.quesos-vegetales.estado_texto-->Se abre por demanda<!--/o--></span>
@@ -222,7 +222,7 @@
 
     <article id="alfajores" class="taller" data-estado-de="talleres.alfajores" data-estado="sin-fecha">
       <div>
-        <h2>Alfajores sin gluten</h2>
+        <h2>Taller de alfajores sin gluten</h2>
         <p class="taller-cuerpo">Hacés alfajores sin lácteos ni huevos, con la textura de siempre. Armás la masa, la ganache y los rellenos con técnica pastelera. En vez de sustituir ingrediente por ingrediente, trabajás qué función cumple cada componente y con qué se reemplaza.</p>
         <div class="taller-etiquetas">
           <span class="taller-etiqueta taller-estado"><!--o:talleres.alfajores.estado_texto-->Se abre por demanda<!--/o--></span>
@@ -288,7 +288,7 @@
       <p class="pie-lema">Cocinamos y comemos de manera creativa y nutritiva.</p>
       <p class="dato" style="color:var(--cal-baja);text-transform:none;letter-spacing:.02em"><a href="/contacto">Maldonado 1976 esq. Blanes, Parque Rodó, Montevideo</a></p>
     </div>
-    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Todos los talleres</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
+    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Talleres de cocina</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
             <li><a href="/tapeo">Cena y Taller de Tapeo</a></li><li><a href="/gift-card">Gift card</a></li><li><a href="/grupos">Experiencia gastronómica para grupos</a></li><li><a href="/team-building">Team building para empresas</a></li></ul></div>
     <div><h2>Clorofila</h2><ul><li><a href="/leonardo">Leonardo Lemes</a></li><li><a href="/sobre">Sobre Clorofila</a></li><li><a href="/articulos">Artículos</a></li><li><a href="/servicios">Eventos y consultoría</a></li></ul></div>
     <div><h2>Contacto</h2><ul><li><a href="https://wa.me/59894064148" target="_blank" rel="noopener noreferrer">094 064 148</a></li><li><a href="mailto:nutreclorofila@gmail.com">nutreclorofila@gmail.com</a></li><li><a href="https://instagram.com/clorofilaclases" target="_blank" rel="noopener noreferrer">@clorofilaclases</a></li></ul></div>
