@@ -1,13 +1,13 @@
 # Lo que cambia con la próxima publicación
 
 Rama `claude/web-acumulado`, al 23/12/2026. Sin publicar.
-Incluye `claude/google-23-12` hasta 3f77895. La tanda anterior salió el 23/12 a las 00:11 (PR 53).
+Incluye `claude/google-23-12` hasta «Reseñas de Google al día: 54». La tanda anterior salió el 23/12 a las 00:11 (PR 53).
 
 ## Lo que se va a ver distinto
 
 1. **Pastas:** el título dice «Taller de pastas sin gluten» en vez de «Pastas sin gluten».
 2. **Pie de todas las páginas:** el enlace al curso dice «Curso de cocina» en vez de «El curso».
-3. **Reseñas:** 52 en Google, en vez de 50.
+3. **Reseñas:** 54 en Google, en vez de 50.
 4. **Guía del bicarbonato:** aclara que el estudio se hizo solo con manzanas.
 5. **Fotos:** 14 páginas suman un tamaño intermedio, más liviano en el celular.
 6. **Grupos y Empresas:** las frases de diciembre pasan a «Celebraciones», que sirve todo el año.
@@ -18,7 +18,7 @@ Incluye `claude/google-23-12` hasta 3f77895. La tanda anterior salió el 23/12 a
 ## Lo que cambia solo para Google
 
 10. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
-11. **Gift card:** la descripción es más corta, para que no salga cortada.
+11. **Gift card:** la descripción es más corta, para que no salga cortada, y la marca va con el tipo que pide Google.
 12. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
 
 ## Qué espera
