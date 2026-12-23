@@ -1414,7 +1414,7 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
     })[0];
     if (curso) {
       datos.talleres_hero_html = '<li><a href="/curso" data-producto="curso">' +
-        '<strong>Curso de cocina de tres meses</strong>' +
+        '<strong>Ya podés inscribirte al curso de cocina de tres meses</strong>' +
         '<span>' + escapar(curso.fecha) + (curso.precio ? ' · ' + escapar(curso.precio) : '') + '</span></a></li>';
     }
   }
@@ -1427,7 +1427,7 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
      en la misma página que los lista: sin ninguna fecha abierta, la única
      acción de la página era un scroll a donde ya estabas. Cuando ninguno
      tiene fecha, la barra ofrece lo mismo que ofrece cada tarjeta. */
-  datos.talleres_cta = conFecha.length ? 'Ver los que tienen fecha' : 'Avisame cuando haya fecha';
+  datos.talleres_cta = conFecha.length ? 'Ver los que tienen fecha' : 'Avisame cuando haya talleres';
   datos.talleres_cta_link = conFecha.length ? '#abiertos'
     : waBase + encodeURIComponent('Hola Leonardo, me interesan los talleres de Clorofila. Avisame cuando abran fecha.');
   /* Con fecha el botón baja al índice de esta misma página y no puede abrir
