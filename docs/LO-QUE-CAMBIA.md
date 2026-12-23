@@ -11,12 +11,15 @@ Incluye `claude/google-23-12` hasta 3f77895. La tanda anterior salió el 23/12 a
 4. **Guía del bicarbonato:** aclara que el estudio se hizo solo con manzanas.
 5. **Fotos:** 14 páginas suman un tamaño intermedio, más liviano en el celular.
 6. **Grupos y Empresas:** las frases de diciembre pasan a «Celebraciones», que sirve todo el año.
+7. **Portada, curso:** el bloque del curso suma el precio y un botón. El arranque no cambia.
+8. **Portada, «Entender la cocina…»:** sube y queda después del curso y los talleres.
+9. **Curso:** el ahorro de $2.200 por pagar el curso completo se dice arriba y en positivo.
 
 ## Lo que cambia solo para Google
 
-7. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
-8. **Gift card:** la descripción es más corta, para que no salga cortada.
-9. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
+10. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
+11. **Gift card:** la descripción es más corta, para que no salga cortada.
+12. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
 
 ## Qué espera
 
@@ -28,5 +31,5 @@ Incluye `claude/google-23-12` hasta 3f77895. La tanda anterior salió el 23/12 a
 ## Reglas
 
 - Se publica solo cuando Leo escribe «publicá», «publica», «publicalo» o «publicala» en el chat de web.
-- Son nueve cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
+- Son doce cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
 - No hay vista previa de Netlify: está apagada a propósito porque gasta créditos.
