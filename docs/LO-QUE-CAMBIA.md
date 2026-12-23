@@ -1,16 +1,17 @@
 # Lo que cambia con la próxima publicación
 
 Rama `claude/web-acumulado`, al 23/12/2026. Sin publicar.
-La tanda anterior salió el 23/12 a las 00:11 (PR 53).
+Incluye `claude/google-23-12` hasta 4bfda40. La tanda anterior salió el 23/12 a las 00:11 (PR 53).
 
 ## Lo que se va a ver distinto
 
 1. **Pastas:** el título dice «Taller de pastas sin gluten» en vez de «Pastas sin gluten».
+2. **Pie de todas las páginas:** el enlace al curso dice «Curso de cocina» en vez de «El curso».
 
 ## Lo que cambia solo para Google
 
-2. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
-3. **Gift card:** la descripción es más corta, para que no salga cortada.
+3. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
+4. **Gift card:** la descripción es más corta, para que no salga cortada.
 
 ## Qué espera
 
@@ -22,5 +23,5 @@ La tanda anterior salió el 23/12 a las 00:11 (PR 53).
 ## Reglas
 
 - Se publica solo cuando Leo escribe «publicá», «publica», «publicalo» o «publicala» en el chat de web.
-- Son tres cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
+- Son cuatro cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
 - No hay vista previa de Netlify: está apagada a propósito porque gasta créditos.
