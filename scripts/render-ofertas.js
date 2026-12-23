@@ -649,6 +649,8 @@ for (const [id, w] of Object.entries(datos.talleres)) {
 
 // llms.txt nombraba los talleres como «se abren según la demanda» aunque
 // tuvieran fecha (14/10). Acá van los que tienen fecha; pastas tiene bloque propio.
+datos.talleres_sin_fecha_llms = MES_PROX ? 'Los que no tienen fecha vuelven en ' + MES_PROX + '.'
+  : 'Los que no tienen fecha se abren según la demanda.';
 datos.talleres_estado_llms = Object.keys(datos.talleres).filter(function (id) {
   const w = datos.talleres[id];
   return id !== 'pastas-sin-gluten' && w.publicar !== false && w.estado !== 'sin-fecha' && w.fecha_iso;
@@ -1427,7 +1429,7 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
     : 'que todavía no tienen fecha se abren por demanda. Dejanos tu interés y te avisamos cuando abramos uno.';
   // La carta de la portada: cuándo son los talleres, en pocas palabras (22/12).
   datos.talleres_cuando = conFecha.length ? 'Hay fechas abiertas' : (MES_PROX ? 'Próximas fechas en ' + MES_PROX : 'Se abren según la demanda');
-  datos.talleres_bajada = 'Cada taller trabaja una sola técnica en una clase, de la primera mezcla hasta la mesa. '
+  datos.talleres_bajada = 'Cada taller de cocina trabaja una sola técnica en una clase, de la primera mezcla hasta la mesa. '
     + 'Los ingredientes van incluidos. '
     + (conFecha.length === 0
         ? (MES_PROX ? FRASE_PROX + ' Escribinos y te avisamos apenas salgan.' : 'Ahora mismo ninguno tiene fecha: los abrimos según la demanda y te avisamos.')
@@ -2046,8 +2048,20 @@ for (const archivo of archivos) {
                inválido que después había que sacar del HTML, y eso no se podía
                deshacer: al cargar la fecha nueva el evento no volvía. Probado
                el 7/9/2026 poniendo el tapeo en "sin-fecha". */
-            delete nodo.offers;
             nodo.eventStatus = 'https://schema.org/EventPostponed';
+            /* Como en pastas: sin offers, Search Console avisa «Falta el campo
+               offers». Se declara el precio, sin stock mientras no hay fecha. */
+            if (t.precio_num) {
+              nodo.offers = {
+                '@type': 'Offer',
+                url: 'https://clorofila.uy/tapeo',
+                priceCurrency: 'UYU',
+                price: String(t.precio_num),
+                availability: 'https://schema.org/OutOfStock'
+              };
+            } else {
+              delete nodo.offers;
+            }
           } else {
             nodo.startDate = t.fecha_iso + 'T' + t.hora + ':00-03:00';
             nodo.endDate = t.fecha_iso + 'T' + t.hora_fin + ':00-03:00';

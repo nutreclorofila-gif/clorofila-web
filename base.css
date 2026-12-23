@@ -330,11 +330,13 @@ h2 + p{margin-top:.55rem}
    abrir la página, y el resto del sitio está quieto. */
 .sube{opacity:1;transform:none}
 
-.hero .sube{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out)}
-.hero .sube.vista{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  .hero .sube{opacity:1;transform:none;transition:none}
+/* El título se ve desde el primer instante y solo sube unos píxeles. Antes
+   arrancaba en opacity 0 y esperaba a pagina.js: PageSpeed midió 1,6 s de
+   retraso en el título de la portada (22/12/2026, celular con 4G lenta). */
+@media (prefers-reduced-motion:no-preference){
+  .hero .sube{animation:entrada .7s var(--ease-out)}
 }
+@keyframes entrada{from{transform:translateY(14px)}}
 
 /* =========================================================================
    Piezas compartidas por las páginas de venta.
@@ -658,7 +660,9 @@ body:has(#cookie-banner.visible) .pie{padding-bottom:5.5rem}
 .art-firma a{color:var(--brote)}
 /* Lo mismo con los enlaces sueltos dentro de un párrafo de artículo o de su
    recuadro final («El programa completo está publicado…»). */
-.art-cuerpo p .enlace-vivo,.art-captura p .enlace-vivo{display:inline;padding-block:0}
+/* 22/12/2026: vale para todo párrafo del sitio, no solo los artículos. El
+   alto de toque de 44px lo da el ::after. */
+p .enlace-vivo{display:inline;padding-block:0}
 
 .art-cuerpo{max-width:720px;margin-inline:auto;padding-block:clamp(2.5rem,5vw,4rem)}
 /* La foto del artículo es la misma que se comparte en redes: una foto del estudio, no una ilustración. */
@@ -735,6 +739,9 @@ body:has(#cookie-banner.visible) .pie{padding-bottom:5.5rem}
 
 /* Lo que solo tiene sentido cuando hay una fecha publicada. */
 [data-estado="sin-fecha"] .solo-con-fecha{display:none}
+/* La invitación de fin de año se esconde sola al vencer (data-vence-iso),
+   igual que en la portada. */
+#fin-de-ano[data-estado="sin-fecha"]{display:none}
 [data-precio="no"] .solo-con-precio{display:none}
 .solo-sin-fecha.solo-sin-fecha{display:none}
 [data-estado="sin-fecha"] .solo-sin-fecha{display:block}
