@@ -70,6 +70,15 @@ main h3{line-height:1.15}
   padding-left:calc(max(0px,(100vw - var(--max)) / 2) + clamp(1.25rem,4vw,2.5rem))}
 .hero h1{font-size:clamp(2.05rem,3.9vw,3.3rem);line-height:1.12;margin:0 0 1.2rem;max-width:20ch;text-wrap:balance}
 .hero-bajada{font-size:var(--t-bajada);line-height:1.5;color:var(--cal-med);max-width:26em;margin-bottom:1.9rem}
+/* Los renglones del título y la bajada quedan reservados: con la letra de
+   respaldo ocupan uno menos, y al llegar la definitiva los botones y la foto
+   bajaban de golpe (CLS 0,17 en celular, 23/12/2026). Si cambia el texto del
+   arranque, volver a contar. */
+.hero h1{min-height:4lh}
+.hero-bajada{min-height:5lh}
+@media (max-width:479px){.hero-bajada{min-height:6lh}}
+@media (max-width:401px){.hero-bajada{min-height:7lh}}
+@media (max-width:335px){.hero-bajada{min-height:9lh}}
 .hero-acciones{display:flex;gap:.75rem;flex-wrap:wrap}
 .portada-foto{position:relative;margin:0;padding-bottom:60px}
 .portada-foto > picture:first-child img{width:100%;height:min(66vh,480px);object-fit:cover;object-position:62% 50%;border-radius:300px 0 0 0;display:block}
