@@ -1582,8 +1582,10 @@ datos.regalo = Object.assign({ tarjeta_link: '' }, datos.regalo);
 (function () {
   const r = datos.regalo;
   const pastas = datos.talleres['pastas-sin-gluten'] || {};
+  const paraDos = Number(r.tapeo_para_dos_num) || 0;
   const opciones = [
     ['Cena y Taller de Tapeo', '/tapeo', String(datos.tapeo.precio || '').replace(/\s*por persona$/i, '')],
+    ['Cena y Taller de Tapeo para dos', '/tapeo', paraDos ? '$' + String(paraDos).replace(/\B(?=(\d{3})+(?!\d))/g, '.') : ''],
     ['Taller de Pastas sin gluten', '/pastas', pastas.precio || ''],
     ['Curso de cocina, pago total', '/curso', datos.curso.precio_total || '']
   ].filter(function (o) { return o[2]; });
@@ -2140,6 +2142,7 @@ for (const archivo of archivos) {
           const pastasG = datos.talleres['pastas-sin-gluten'] || {};
           const ofertasG = [
             ['Gift card: Cena y Taller de Tapeo', datos.tapeo.precio_num],
+            ['Gift card: Cena y Taller de Tapeo para dos', datos.regalo.tapeo_para_dos_num],
             ['Gift card: Taller de Pastas sin gluten', pastasG.precio_num],
             ['Gift card: curso de cocina, pago total', String(datos.curso.precio_total || '').replace(/\D/g, '')]
           ].filter(function (o) { return o[1]; }).map(function (o) {

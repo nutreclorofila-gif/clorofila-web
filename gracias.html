@@ -196,7 +196,7 @@ figcaption{margin-bottom:1.1rem}
   <div data-para="gift-card">
     <div class="comanda">
       <div class="comanda-cabeza"><span class="comanda-titulo">Tu pedido</span><span class="comanda-estado">Gift card</span></div>
-      <span data-gc-precios hidden data-set="data-tapeo=tapeo.precio_num;data-pastas=talleres.pastas-sin-gluten.precio_num;data-curso=curso.precio_total" data-tapeo="2600" data-pastas="2700" data-curso="$12.200"></span>
+      <span data-gc-precios hidden data-set="data-tapeo=tapeo.precio_num;data-tapeo-dos=regalo.tapeo_para_dos_num;data-pastas=talleres.pastas-sin-gluten.precio_num;data-curso=curso.precio_total" data-tapeo="2600" data-tapeo-dos="5200" data-pastas="2700" data-curso="$12.200"></span>
       <ul class="comanda-datos"><li data-gc-monto hidden><strong>Valor</strong><span data-gc-monto-texto></span></li><li><strong>Vale por</strong><span>La actividad o el monto que elegiste</span></li><li><strong>Validez</strong><span>Un año desde la compra</span></li></ul>
     </div>
     <!-- ?p=gift-card&forma=transferencia&monto=2600 (3/12, pedido de «Ordenar»):
@@ -454,6 +454,9 @@ figcaption{margin-bottom:1.1rem}
     var a = String(actividad || '').toLowerCase();
     var el = document.querySelector('[data-gc-precios]');
     if (!a || !el) return '';
+    // «Para dos» vale el doble (22/12). Si algún día hay otra actividad para
+    // dos, no toma el precio de una persona: usa el monto que manda el formulario.
+    if (/para dos/.test(a)) return /tapeo/.test(a) ? (el.getAttribute('data-tapeo-dos') || '').replace(/\D/g, '') : '';
     var clave = /tapeo/.test(a) ? 'tapeo' : (/pasta/.test(a) ? 'pastas' : (/curso/.test(a) ? 'curso' : ''));
     return clave ? (el.getAttribute('data-' + clave) || '').replace(/\D/g, '') : '';
   }
