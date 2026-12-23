@@ -1404,6 +1404,20 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
       '<strong>' + escapar(w.nombre_enlace || w.nombre) + '</strong>' +
       '<span>' + escapar(w.fecha_texto) + (w.precio_texto ? ' · ' + escapar(w.precio_texto) : '') + '</span></a></li>';
   }).join('');
+  /* Sin ningún taller con fecha, va el curso si está a la venta. Los anuncios
+     de Google por «curso de cocina» y «clases de cocina» caen en /talleres, y
+     lo único que se podía comprar estaba al final de la página. Google mide
+     ahí la experiencia de la página «por debajo de la media» (22/12). */
+  if (!datos.talleres_hero_html) {
+    const curso = agenda.filter(function (e) {
+      return e.link === '/curso' && e.estado !== 'agotado' && e.estado !== 'sin-fecha';
+    })[0];
+    if (curso) {
+      datos.talleres_hero_html = '<li><a href="/curso" data-producto="curso">' +
+        '<strong>Curso de cocina de tres meses</strong>' +
+        '<span>' + escapar(curso.fecha) + (curso.precio ? ' · ' + escapar(curso.precio) : '') + '</span></a></li>';
+    }
+  }
   datos.talleres_tira_html = conFecha.concat(sinFecha).join('') +
     '<a href="/talleres" class="enlace-vivo">Ver todos los talleres</a>';
   // La bajada de /talleres decía "algunos tienen fecha abierta ahora mismo".
