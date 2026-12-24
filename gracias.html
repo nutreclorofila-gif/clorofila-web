@@ -436,17 +436,29 @@ figcaption{margin-bottom:1.1rem}
   /* Que nadie pague dos veces (24/12). A una clienta le entró el pago y la
      página, que decidía solo por ?pago=, le dijo que no y le ofreció pagar de
      nuevo. Ahora, antes de decir que no salió, le pregunta al webhook. */
-  if (conCobro && (pago === 'rechazado' || pago === 'pendiente') && window.__envioPago) {
+  /* También a quien había elegido tarjeta y recarga o vuelve con el botón de
+     atrás: ahí el envío ya no está en la dirección y se le ofrecía pagar. */
+  var vuelveAtras = elegido === 'gift-card' && !pago && !(window.__gcPedido || {}).envio &&
+    /^\s*tarjeta/i.test(new URLSearchParams(location.search).get('forma') || '');
+  if (conCobro && window.__envioPago && (pago === 'rechazado' || pago === 'pendiente' || vuelveAtras)) {
     document.querySelector('[data-titulo]').textContent = 'Estamos comprobando tu pago…';
     document.querySelector('[data-bajada]').textContent = 'Tarda unos segundos. Esperá sin cerrar esta página.';
     document.querySelector('[data-bajada]').setAttribute('role', 'status');
     var tildeC = document.querySelector('.tilde');
     if (tildeC) tildeC.hidden = true;
-    consultarPago(function () { mostrarVuelta(); armarGiftCard(); });
+    consultarPago(function () {
+      if (tildeC) tildeC.hidden = false;
+      mostrarVuelta();
+      armarGiftCard();
+    }, vuelveAtras ? 2 : 4);
   } else {
     mostrarVuelta();
     armarGiftCard();
   }
+  // El navegador puede devolver la página tal como quedó, sin volver a cargarla.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && conCobro && window.__envioPago && pago !== 'ok') consultarPago(function () {}, 4);
+  });
   function baseCobros() {
     // Con &amb=prueba se usa el despliegue de pruebas, que cobra en el sandbox.
     return new URLSearchParams(location.search).get('amb') === 'prueba'
@@ -455,14 +467,14 @@ figcaption{margin-bottom:1.1rem}
   }
   /* Hasta 4 consultas, cada 2 segundos, y nunca más de 15 en total. Si un «sí»
      llega tarde, igual se muestra. */
-  function consultarPago(noFigura) {
+  function consultarPago(noFigura, maximo) {
     var listo = false, veces = 0;
     var url = baseCobros() + '?estado=' + (elegido === 'curso' ? 'curso' : 'gift') +
       '&envio=' + encodeURIComponent(window.__envioPago) +
       (new URLSearchParams(location.search).get('amb') === 'prueba' ? '&amb=prueba' : '');
     function terminar() { if (listo) return; listo = true; clearTimeout(tope); noFigura(); }
     var tope = setTimeout(terminar, 15000);
-    function seguir() { if (listo) return; if (veces < 4) setTimeout(preguntar, 2000); else terminar(); }
+    function seguir() { if (listo) return; if (veces < maximo) setTimeout(preguntar, 2000); else terminar(); }
     function preguntar() {
       if (listo) return;
       veces++;
@@ -572,7 +584,7 @@ figcaption{margin-bottom:1.1rem}
     if (yendo && respaldo && respaldo.parentNode) respaldo.parentNode.insertBefore(yendo, respaldo);
     if (yendo) yendo.hidden = false;
     function sinCobro() {
-      if (listo) return;
+      if (listo || pago === 'ok') return;
       listo = true;
       if (yendo) yendo.hidden = true;
       if (respaldo) respaldo.hidden = false;
@@ -591,7 +603,8 @@ figcaption{margin-bottom:1.1rem}
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
       // Ya estaba pago: vale aunque la respuesta llegue después de los 10 segundos.
       if (d && d.pagado === true) { listo = true; clearTimeout(reloj); mostrarPagado(); return; }
-      if (listo) return;
+      // Si mientras tanto se supo que ya pagó, no se lo lleva a pagar otra vez.
+      if (listo || pago === 'ok') return;
       var ok = false;
       try {
         var h = new URL(d.link).hostname;
