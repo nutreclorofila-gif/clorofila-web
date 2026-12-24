@@ -60,7 +60,8 @@
 /* Una foto antes del temario. La página vendía tres meses de curso con 674
    palabras de lista y ninguna imagen: no se veía el clima de una clase. */
 .prog-foto{margin:2.4rem 0;border-radius:var(--r-lg);overflow:hidden}
-.prog-foto img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10}
+.prog-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;aspect-ratio:5/4}
+@media (max-width:600px){.prog-foto img{aspect-ratio:1/1;object-position:50% 30%}}
 .prog-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
 .prog-meta span{border:1px solid var(--linea);border-radius:var(--r);padding:.4rem .85rem;font-family:var(--texto);font-size:var(--t-nota);color:var(--cal-med)}
 .mes-prog{position:relative;background:var(--musgo);border-radius:6px;padding:1.4rem 5.5rem 1.4rem 1.4rem;margin-bottom:1rem;box-shadow:0 1px 2px rgba(0,0,0,.25),0 14px 32px rgba(0,0,0,.28)}
@@ -176,15 +177,15 @@
         </div>
         <div>
           <span class="dato">Precio</span>
-          <strong><!--o:curso.precio_destacado-->hasta 12 cuotas de $1.016<!--/o--></strong>
-          <span class="prog-reserva-nota"><!--o:curso.precio_destacado_nota-->$12.200 en un solo pago, o 3 cuotas de $4.800 mes a mes<!--/o--></span>
+          <strong><!--o:curso.precio_destacado-->$12.200<!--/o--></strong>
+          <span class="prog-reserva-nota"><!--o:curso.precio_destacado_nota-->Con tarjeta son hasta 12 cuotas de $1.016. Mes a mes son 3 cuotas de $4.800.<!--/o--></span>
         </div>
         <a data-set="href=curso.cta_link;target=curso.cta_target" href="#inscribirme" target="_self" rel="noopener noreferrer" class="btn btn-primario" data-producto="curso"><!--o:curso.cta_texto-->Inscribirme<!--/o--></a>
       </div>
 
       <figure class="prog-foto">
   <picture>
-    <source srcset="img-clase-postre-v3-700.webp 700w, img-clase-postre-v3.webp 867w" sizes="(max-width: 900px) calc(100vw - 3rem), min(760px, 100vw)" type="image/webp">
+    <source srcset="img-clase-postre-v3-700.webp 700w, img-clase-postre-v3-800.webp 800w, img-clase-postre-v3.webp 867w" sizes="(max-width: 900px) calc(100vw - 3rem), min(760px, 100vw)" type="image/webp">
     <img src="img-clase-postre-v3.jpg" width="867" height="1300" alt="Dos alumnas armando un postre en una clase de Clorofila" loading="lazy" decoding="async">
   </picture>
 </figure>
@@ -311,7 +312,7 @@
   </div>
 
   <h2>Lo que dicen quienes ya lo hicieron</h2>
-  <p style="color:var(--cal-med);margin-bottom:1.2rem"><a href="https://maps.app.goo.gl/DnqBneEmi1GHNUjG9" target="_blank" rel="noopener noreferrer" class="enlace-vivo" style="color:var(--miel)"><!--o:google.linea_texto-->★ 4,9 en Google, sobre 50 reseñas<!--/o--></a></p>
+  <p style="color:var(--cal-med);margin-bottom:1.2rem"><a href="https://maps.app.goo.gl/DnqBneEmi1GHNUjG9" target="_blank" rel="noopener noreferrer" class="enlace-vivo" style="color:var(--miel)"><!--o:google.linea_texto-->★ 4,9 en Google, sobre 54 reseñas<!--/o--></a></p>
   <div class="prueba" style="margin-bottom:2.4rem"><!--o:html:testimonios.programa_html--><div class="voz"><blockquote>«No son recetas que seguís como instrucciones — aprendés a pensar. Eso no lo encontré en ningún otro lado.»</blockquote><cite>Valentina Pedreira, curso de 3 meses</cite></div><div class="voz"><blockquote>«Excelente curso, muy recomendable. Más allá de mis expectativas.»</blockquote><cite>Mariela Pardo, reseña en Google</cite></div><div class="voz"><blockquote>«No es un curso de recetas. Es aprender a pensar la cocina de otra manera.»</blockquote><cite>Lucía Fernández, curso de 3 meses</cite></div><!--/o--></div>
 
   <h2>Horarios y precio</h2>
@@ -367,12 +368,12 @@
       <p class="pie-lema">Cocinamos y comemos de manera creativa y nutritiva.</p>
       <p class="dato" style="color:var(--cal-baja);text-transform:none;letter-spacing:.02em"><a href="/contacto">Maldonado 1976 esq. Blanes, Parque Rodó, Montevideo</a></p>
     </div>
-    <div><h2>Propuestas</h2><ul><li><a href="/curso">El curso</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Talleres de cocina</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
+    <div><h2>Propuestas</h2><ul><li><a href="/curso">Curso de cocina</a></li><li><a href="/programa">Programa completo</a></li><li><a href="/talleres">Talleres de cocina</a></li><li><a href="/pastas">Pastas sin gluten</a></li><li><a href="/experiencias">Todas las experiencias</a></li>
             <li><a href="/tapeo">Cena y Taller de Tapeo</a></li><li><a href="/gift-card">Gift card</a></li><li><a href="/grupos">Experiencia gastronómica para grupos</a></li><li><a href="/team-building">Team building para empresas</a></li></ul></div>
     <div><h2>Clorofila</h2><ul><li><a href="/leonardo">Leonardo Lemes</a></li><li><a href="/sobre">Sobre Clorofila</a></li><li><a href="/articulos">Artículos</a></li><li><a href="/servicios">Eventos y consultoría</a></li></ul></div>
     <div><h2>Contacto</h2><ul><li><a href="https://wa.me/59894064148" target="_blank" rel="noopener noreferrer">094 064 148</a></li><li><a href="mailto:nutreclorofila@gmail.com">nutreclorofila@gmail.com</a></li><li><a href="https://instagram.com/clorofilaclases" target="_blank" rel="noopener noreferrer">@clorofilaclases</a></li></ul></div>
   </div>
-  <p class="pie-fin">© 2026 Clorofila · Montevideo, Uruguay · <a href="/privacidad">Privacidad y cookies</a></p>
+  <p class="pie-fin">© Clorofila, Montevideo, Uruguay. <a href="/privacidad">Privacidad y cookies</a></p>
 </footer>
 
 

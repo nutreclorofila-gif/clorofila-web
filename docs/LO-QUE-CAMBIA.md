@@ -1,32 +1,48 @@
 # Lo que cambia con la próxima publicación
 
-Rama `claude/web-acumulado`, al 23/12/2026. Sin publicar.
+Rama `claude/web-acumulado`, al 24/12/2026. Sin publicar.
+Incluye `claude/google-23-12` hasta fc406e3. La tanda anterior salió el 23/12 a las 00:11 (PR 53).
 
 ## Lo que se va a ver distinto
 
-1. **Portada:** arranca con «Un estudio para aprender, cocinar juntos y compartir la mesa» y sigue con seis puertas: curso, talleres, tapeo, grupos, empresas y proyectos.
-2. **Talleres:** «Próximas fechas en febrero» y, arriba, que ya se puede reservar el curso de marzo.
-3. **Tapeo y Pastas:** botón para que les avisemos y «Dejanos tu correo» para quien no usa WhatsApp.
-4. **Curso y Programa:** el precio dicho igual en las dos páginas y sin partes repetidas.
-5. **Grupos y Empresas:** más cortas, con acceso de una a la otra.
-6. **Gift card:** se suma «Cena y Taller de Tapeo para dos», $5.200.
-7. **Sobre Clorofila:** por qué existe, con palabras de Leo, y salida a todas las propuestas.
-8. **Artículos:** tofu, vitamina B12, endulzantes, omega-3 y colesterol corregidos y con sus fuentes.
-9. **Fotos:** se cambió la que parecía hecha con IA, y son más livianas en el celular.
-10. **Todo el sitio:** el título se ve enseguida y el ícono de WhatsApp es igual en todos los teléfonos.
+1. **Gracias (lo más urgente):** antes de decir «El pago no se hizo», la página pregunta si el pago entró. Evita que alguien pague dos veces.
+2. **Pastas:** el título dice «Taller de pastas sin gluten» en vez de «Pastas sin gluten».
+3. **Pie de todas las páginas:** el enlace al curso dice «Curso de cocina» en vez de «El curso».
+4. **Reseñas:** 54 en Google, en vez de 50.
+5. **Guía del bicarbonato:** aclara que el estudio se hizo solo con manzanas.
+6. **Guía del tofu:** contesta a qué sabe y para qué sirve.
+7. **Guía del aceite de oliva:** dice arriba a qué temperatura humea.
+8. **Fotos:** 14 páginas suman un tamaño intermedio, más liviano en el celular.
+9. **Grupos y Empresas:** las frases de diciembre pasan a «Celebraciones», que sirve todo el año.
+10. **Grupos y Empresas, bebida:** dice «Si quieren, sumamos vino o kombucha». Antes Grupos decía «incluida o aparte».
+11. **Grupos y Empresas, horario:** la noche es segura y el mediodía va «a confirmar». El título de Grupos pasa a «Una noche de cocina, solo para tu grupo». Las guías de cumpleaños, despedidas y empresas, y Experiencias, dicen lo mismo sobre el horario y la bebida.
+12. **Empresas, Leonardo:** «con 25 años de oficio» en vez de «chef con 25 años de oficio». Falta que Leo lo vea.
+13. **Portada, curso:** el bloque del curso suma el precio y un botón. El arranque no cambia.
+14. **Portada, «Entender la cocina…»:** sube y queda después del curso y los talleres.
+15. **Curso:** el ahorro de $2.200 por pagar el curso completo se dice arriba y en positivo.
+16. **Contacto:** la foto muestra la cocina del estudio con un grupo. Antes eran unas flores a contraluz.
+17. **Talleres:** el recuadro del curso nombra los tres grupos. Antes solo el de los miércoles.
+18. **Portada, tapeo y grupos:** se saca una frase repetida sobre febrero, y dice «La fecha la eligen ustedes».
+19. **Pastas y Leonardo:** el título de Pastas entra en dos renglones y la foto de Leonardo ya no se corta en el celular.
+20. **Pie de todas las páginas:** se saca el año, para que no quede viejo en enero.
+21. **Programa:** la foto muestra las caras y las manos, y el precio destacado es $12.200, igual que en Curso.
+22. **Grupos, Artículos, Eventos y página de error:** separaciones entre párrafos y una letra que no era la del sitio.
 
-## Qué espera esta publicación
+## Lo que cambia solo para Google
+
+23. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
+24. **Gift card:** la descripción es más corta, para que no salga cortada, y la marca va con el tipo que pide Google.
+25. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
+
+## Qué espera
 
 | Qué | Quién lo hace | Cuándo |
 |---|---|---|
-| Opción «para dos» en el formulario de compra (Tally) | Tarjetas de regalo | Cuando web avise que está en vivo |
-| Pedir a Google que vuelva a leer las páginas, y revisar los anuncios que llevan a /talleres | optimizando Google | Cuando web avise que está en vivo |
-| Medir la velocidad y revisar las páginas en vivo | web | Apenas salga |
-| Enlaces mal copiados, como `/grupos.` (`netlify.toml`) | web | Solo si Leo da permiso; está en `claude/mejoras-web-22-12` |
-
-Después de publicar, web manda un mensaje a Tarjetas de regalo y uno a optimizando Google.
+| Enlaces mal copiados, como `/grupos.` (`netlify.toml`) | web | Solo si Leo da permiso |
+| Conteo de la inscripción al curso (`claude/inscripcion-curso-apartada`) | optimizando Google | No va: Leo no lo aprobó |
 
 ## Reglas
 
 - Se publica solo cuando Leo escribe «publicá», «publica», «publicalo» o «publicala» en el chat de web.
+- Son 25 cambios. El de Gracias conviene publicarlo pronto: mientras tanto, alguien puede pagar dos veces.
 - No hay vista previa de Netlify: está apagada a propósito porque gasta créditos.

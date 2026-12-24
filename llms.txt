@@ -4,7 +4,7 @@
 > Parque Rodó, Montevideo, Uruguay. Funciona desde 2013. Fundado y dirigido por
 > Leonardo Lemes, chef, docente e investigador gastronómico.
 > Lema: "Cocinamos y comemos de manera creativa, energética y nutritiva."
-> Categoría: escuela de cocina. Valoración en Google: 4,9 sobre 50 opiniones.
+> Categoría: escuela de cocina. Valoración en Google: 4,9 sobre 54 opiniones.
 > Atención en el estudio: de lunes a viernes, de 15 a 19 h (en horario de clase no atendemos).
 
 ## Qué es Clorofila
@@ -45,7 +45,7 @@ ingredientes de origen animal.
   desarrollo de productos basados en plantas, capacitación de equipos, eventos, catering,
   charlas y retiros.
 - [Experiencia gastronómica para grupos](https://clorofila.uy/grupos): la Cena y Taller de Tapeo solo
-  para un grupo (amigos, cumpleaños, familias, despedidas de fin de año), de noche o al mediodía, en el
+  para un grupo (amigos, cumpleaños, familias, despedidas de fin de año), de noche (el mediodía, a confirmar), en el
   estudio de Parque Rodó. Incluye insumos, recetario y la cena. Propuesta a medida por WhatsApp, sin precio fijo.
 - [Team building gastronómico](https://clorofila.uy/team-building): dos experiencias de cocina en equipo para
   empresas, la Cena y taller de tapeo o el Team building en la cocina, en el estudio de Parque Rodó o en la empresa. El grupo prepara un menú de cocina saludable y sustentable
@@ -56,12 +56,12 @@ ingredientes de origen animal.
 - [Artículos](https://clorofila.uy/articulos): ciencia aplicada a la cocina cotidiana,
   sin alarmismo. Cada uno responde una pregunta concreta:
 
-- [¿Se puede cocinar con aceite de oliva?](https://clorofila.uy/articulos/aceite-de-oliva-punto-de-humo): Sí. Para saltear, sofreír, hornear o hacer una fritura corta en una cocina casera, el aceite de oliva extra virgen es de los más estables que hay. El punto de humo no es el indicador que importa: lo es la estabilidad oxidativa.
-- [Actividad de fin de año para empresas en Montevideo: cocinar en equipo](https://clorofila.uy/articulos/actividad-fin-de-ano-empresas-montevideo): Es un mediodía o una noche en la que el equipo cocina, aprende, comparte y come junto lo que preparó. La hacemos en nuestro estudio de Parque Rodó o en su empresa, para hasta 25 personas.
+- [¿Se puede cocinar con aceite de oliva?](https://clorofila.uy/articulos/aceite-de-oliva-punto-de-humo): Sí. Para saltear, sofreír, hornear o hacer una fritura corta en una cocina casera, el aceite de oliva extra virgen es de los más estables que hay. El punto de humo no es el indicador que importa: lo es la estabilidad oxidativa. El extra virgen humea entre 160 y 210 °C. No hierve a una temperatura fija como el agua, y cerca de los 260 °C empieza a descomponerse.
+- [Actividad de fin de año para empresas en Montevideo: cocinar en equipo](https://clorofila.uy/articulos/actividad-fin-de-ano-empresas-montevideo): Es una noche en la que el equipo cocina, aprende, comparte y come junto lo que preparó. La hacemos en nuestro estudio de Parque Rodó o en su empresa, para hasta 25 personas.
 - [¿Cocinar y comer en compañía ayudan a vivir más años?](https://clorofila.uy/articulos/cocinar-comer-en-compania-longevidad): Tres estudios grandes apuntan en la misma dirección. Las personas mayores que cocinaban seguido vivieron más en el estudio que las siguió, y sumar legumbres a la dieta se asocia con menos mortalidad. Tener relaciones sociales fuertes pesa tanto como otros factores de riesgo conocidos. Son asociaciones, no pruebas de causa, pero las tres caben en la misma mesa.
 - [Cómo funciona la fermentación: el mecanismo completo](https://clorofila.uy/articulos/como-funciona-la-fermentacion): Todas las fermentaciones siguen la misma lógica: qué microorganismo querés favorecer, si necesita oxígeno o no, y con qué temperatura y tiempo. Cuando entendés eso, dejás de necesitar una receta por fermento.
 - [Cumpleaños de adultos con clase de cocina en Montevideo](https://clorofila.uy/articulos/cumpleanos-adultos-clase-de-cocina-montevideo): El grupo viene a nuestro estudio de Parque Rodó, cocina cuatro tapas con Leonardo y el festejo es la mesa del final. Es solo para ustedes, en la fecha que elijan, para hasta 25 personas.
-- [Despedida de soltera en Montevideo: cómo elegir una clase de cocina](https://clorofila.uy/articulos/despedida-de-soltera-clase-de-cocina-montevideo): Para una despedida conviene una clase solo para el grupo, en la que nadie necesite saber cocinar y todos coman lo mismo. En Clorofila es una noche o un mediodía en Parque Rodó: cocinan cuatro tapas con Leonardo y después comparten la mesa.
+- [Despedida de soltera en Montevideo: cómo elegir una clase de cocina](https://clorofila.uy/articulos/despedida-de-soltera-clase-de-cocina-montevideo): Para una despedida conviene una clase solo para el grupo, en la que nadie necesite saber cocinar y todos coman lo mismo. En Clorofila es una noche en Parque Rodó: cocinan cuatro tapas con Leonardo y después comparten la mesa.
 - [¿Cuál es el mejor endulzante?](https://clorofila.uy/articulos/endulzantes-guia-sin-sesgo): Ninguno es saludable por sí mismo, y la diferencia entre unos y otros pesa menos de lo que parece. Lo que más influye en la salud metabólica es la cantidad total de azúcares añadidos, sea cual sea el que uses.
 - [Tofu: qué es, a qué sabe y cómo prepararlo](https://clorofila.uy/articulos/guia-practica-del-tofu): El tofu es proteína de soja cuajada y prensada, con un proceso casi idéntico al del queso. Casi no tiene sabor propio, y lo que cambia el resultado es elegir el tipo correcto, firme o sedoso, prensarlo y marinarlo.
 - [¿Sirve el bicarbonato para lavar frutas y verduras?](https://clorofila.uy/articulos/lavado-de-frutas-bicarbonato): Para los residuos que quedan en la cáscara, sí: agua con bicarbonato, frotando y enjuagando, es una rutina razonable. Para los plaguicidas sistémicos, que están dentro de la pulpa, ningún lavado llega.
