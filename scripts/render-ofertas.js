@@ -702,12 +702,12 @@ datos.curso.precio_hero_frase = pt
   : '. Si pagás mes a mes, son ' + datos.curso.precio_cuotas;
 datos.curso.tarjeta_li_html = pt ? '<li>Con tarjeta son ' + escapar(pt) + '.</li>' : '';
 datos.curso.tarjeta_fila_html = pt ? '<li><strong>Con tarjeta</strong><span>' + escapar(pt) + '</span></li>' : '';
-datos.curso.precio_destacado = pt || datos.curso.precio_total;
+datos.curso.precio_destacado = datos.curso.precio_total;
 datos.curso.precio_destacado_nota = pt
-  ? datos.curso.precio_total + ' en un solo pago, o ' + datos.curso.precio_cuotas + ' mes a mes'
+  ? 'Con tarjeta son ' + pt + '. Mes a mes son ' + datos.curso.precio_cuotas + '.'
   : 'El curso completo, o ' + datos.curso.precio_cuotas;
 // llms.txt nombraba solo el contado y las 3 cuotas: faltaba la tarjeta, que la
-// página del curso muestra como precio destacado (23/11).
+// página del curso muestra (23/11). El destacado es el total, como en /curso (24/12).
 datos.curso.precio_llms = datos.curso.precio_total + ' al contado' +
   (pt ? ', ' + pt + ' con tarjeta' : '') + ' o ' + datos.curso.precio_cuotas;
 datos.curso.cuotas_tarjeta_corto = String(datos.curso.precio_tarjeta || '')

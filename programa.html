@@ -60,7 +60,8 @@
 /* Una foto antes del temario. La página vendía tres meses de curso con 674
    palabras de lista y ninguna imagen: no se veía el clima de una clase. */
 .prog-foto{margin:2.4rem 0;border-radius:var(--r-lg);overflow:hidden}
-.prog-foto img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10}
+.prog-foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;aspect-ratio:5/4}
+@media (max-width:600px){.prog-foto img{aspect-ratio:1/1;object-position:50% 30%}}
 .prog-meta{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
 .prog-meta span{border:1px solid var(--linea);border-radius:var(--r);padding:.4rem .85rem;font-family:var(--texto);font-size:var(--t-nota);color:var(--cal-med)}
 .mes-prog{position:relative;background:var(--musgo);border-radius:6px;padding:1.4rem 5.5rem 1.4rem 1.4rem;margin-bottom:1rem;box-shadow:0 1px 2px rgba(0,0,0,.25),0 14px 32px rgba(0,0,0,.28)}
@@ -176,8 +177,8 @@
         </div>
         <div>
           <span class="dato">Precio</span>
-          <strong><!--o:curso.precio_destacado-->hasta 12 cuotas de $1.016<!--/o--></strong>
-          <span class="prog-reserva-nota"><!--o:curso.precio_destacado_nota-->$12.200 en un solo pago, o 3 cuotas de $4.800 mes a mes<!--/o--></span>
+          <strong><!--o:curso.precio_destacado-->$12.200<!--/o--></strong>
+          <span class="prog-reserva-nota"><!--o:curso.precio_destacado_nota-->Con tarjeta son hasta 12 cuotas de $1.016. Mes a mes son 3 cuotas de $4.800.<!--/o--></span>
         </div>
         <a data-set="href=curso.cta_link;target=curso.cta_target" href="#inscribirme" target="_self" rel="noopener noreferrer" class="btn btn-primario" data-producto="curso"><!--o:curso.cta_texto-->Inscribirme<!--/o--></a>
       </div>

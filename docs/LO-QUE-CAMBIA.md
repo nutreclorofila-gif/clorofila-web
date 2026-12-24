@@ -24,12 +24,14 @@ Incluye `claude/google-23-12` hasta fc406e3. La tanda anterior salió el 23/12 a
 17. **Portada, tapeo y grupos:** se saca una frase repetida sobre febrero, y dice «La fecha la eligen ustedes».
 18. **Pastas y Leonardo:** el título de Pastas entra en dos renglones y la foto de Leonardo ya no se corta en el celular.
 19. **Pie de todas las páginas:** se saca el año, para que no quede viejo en enero.
+20. **Programa:** la foto muestra las caras y las manos, y el precio destacado es $12.200, igual que en Curso.
+21. **Grupos, Artículos, Eventos y página de error:** separaciones entre párrafos y una letra que no era la del sitio.
 
 ## Lo que cambia solo para Google
 
-20. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
-21. **Gift card:** la descripción es más corta, para que no salga cortada, y la marca va con el tipo que pide Google.
-22. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
+22. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
+23. **Gift card:** la descripción es más corta, para que no salga cortada, y la marca va con el tipo que pide Google.
+24. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
 
 ## Qué espera
 
@@ -41,5 +43,5 @@ Incluye `claude/google-23-12` hasta fc406e3. La tanda anterior salió el 23/12 a
 ## Reglas
 
 - Se publica solo cuando Leo escribe «publicá», «publica», «publicalo» o «publicala» en el chat de web.
-- Son 22 cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
+- Son 24 cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
 - No hay vista previa de Netlify: está apagada a propósito porque gasta créditos.
