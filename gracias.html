@@ -15,11 +15,14 @@
   try {
     var u = new URL(location.href), q = u.searchParams;
     window.__gcPedido = { envio: q.get('envio') || '', email: q.get('email') || '', nombre: q.get('nombre') || '' };
+    /* Al recargar, el envío ya no está en la dirección: queda en el historial de
+       esta pestaña, que no sale a ningún lado, solo para preguntar si pagó (24/12). */
+    window.__envioPago = window.__gcPedido.envio || (history.state && history.state.envioPago) || '';
     if (q.has('email') || q.has('envio') || q.has('nombre')) {
       q.delete('email'); q.delete('envio'); q.delete('nombre');
-      history.replaceState(null, '', u.pathname + (q.toString() ? '?' + q.toString() : '') + u.hash);
+      history.replaceState({ envioPago: window.__envioPago }, '', u.pathname + (q.toString() ? '?' + q.toString() : '') + u.hash);
     }
-  } catch (e) { window.__gcPedido = { envio: '', email: '', nombre: '' }; }
+  } catch (e) { window.__gcPedido = window.__gcPedido || { envio: '', email: '', nombre: '' }; }
 })();
 </script>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -361,7 +364,9 @@ figcaption{margin-bottom:1.1rem}
     pendiente: 'Cuando Mercado Pago lo apruebe, te llega ' + queLlega + ' por mail.',
     rechazado: 'El pago no se pudo hacer. Podés probar con otra tarjeta o pagar por transferencia:'
   };
-  if ((elegido === 'gift-card' || elegido === 'curso') && textosPago[pago]) {
+  var conCobro = elegido === 'gift-card' || elegido === 'curso';
+  function mostrarVuelta() {
+    if (!conCobro || !textosPago[pago]) return;
     document.querySelector('[data-bajada]').textContent = textosPago[pago];
     // Leo, 4/12: sin tilde ni «recibimos» cuando el pago no está hecho.
     var titulosPago = { pendiente: 'Tu pago está en proceso.', rechazado: 'El pago no se hizo.' };
@@ -393,7 +398,8 @@ figcaption{margin-bottom:1.1rem}
   /* Gift card por transferencia: muestra el valor y los datos de la cuenta.
      El monto llega del formulario como entero (2600). Si falta o es raro, la
      página anda igual, sin la cifra. */
-  if (elegido === 'gift-card') {
+  function armarGiftCard() {
+    if (elegido !== 'gift-card') return;
     var qs = new URLSearchParams(location.search);
     /* Tally manda el texto de la opción («Transferencia (BROU, Abitab o
        RedPagos)», «Tarjeta (Mercado Pago)»): se reconoce por cómo empieza. */
@@ -401,8 +407,9 @@ figcaption{margin-bottom:1.1rem}
     var forma = crudo.indexOf('transferencia') === 0 ? 'transferencia' : (crudo.indexOf('tarjeta') === 0 ? 'tarjeta' : (crudo.indexOf('por whatsapp') === 0 ? 'whatsapp' : ''));
     if (forma || pago === 'rechazado') {
       var pedido = window.__gcPedido || {};
-      var cobrar = forma === 'tarjeta' && pago !== 'rechazado' && pedido.envio;
-      var tr = forma && !cobrar && document.querySelector({ tarjeta: '[data-gc-tarjeta]', transferencia: '[data-gc-transferencia]', whatsapp: '[data-gc-whatsapp]' }[forma]);
+      // Quien vuelve de Mercado Pago no pide otro cobro solo: únicamente con el botón.
+      var cobrar = forma === 'tarjeta' && !pago && pedido.envio;
+      var tr = forma && !pago && !cobrar && document.querySelector({ tarjeta: '[data-gc-tarjeta]', transferencia: '[data-gc-transferencia]', whatsapp: '[data-gc-whatsapp]' }[forma]);
       if (tr) tr.hidden = false;
       // Con tapeo, pastas o curso vale el precio fijo de ofertas.json, no el
       // monto tipeado: quien escribió 260 no tiene que transferir 260 (4/12).
@@ -425,6 +432,69 @@ figcaption{margin-bottom:1.1rem}
          hacer ahora. La confirmación por mail va después de los datos. */
       if (forma && !pago) marcarFaltaPagar(forma, cobrar);
     }
+  }
+  /* Que nadie pague dos veces (24/12). A una clienta le entró el pago y la
+     página, que decidía solo por ?pago=, le dijo que no y le ofreció pagar de
+     nuevo. Ahora, antes de decir que no salió, le pregunta al webhook. */
+  /* También a quien había elegido tarjeta y recarga o vuelve con el botón de
+     atrás: ahí el envío ya no está en la dirección y se le ofrecía pagar. */
+  var vuelveAtras = elegido === 'gift-card' && !pago && !(window.__gcPedido || {}).envio &&
+    /^\s*tarjeta/i.test(new URLSearchParams(location.search).get('forma') || '');
+  if (conCobro && window.__envioPago && (pago === 'rechazado' || pago === 'pendiente' || vuelveAtras)) {
+    document.querySelector('[data-titulo]').textContent = 'Estamos comprobando tu pago…';
+    document.querySelector('[data-bajada]').textContent = 'Tarda unos segundos. Esperá sin cerrar esta página.';
+    document.querySelector('[data-bajada]').setAttribute('role', 'status');
+    var tildeC = document.querySelector('.tilde');
+    if (tildeC) tildeC.hidden = true;
+    consultarPago(function () {
+      if (tildeC) tildeC.hidden = false;
+      mostrarVuelta();
+      armarGiftCard();
+    }, vuelveAtras ? 2 : 4);
+  } else {
+    mostrarVuelta();
+    armarGiftCard();
+  }
+  // El navegador puede devolver la página tal como quedó, sin volver a cargarla.
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && conCobro && window.__envioPago && pago !== 'ok') consultarPago(function () {}, 4);
+  });
+  function baseCobros() {
+    // Con &amb=prueba se usa el despliegue de pruebas, que cobra en el sandbox.
+    return new URLSearchParams(location.search).get('amb') === 'prueba'
+      ? 'https://script.google.com/macros/s/AKfycbwJ9pcRrugKyr7mjVN_pjB9dhfoPGbA3P2CbBJjucL5mrqsuOO0X0aqbSRNms9fMATnyw/exec'
+      : 'https://script.google.com/macros/s/AKfycbx_6sxNkJU6tpCNUNxwhvQLi4xSk_nX7RvxYJqJMQ78mNvkDc2NNzCaKbz6RY21kPomVQ/exec';
+  }
+  /* Hasta 4 consultas, cada 2 segundos, y nunca más de 15 en total. Si un «sí»
+     llega tarde, igual se muestra. */
+  function consultarPago(noFigura, maximo) {
+    var listo = false, veces = 0;
+    var url = baseCobros() + '?estado=' + (elegido === 'curso' ? 'curso' : 'gift') +
+      '&envio=' + encodeURIComponent(window.__envioPago) +
+      (new URLSearchParams(location.search).get('amb') === 'prueba' ? '&amb=prueba' : '');
+    function terminar() { if (listo) return; listo = true; clearTimeout(tope); noFigura(); }
+    var tope = setTimeout(terminar, 15000);
+    function seguir() { if (listo) return; if (veces < maximo) setTimeout(preguntar, 2000); else terminar(); }
+    function preguntar() {
+      if (listo) return;
+      veces++;
+      fetch(url, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.pagado === true) { listo = true; clearTimeout(tope); mostrarPagado(); return; }
+        seguir();
+      }).catch(seguir);
+    }
+    preguntar();
+  }
+  /* Lo mismo que ?pago=ok: sin transferencia, sin link y sin «Probar de nuevo». */
+  function mostrarPagado() {
+    pago = 'ok';
+    window.__gcFaltaPagar = false;
+    document.querySelectorAll('[data-gc-yendo], [data-gc-tarjeta], [data-gc-transferencia], [data-gc-whatsapp], [data-gc-reintentar]').forEach(function (b) { b.hidden = true; });
+    document.querySelectorAll('.gc-despues').forEach(function (n) { n.remove(); });
+    document.querySelector('[data-titulo]').textContent = textos[elegido][0];
+    document.querySelector('[data-bajada]').textContent = textosPago.ok;
+    var tildeOk = document.querySelector('.tilde');
+    if (tildeOk) tildeOk.hidden = false;
   }
   /* WhatsApp con el nombre y el monto, si vinieron (4/12). Sin ellos, igual anda. */
   function prellenarWhatsApp(pedido, codigo) {
@@ -514,18 +584,14 @@ figcaption{margin-bottom:1.1rem}
     if (yendo && respaldo && respaldo.parentNode) respaldo.parentNode.insertBefore(yendo, respaldo);
     if (yendo) yendo.hidden = false;
     function sinCobro() {
-      if (listo) return;
+      if (listo || pago === 'ok') return;
       listo = true;
       if (yendo) yendo.hidden = true;
       if (respaldo) respaldo.hidden = false;
       if (window.__gcFaltaPagar) document.querySelector('[data-bajada]').textContent = bajadaTarjetaManual();
     }
-    // Con &amb=prueba se usa el despliegue de pruebas, que cobra en el sandbox.
     var prueba = qs.get('amb') === 'prueba';
-    var base = prueba
-      ? 'https://script.google.com/macros/s/AKfycbwJ9pcRrugKyr7mjVN_pjB9dhfoPGbA3P2CbBJjucL5mrqsuOO0X0aqbSRNms9fMATnyw/exec'
-      : 'https://script.google.com/macros/s/AKfycbx_6sxNkJU6tpCNUNxwhvQLi4xSk_nX7RvxYJqJMQ78mNvkDc2NNzCaKbz6RY21kPomVQ/exec';
-    var url = base + '?pagar=gift&formato=json' +
+    var url = baseCobros() + '?pagar=gift&formato=json' +
       '&envio=' + encodeURIComponent(pedido.envio) +
       '&forma=' + encodeURIComponent(qs.get('forma') || 'Tarjeta (Mercado Pago)') +
       '&monto=' + encodeURIComponent(qs.get('monto') || '') +
@@ -535,7 +601,10 @@ figcaption{margin-bottom:1.1rem}
       (prueba ? '&amb=prueba' : '');
     var reloj = setTimeout(sinCobro, 10000);
     fetch(url).then(function (r) { return r.json(); }).then(function (d) {
-      if (listo) return;
+      // Ya estaba pago: vale aunque la respuesta llegue después de los 10 segundos.
+      if (d && d.pagado === true) { listo = true; clearTimeout(reloj); mostrarPagado(); return; }
+      // Si mientras tanto se supo que ya pagó, no se lo lleva a pagar otra vez.
+      if (listo || pago === 'ok') return;
       var ok = false;
       try {
         var h = new URL(d.link).hostname;
