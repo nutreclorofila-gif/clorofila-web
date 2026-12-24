@@ -369,7 +369,7 @@ t.wa_texto =
 t.cupos_frase =
   t.estado === 'agotado'   ? 'Esta fecha ya se llenó.' :
   t.estado === 'ultimos'   ? 'Quedan pocos lugares.' :
-  t.estado === 'sin-fecha' ? (MES_PROX ? FRASE_PROX : 'Las fechas se abren según la demanda.') :
+  t.estado === 'sin-fecha' ? 'Si te interesa, escribinos y te avisamos cuando haya fecha.' :
   'Cada noche tiene ' + t.cupos_total + ' lugares.';
 
 t.resumen_texto =
@@ -1415,7 +1415,7 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
     if (curso) {
       datos.talleres_hero_html = '<li><a href="/curso" data-producto="curso">' +
         '<strong>Ya podés inscribirte al curso de cocina de tres meses</strong>' +
-        '<span>' + escapar(curso.fecha) + (curso.precio ? ' · ' + escapar(curso.precio) : '') + '</span></a></li>';
+        '<span>' + escapar(datos.curso.inicio_frase) + (curso.precio ? ' El curso completo cuesta ' + escapar(curso.precio) + '.' : '') + '</span></a></li>';
     }
   }
   datos.talleres_tira_html = conFecha.concat(sinFecha).join('') +

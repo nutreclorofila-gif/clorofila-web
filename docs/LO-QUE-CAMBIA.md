@@ -1,6 +1,6 @@
 # Lo que cambia con la próxima publicación
 
-Rama `claude/web-acumulado`, al 23/12/2026. Sin publicar.
+Rama `claude/web-acumulado`, al 24/12/2026. Sin publicar.
 Incluye `claude/google-23-12` hasta fc406e3. La tanda anterior salió el 23/12 a las 00:11 (PR 53).
 
 ## Lo que se va a ver distinto
@@ -19,12 +19,17 @@ Incluye `claude/google-23-12` hasta fc406e3. La tanda anterior salió el 23/12 a
 12. **Portada, curso:** el bloque del curso suma el precio y un botón. El arranque no cambia.
 13. **Portada, «Entender la cocina…»:** sube y queda después del curso y los talleres.
 14. **Curso:** el ahorro de $2.200 por pagar el curso completo se dice arriba y en positivo.
+15. **Contacto:** la foto muestra la cocina del estudio con un grupo. Antes eran unas flores a contraluz.
+16. **Talleres:** el recuadro del curso nombra los tres grupos. Antes solo el de los miércoles.
+17. **Portada, tapeo y grupos:** se saca una frase repetida sobre febrero, y dice «La fecha la eligen ustedes».
+18. **Pastas y Leonardo:** el título de Pastas entra en dos renglones y la foto de Leonardo ya no se corta en el celular.
+19. **Pie de todas las páginas:** se saca el año, para que no quede viejo en enero.
 
 ## Lo que cambia solo para Google
 
-15. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
-16. **Gift card:** la descripción es más corta, para que no salga cortada, y la marca va con el tipo que pide Google.
-17. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
+20. **Curso:** los datos dicen «Curso de cocina saludable sin gluten», igual que la página.
+21. **Gift card:** la descripción es más corta, para que no salga cortada, y la marca va con el tipo que pide Google.
+22. **Guía del bicarbonato:** el título es «Lavar frutas y verduras con bicarbonato: ¿sirve?».
 
 ## Qué espera
 
@@ -36,5 +41,5 @@ Incluye `claude/google-23-12` hasta fc406e3. La tanda anterior salió el 23/12 a
 ## Reglas
 
 - Se publica solo cuando Leo escribe «publicá», «publica», «publicalo» o «publicala» en el chat de web.
-- Son diecisiete cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
+- Son 22 cambios chicos: conviene juntarlos con otros, porque cada publicación gasta créditos.
 - No hay vista previa de Netlify: está apagada a propósito porque gasta créditos.
