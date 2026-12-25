@@ -599,8 +599,8 @@ body:has(#cookie-banner.visible) .pie{padding-bottom:5.5rem}
 .cookie-banner a{color:var(--cal);text-decoration:underline;display:inline-block;padding-block:.2rem;position:relative}
 .cookie-banner a::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:44px;transform:translateY(-50%)}
 .cookie-banner-actions{display:flex;align-items:center;gap:1rem}
-/* Aceptar va con el color del botón principal del sitio y Rechazar al lado, del
-   mismo tamaño: rechazar tiene que seguir siendo igual de fácil. */
+/* Aceptar va con el color del botón principal del sitio y Rechazar al lado.
+   Desde el 25/12 Rechazar es más chico, pero se toca en los mismos 44 px. */
 #cookie-accept,#cookie-decline{flex:1;min-height:44px;padding:.5rem 1rem;border-radius:var(--r);font-size:var(--t-nota);font-weight:600;display:inline-flex;align-items:center;justify-content:center}
 #cookie-accept{background:var(--miel);color:#1a1405}
 /* «Rechazar» iba en --cal-baja: 4,6 a 1 sobre el aviso ya quieto, pero
@@ -616,8 +616,8 @@ body:has(#cookie-banner.visible) .pie{padding-bottom:5.5rem}
 @media (max-width:480px){.cookie-banner{left:.75rem;right:.75rem;max-width:none}}
 /* 7/10: el cartel es una franja baja, con el texto y los dos botones en el
    mismo renglón. Como tarjeta de 110 px tapaba la foto del hero y casi todos
-   apretaban «Rechazar» para sacarlo de encima. Aceptar y Rechazar siguen del
-   mismo tamaño: rechazar tiene que ser igual de fácil. */
+   apretaban «Rechazar» para sacarlo de encima. Aceptar y Rechazar siguen
+   en el mismo renglón y con un solo toque. */
 .cookie-banner{display:flex;flex-direction:row;align-items:center;gap:.75rem;padding:.5rem .55rem .5rem .9rem;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:.8rem}
 .cookie-banner p{flex:1;min-width:0;line-height:1.35;margin:0;font-size:.72rem}
 .cookie-banner-actions{gap:.4rem;flex-shrink:0;margin-left:auto}
@@ -627,7 +627,9 @@ body:has(#cookie-banner.visible) .pie{padding-bottom:5.5rem}
 /* Pedido de Leo, 7/10: Aceptar es un recuadro transparente, solo el borde;
    Rechazar es solo texto. Los dos se tocan en 44 px de alto. */
 #cookie-accept{background:transparent;color:var(--cal);border:1px solid var(--cal-med);min-height:40px;padding:.4rem 1.15rem;font-size:.875rem}
-#cookie-decline{border:0;padding-inline:.15rem;color:var(--cal-med);font-weight:500;letter-spacing:-.04em}
+/* Leo, 25/12: «Rechazar» más chico y más apagado. Queda en 5,3 a 1; el mínimo para
+   leerse bien es 4,5, también durante el fundido de entrada. Se sigue tocando en 44 px. */
+#cookie-decline{border:0;padding-inline:.15rem;font-size:.7rem;color:rgba(244,241,233,.6);font-weight:400;letter-spacing:0}
 /* El link a /privacidad va del color del texto, con el subrayado apenas
    marcado: en blanco competía con Aceptar (pedido de Leo, 7/10). */
 .cookie-banner p a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:2px}
