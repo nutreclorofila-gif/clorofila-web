@@ -629,7 +629,7 @@ body:has(#cookie-banner.visible) .pie{padding-bottom:5.5rem}
 #cookie-accept{background:transparent;color:var(--cal);border:1px solid var(--cal-med);min-height:40px;padding:.4rem 1.15rem;font-size:.875rem}
 /* Leo, 25/12: «Rechazar» más chico y más apagado. Queda en 5,3 a 1; el mínimo para
    leerse bien es 4,5, también durante el fundido de entrada. Se sigue tocando en 44 px. */
-#cookie-decline{border:0;padding-inline:.15rem;font-size:.7rem;color:rgba(244,241,233,.6);font-weight:400;letter-spacing:0}
+#cookie-decline{border:0;padding-inline:.15rem;font-size:.6rem;color:rgba(244,241,233,.6);font-weight:400;letter-spacing:0}
 /* El link a /privacidad va del color del texto, con el subrayado apenas
    marcado: en blanco competía con Aceptar (pedido de Leo, 7/10). */
 .cookie-banner p a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:2px}
