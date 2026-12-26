@@ -7,17 +7,17 @@
   },
   "tapeo": {
     "estado": "abierto",
-    "_leeme_estado": "26/12: viernes 5 y 19 de febrero de 2027 (Leo, 25/12, publicados en Tikzet con «Si publicalos»). Con la primera fecha agotada y otra con lugar después, la web muestra como primera la siguiente con lugar.",
+    "_leeme_estado": "26/12: solo el viernes 19 de febrero de 2027. El viernes 5/2 está en Tikzet pero no se muestra: es la noche de las Llamadas y Leo lo tiene en duda. Si queda, se repone completo desde el commit d235a60.",
     "_estados_posibles": "sin-fecha | abierto | ultimos | agotado",
-    "fecha_iso": "2027-02-05",
-    "fecha_texto": "viernes 5 de febrero",
+    "fecha_iso": "2027-02-19",
+    "fecha_texto": "viernes 19 de febrero",
     "hora": "19:00",
     "hora_fin": "22:30",
     "precio": "$2.600 por persona",
     "precio_num": "2600",
     "_leeme_venta_desde": "venta_desde: el día que se abrió la venta de esta fecha (AAAA-MM-DD). Google lo lee como validFrom de la oferta. Al cargar una fecha nueva, poné el día en que la publicás. El 2/10 es cuando entraron el 23 y el 30 a este archivo.",
     "venta_desde": "2026-12-25",
-    "link_compra": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-617d",
+    "link_compra": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-90cb",
     "cupos_total": 12,
     "lugar": "Maldonado 1976 esq. Blanes · Parque Rodó",
     "menu": [
@@ -44,14 +44,6 @@
         "detalle": "Seguimos en la mesa con las dos copas de vino o kombucha que entran."
       }
     ],
-    "segunda_fecha": {
-      "iso": "2027-02-19",
-      "texto": "viernes 19 de febrero",
-      "hora_inicio": "19:00",
-      "hora_fin": "22:30",
-      "venta_desde": "2026-12-25",
-      "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-90cb"
-    },
     "mas_fechas": [],
     "_leeme_mas_fechas": "mas_fechas: las fechas que vienen después de la segunda, en orden. Cuando pasa una fecha, la siguiente se corre sola (en el build y en el navegador, con estados.json). Sin link de Tikzet («link»: null), el botón de esa fecha lleva a WhatsApp."
   },
@@ -205,38 +197,19 @@
       "nombre": "Quesos vegetales",
       "nombre_corto": "Quesos vegetales",
       "linea_corta": "Son tres clases. Cada uno hace su propio queso de horma y lo sigue de principio a fin.",
-      "estado": "abierto",
-      "fecha_iso": "2027-02-10",
-      "fecha_texto": "miércoles 10, 17 y 24 de febrero",
-      "hora": "19:00 a 21:00 h",
-      "precio": "$3.600 las tres clases",
+      "estado": "sin-fecha",
+      "fecha_iso": "",
+      "fecha_texto": "Sin fecha confirmada",
+      "hora": "",
+      "precio": "",
       "cupos_total": 12,
-      "hora_inicio": "19:00",
-      "hora_fin": "21:00",
-      "precio_num": "3600",
-      "venta_desde": "2026-12-25",
-      "link_compra": "https://www.tikzet.com/events/curso-de-quesos-vegetales-3-clases-clorofila",
-      "segunda_fecha": {
-        "iso": "2027-02-11",
-        "texto": "jueves 11, 18 y 25 de febrero",
-        "hora_inicio": "10:00",
-        "hora_fin": "12:00",
-        "venta_desde": "2026-12-25",
-        "link": "https://www.tikzet.com/events/curso-de-quesos-vegetales-3-clases-clorofila-7ce9",
-        "clases_iso": [
-          "2027-02-11",
-          "2027-02-18",
-          "2027-02-25"
-        ]
-      },
-      "_leeme_estado": "26/12: fechas de febrero de 2027 aprobadas por Leo el 25/12 y publicadas en Tikzet ese día. Ver Secretaria/trabajo/tikzet-febrero-2027.md.",
+      "_leeme_estado": "26/12: las dos opciones de febrero (miércoles 10, 17 y 24; jueves 11, 18 y 25) están en Tikzet pero no se muestran: la primera clase cae en la semana de carnaval y Leo la tiene en duda. Si quedan, se repone completo desde el commit d235a60. mes_a_confirmar: la web dice «febrero, día a confirmar» hasta hasta_iso.",
       "tipo": "curso",
-      "clases_iso": [
-        "2027-02-10",
-        "2027-02-17",
-        "2027-02-24"
-      ],
-      "_leeme_tipo": "Es un curso de tres clases (Leo, 23/12), no un taller de una noche. tipo «curso» cambia «el taller de» por «el curso de». clases_iso lista los días de cada opción: el build controla que coincidan con el texto."
+      "_leeme_tipo": "Es un curso de tres clases (Leo, 23/12), no un taller de una noche. tipo «curso» cambia «el taller de» por «el curso de». clases_iso lista los días de cada opción: el build controla que coincidan con el texto.",
+      "mes_a_confirmar": {
+        "mes": "febrero",
+        "hasta_iso": "2027-02-28"
+      }
     },
     "helados": {
       "nombre": "Helados",
