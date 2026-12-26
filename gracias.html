@@ -20,7 +20,7 @@
     window.__envioPago = window.__gcPedido.envio || (history.state && history.state.envioPago) || '';
     if (q.has('email') || q.has('envio') || q.has('nombre')) {
       q.delete('email'); q.delete('envio'); q.delete('nombre');
-      history.replaceState({ envioPago: window.__envioPago }, '', u.pathname + (q.toString() ? '?' + q.toString() : '') + u.hash);
+      history.replaceState({ envioPago: window.__envioPago, linkPago: (history.state && history.state.linkPago) || '' }, '', u.pathname + (q.toString() ? '?' + q.toString() : '') + u.hash);
     }
   } catch (e) { window.__gcPedido = window.__gcPedido || { envio: '', email: '', nombre: '' }; }
 })();
@@ -109,7 +109,7 @@ html:not(.js) .copiar{display:none}
 .gc-codigo{font-weight:600}
 .gc-despues{margin-top:1.5rem}
 .tilde[hidden]{display:none}
-.gc-transferencia[hidden],[data-gc-monto][hidden],[data-gc-ir][hidden],[data-gc-reintentar][hidden]{display:none}
+.gc-transferencia[hidden],[data-gc-monto][hidden],[data-gc-ir][hidden],[data-gc-reintentar][hidden],[data-curso-ir][hidden],[data-curso-reintentar][hidden],[data-calendario][hidden]{display:none}
 figcaption{margin-bottom:1.1rem}
 </style>
 <!-- Analítica con consentimiento (GA4 + Meta Pixel): ver consent.js -->
@@ -272,6 +272,15 @@ figcaption{margin-bottom:1.1rem}
       <div class="comanda-cabeza"><span class="comanda-titulo">Tu inscripción</span><span class="comanda-estado">Curso de cocina saludable</span></div>
       <ul class="comanda-datos"><li><strong><!--o:curso.grupos_label-->Grupos abiertos<!--/o--></strong><span><!--o:curso.grupos_abiertos_texto-->Miércoles 19:00–21:00 · Jueves 10:00–12:00 · Sábados 15:00–18:30, el segundo y el cuarto de cada mes<!--/o--></span></li><li><strong>Inicio</strong><span><!--o:curso.inicio_frase-->Los tres grupos empiezan en marzo de 2027: el miércoles 10, el jueves 11 y el sábado 13.<!--/o--></span></li><li><strong>Lugar</strong><span>Maldonado 1976 esq. Blanes, Parque Rodó</span></li></ul>
     </div>
+    <!-- Cobro con tarjeta (26/12): el formulario manda acá y la página pide el
+         link de pago, como en la gift card. Antes Tally abría el webhook de Google
+         directo y, con más de una cuenta de Google abierta, daba error. -->
+    <div class="gc-transferencia" data-curso-pago hidden>
+      <div class="acciones">
+        <a href="#" class="btn btn-primario" data-curso-ir hidden data-producto="curso">Ir a pagar</a>
+        <button type="button" class="btn btn-primario" data-curso-reintentar hidden data-producto="curso">Probar de nuevo con tarjeta</button>
+      </div>
+    </div>
     <div class="acciones">
       <!--o:html:curso.calendario_html--><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Primera+clase+%E2%80%94+Curso+de+Clorofila&amp;dates=20270310T190000%2F20270310T210000&amp;details=Primera+clase+del+curso+de+tres+meses+de+Clorofila%2C+en+Parque+Rod%C3%B3.&amp;location=Clorofila%2C+Maldonado+1976+esq.+Blanes%2C+Parque+Rod%C3%B3%2C+Montevideo&amp;ctz=America%2FMontevideo" data-calendario class="btn btn-primario" target="_blank" rel="noopener noreferrer">Agendar la primera clase del miércoles 10 de marzo de 2027</a>
       <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Primera+clase+%E2%80%94+Curso+de+Clorofila&amp;dates=20270311T100000%2F20270311T120000&amp;details=Primera+clase+del+curso+de+tres+meses+de+Clorofila%2C+en+Parque+Rod%C3%B3.&amp;location=Clorofila%2C+Maldonado+1976+esq.+Blanes%2C+Parque+Rod%C3%B3%2C+Montevideo&amp;ctz=America%2FMontevideo" data-calendario class="btn btn-primario" target="_blank" rel="noopener noreferrer">Agendar la primera clase del jueves 11 de marzo de 2027</a>
@@ -365,6 +374,9 @@ figcaption{margin-bottom:1.1rem}
     rechazado: 'El pago no se pudo hacer. Podés probar con otra tarjeta o pagar por transferencia:'
   };
   var conCobro = elegido === 'gift-card' || elegido === 'curso';
+  /* Quien eligió tarjeta cuenta como inscripto cuando vuelve de Mercado Pago, no
+     cuando sale a pagar: así se midió siempre y de eso aprende Ads. */
+  var cursoSinPagar = false;
   function mostrarVuelta() {
     if (!conCobro || !textosPago[pago]) return;
     document.querySelector('[data-bajada]').textContent = textosPago[pago];
@@ -438,8 +450,8 @@ figcaption{margin-bottom:1.1rem}
      nuevo. Ahora, antes de decir que no salió, le pregunta al webhook. */
   /* También a quien había elegido tarjeta y recarga o vuelve con el botón de
      atrás: ahí el envío ya no está en la dirección y se le ofrecía pagar. */
-  var vuelveAtras = elegido === 'gift-card' && !pago && !(window.__gcPedido || {}).envio &&
-    /^\s*tarjeta/i.test(new URLSearchParams(location.search).get('forma') || '');
+  var vuelveAtras = !pago && !(window.__gcPedido || {}).envio &&
+    (elegido === 'gift-card' ? /^\s*tarjeta/i.test(new URLSearchParams(location.search).get('forma') || '') : elegido === 'curso' && cursoConTarjeta());
   if (conCobro && window.__envioPago && (pago === 'rechazado' || pago === 'pendiente' || vuelveAtras)) {
     document.querySelector('[data-titulo]').textContent = 'Estamos comprobando tu pago…';
     document.querySelector('[data-bajada]').textContent = 'Tarda unos segundos. Esperá sin cerrar esta página.';
@@ -450,15 +462,122 @@ figcaption{margin-bottom:1.1rem}
       if (tildeC) tildeC.hidden = false;
       mostrarVuelta();
       armarGiftCard();
+      armarCurso();
     }, vuelveAtras ? 2 : 4);
+    // Quien vuelve sin haber pagado no es una inscripción nueva para medir.
+    if (elegido === 'curso' && vuelveAtras) cursoSinPagar = true;
   } else {
     mostrarVuelta();
     armarGiftCard();
+    armarCurso();
   }
   // El navegador puede devolver la página tal como quedó, sin volver a cargarla.
   window.addEventListener('pageshow', function (e) {
     if (e.persisted && conCobro && window.__envioPago && pago !== 'ok') consultarPago(function () {}, 4);
   });
+  /* Curso con tarjeta (26/12). El formulario manda acá con envio, forma, medio y
+     email. Decide el webhook: con link se va a Mercado Pago; con cobro en false
+     (transferencia o gift card) queda la página de siempre. */
+  function cursoConTarjeta() {
+    var q = new URLSearchParams(location.search);
+    return /^\s*tarjeta/i.test(q.get('medio') || '') || /cuotas con tarjeta/i.test(q.get('forma') || '');
+  }
+  function armarCurso() {
+    if (elegido !== 'curso' || pago) return;
+    var q = new URLSearchParams(location.search), pedido = window.__gcPedido || {};
+    if (!q.get('forma') || !window.__envioPago) return;
+    if (pedido.envio) { cursoSinPagar = cursoConTarjeta(); pedirCobroCurso(q, pedido.email || ''); return; }
+    // Volvió atrás o recargó, y el pago no figura: el mismo link, sin crear otro.
+    if (!cursoConTarjeta()) return;
+    var link = history.state && history.state.linkPago;
+    if (linkDeMercadoPago(link)) mostrarIrAPagar(link, '');
+    else cursoSinLink(q, '');
+  }
+  function linkDeMercadoPago(l) {
+    try { return /^https:/.test(l) && /(^|\.)(mercadopago\.com(\.uy)?|mercadolibre\.com|mpago\.la)$/.test(new URL(l).hostname); }
+    catch (e) { return false; }
+  }
+  function cursoFaltaPagar(bajada) {
+    document.querySelector('[data-titulo]').textContent = 'Recibimos tu inscripción. Te falta un solo paso: el pago.';
+    document.querySelector('[data-bajada]').textContent = bajada;
+    var tilde = document.querySelector('.tilde');
+    if (tilde) tilde.hidden = true;
+    // Agendar la primera clase va después de pagar.
+    bloque.querySelectorAll('[data-calendario]').forEach(function (a) { a.hidden = true; });
+    // Pegado al título: debajo de la foto, en el celular no se veía.
+    var botones = document.querySelector('[data-curso-pago]');
+    document.querySelector('[data-bajada]').insertAdjacentElement('afterend', botones);
+    botones.hidden = false;
+  }
+  function mostrarIrAPagar(link, monto) {
+    var m = String(monto || '').replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    cursoFaltaPagar(m ? 'Te llevamos a Mercado Pago para pagar $' + m + '.' : 'Pagás en Mercado Pago con el botón de abajo.');
+    var ir = document.querySelector('[data-curso-ir]');
+    ir.href = link;
+    ir.hidden = false;
+    document.querySelector('[data-curso-reintentar]').hidden = true;
+  }
+  /* No se pudo abrir el pago: probar de nuevo o transferir. Los datos de la
+     cuenta son los de la gift card, que ya están en esta página. */
+  function cursoSinLink(q, email) {
+    // El primer monto que nombra la opción elegida es el que se paga ahora.
+    var m = ((q.get('forma') || '').match(/\$\s?[\d.]*\d/) || [''])[0];
+    cursoFaltaPagar('No pudimos abrir el pago con tarjeta. Probá de nuevo, o transferí' + (m ? ' ' + m : '') + ' con los datos de abajo y mandanos el comprobante.');
+    var tr = document.querySelector('[data-gc-transferencia]');
+    var re = document.querySelector('[data-curso-reintentar]');
+    if (tr) {
+      tr.hidden = false;
+      bloque.insertBefore(tr, bloque.querySelector(':scope > .acciones'));
+      var wa = tr.querySelector('a[href*="wa.me"]');
+      if (wa) {
+        wa.href = 'https://wa.me/59894064148?text=' + encodeURIComponent('Hola Leonardo, te mando el comprobante del curso.');
+        wa.setAttribute('data-producto', 'curso');
+      }
+    }
+    re.hidden = false;
+    re.onclick = function () {
+      re.hidden = true;
+      if (tr) tr.hidden = true;
+      pedirCobroCurso(q, email);
+    };
+  }
+  function pedirCobroCurso(q, email) {
+    var listo = false, tarjeta = cursoConTarjeta();
+    if (tarjeta) {
+      cursoFaltaPagar('Estamos abriendo Mercado Pago. Tarda unos segundos: esperá sin cerrar esta página.');
+      document.querySelector('[data-bajada]').setAttribute('role', 'status');
+    }
+    function seQueda() { cursoSinPagar = false; medirGA(); medirMeta(); }
+    function fallo() {
+      if (listo || pago === 'ok') return;
+      listo = true;
+      // Por transferencia no hay nada que abrir: la página ya dice lo que sigue.
+      if (tarjeta) cursoSinLink(q, email);
+      seQueda();
+    }
+    var reloj = setTimeout(fallo, 15000);
+    fetch(baseCobros() + '?pagar=1&formato=json' +
+      '&envio=' + encodeURIComponent(window.__envioPago) +
+      '&forma=' + encodeURIComponent(q.get('forma') || '') +
+      '&medio=' + encodeURIComponent(q.get('medio') || '') +
+      '&email=' + encodeURIComponent(email) +
+      (q.get('amb') === 'prueba' ? '&amb=prueba' : ''))
+      .then(function (r) { return r.json(); }).then(function (d) {
+        if (d && d.pagado === true) { listo = true; clearTimeout(reloj); mostrarPagado(); seQueda(); return; }
+        if (listo || pago === 'ok') return;
+        if (!d || d.cobro !== true || !linkDeMercadoPago(d.link)) {
+          clearTimeout(reloj);
+          fallo();
+          return;
+        }
+        listo = true;
+        clearTimeout(reloj);
+        mostrarIrAPagar(d.link, d.monto);
+        // Queda en esta pestaña para quien vuelve atrás: el mismo link sirve.
+        try { history.replaceState({ envioPago: window.__envioPago, linkPago: d.link }, '', location.href); } catch (e) { /* sin historial, igual paga */ }
+        window.location.href = d.link;
+      }).catch(function () { clearTimeout(reloj); fallo(); });
+  }
   function baseCobros() {
     // Con &amb=prueba se usa el despliegue de pruebas, que cobra en el sandbox.
     return new URLSearchParams(location.search).get('amb') === 'prueba'
@@ -489,7 +608,9 @@ figcaption{margin-bottom:1.1rem}
   function mostrarPagado() {
     pago = 'ok';
     window.__gcFaltaPagar = false;
-    document.querySelectorAll('[data-gc-yendo], [data-gc-tarjeta], [data-gc-transferencia], [data-gc-whatsapp], [data-gc-reintentar]').forEach(function (b) { b.hidden = true; });
+    document.querySelectorAll('[data-gc-yendo], [data-gc-tarjeta], [data-gc-transferencia], [data-gc-whatsapp], [data-gc-reintentar], [data-curso-pago]').forEach(function (b) { b.hidden = true; });
+    document.querySelectorAll('[data-para="curso"] [data-calendario]').forEach(function (a) { a.hidden = false; });
+    if (cursoSinPagar) { cursoSinPagar = false; medirGA(); medirMeta(); }
     document.querySelectorAll('.gc-despues').forEach(function (n) { n.remove(); });
     document.querySelector('[data-titulo]').textContent = textos[elegido][0];
     document.querySelector('[data-bajada]').textContent = textosPago.ok;
@@ -650,7 +771,7 @@ figcaption{margin-bottom:1.1rem}
   }
   function medirGA() {
     var clave = 'gracias_medido_' + elegido;
-    if (yaMedido(clave) || typeof gtag !== 'function') return;
+    if (cursoSinPagar || yaMedido(clave) || typeof gtag !== 'function') return;
     if (reserva) gtag('event', 'reserva_recibida', { producto: elegido });
     // La lista de espera es un contacto, no una reserva: mismo evento que el
     // temario, con otro method para poder separarlos en los informes.
@@ -664,7 +785,7 @@ figcaption{margin-bottom:1.1rem}
   }
   function medirMeta() {
     var clave = 'gracias_meta_' + elegido;
-    if (yaMedido(clave) || typeof fbq !== 'function') return;
+    if (cursoSinPagar || yaMedido(clave) || typeof fbq !== 'function') return;
     if (reserva) fbq('track', 'Schedule', { content_name: elegido });
     else if (elegido === 'gift-card') fbq('trackCustom', 'GiftCardPedida');
     else if (elegido === 'canje') fbq('trackCustom', 'GiftCardCanjeada');
