@@ -76,7 +76,7 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
 
 /* «El miércoles 3» o «los miércoles 10, 17 y 24»: el curso de quesos son tres
    clases y con «el» fijo la frase quedaba mal (26/12). */
-function variosDias(texto) { return /\d,\s*\d/.test(String(texto || '')); }
+function variosDias(texto) { return /\d(,| y)\s*\d/.test(String(texto || '')); }
 function elDia(texto) { return (variosDias(texto) ? 'los ' : 'el ') + texto; }
 function delDia(texto) { return (variosDias(texto) ? 'de los ' : 'del ') + texto; }
 
@@ -85,9 +85,14 @@ function delDia(texto) { return (variosDias(texto) ? 'de los ' : 'del ') + texto
 function revisarClases(donde, clases, iso, texto) {
   if (!clases) return;
   const esperado = clases.map(function (c) { return new Date(c + 'T00:00:00'); });
-  const dias = esperado.map(function (d) { return d.getDate(); });
-  const frase = DIAS[esperado[0].getDay()] + ' ' + dias.slice(0, -1).join(', ') + ' y ' + dias[dias.length - 1] +
-    ' de ' + MESES[esperado[0].getMonth()];
+  // Las clases pueden pasar de mes: «miércoles 17 y 24 de febrero y 3 de marzo».
+  const porMes = [];
+  esperado.forEach(function (d) {
+    const m = MESES[d.getMonth()], u = porMes[porMes.length - 1];
+    if (u && u.mes === m) u.dias.push(d.getDate()); else porMes.push({ mes: m, dias: [d.getDate()] });
+  });
+  const lista = function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; };
+  const frase = DIAS[esperado[0].getDay()] + ' ' + lista(porMes.map(function (g) { return lista(g.dias) + ' de ' + g.mes; }));
   const mismoDia = esperado.every(function (d) { return d.getDay() === esperado[0].getDay(); });
   if (clases[0] !== iso || !mismoDia || frase !== texto) {
     console.error('✗ Las clases no coinciden con el texto en data/ofertas.json (' + donde + ')');
@@ -420,7 +425,8 @@ function desde(iso) {
 // «miércoles 3 o jueves 4 de febrero»: las dos opciones en un renglón.
 function cuandoCorto(w) {
   if (!w.opciones_html) return w.fecha_texto;
-  const mesDe = function (x) { return String(x).replace(/^.* de /, ' de '); };
+  // El mes del primer día: un curso puede terminar en el siguiente.
+  const mesDe = function (x) { return (String(x).match(/ de [a-zé]+/) || [''])[0]; };
   const m1 = mesDe(w.fecha_texto), m2 = mesDe(w.segunda_fecha.texto);
   const curso = w.tipo === 'curso';
   return (curso ? 'desde el ' : '') + fechaCorta(w.fecha_texto) + (m1 === m2 ? '' : m1) + ' o ' + (curso ? 'el ' : '') + fechaCorta(w.segunda_fecha.texto) + m2;
