@@ -5,10 +5,9 @@ La tanda anterior salió el 24/12 (PR 55).
 
 **Fechas de febrero (lo más importante):**
 
-1. **Nueve fechas de febrero** aparecen con su día, su horario, su precio y su botón para comprar en Tikzet: helados, tapeo del viernes 19, pan, pastas y alfajores. Hoy la web dice «Febrero, día a confirmar».
-   **Quedan afuera hasta que Leo decida, por carnaval:** el tapeo del viernes 5 y las dos opciones de quesos. Quesos dice «Próximas fechas en febrero». Si las confirma, se reponen antes de publicar.
+1. **Las 12 fechas de febrero** aparecen con su día, su horario, su precio y su botón para comprar en Tikzet: helados, tapeo (jueves 4 y viernes 19), quesos vegetales, pan, pastas y alfajores. Hoy la web dice «Febrero, día a confirmar».
 2. **Taller de helados:** es nuevo en la página de talleres y en la portada.
-3. **Quesos vegetales** figura como tres clases, con el contenido aprobado el 25/12, todavía sin día.
+3. **Quesos vegetales** figura como tres clases, con el contenido aprobado el 25/12: miércoles 17 y 24 de febrero y 3 de marzo, o jueves 18 y 25 de febrero y 4 de marzo.
 4. **Talleres:** van en orden de fecha y cada uno muestra sus dos opciones, la de la noche y la de la mañana siguiente.
 5. **Portada:** cada taller ocupa una sola tarjeta en las próximas fechas, con sus dos horarios.
 6. **Google y ChatGPT** reciben las dos fechas de cada taller, con su precio y su enlace.
