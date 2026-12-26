@@ -493,6 +493,10 @@ function horarioDe(f, porDefecto) {
 
 // Cuando hay dos fechas, se muestran como opciones para elegir, no como
 // una nota al pie: son dos productos a la venta, no un detalle.
+// Con varias fechas cada una es su botón: dice «Comprar» si lleva a la entrada.
+function conComprar(html) {
+  return html.replace(/(<li><a href="https:\/\/www\.tikzet\.com[\s\S]*?)<\/a><\/li>/g, '$1<b>Comprar</b></a></li>');
+}
 function listaFechas(o, sufijo) {
   if (o.estado === 'sin-fecha' || !o.fecha_texto) return '';
   // Agotada, la fecha se sigue mostrando (es informacion util: dice cuando es
@@ -526,6 +530,7 @@ function listaFechas(o, sufijo) {
   return items.join('');
 }
 t.fechas_html = listaFechas(t, 'tapeo');
+if (t.tiene_segunda === 'si' && !ventaMuda(t.estado)) t.fechas_html = conComprar(t.fechas_html);
 
 t.menu_html = t.menu.map(function (x) { return '<li>' + escapar(x) + '</li>'; }).join('');
 t.recorrido_html = t.recorrido.map(function (p, i) {
@@ -706,7 +711,7 @@ for (const [id, w] of Object.entries(datos.talleres)) {
      alcanza la línea de siempre con su botón. */
   const variasFechas = w.tiene_segunda === 'si' && !ventaMuda(w.estado);
   // Cada renglón termina en «Comprar» cuando lleva a la entrada; sin link de venta o llena, no lo promete.
-  w.opciones_html = variasFechas ? w.fechas_html.replace(/(<li><a href="https:\/\/www\.tikzet\.com[\s\S]*?)<\/a><\/li>/g, '$1<b>Comprar</b></a></li>') : '';
+  w.opciones_html = variasFechas ? conComprar(w.fechas_html) : '';
   // /pastas usa la misma lista: ahí también cada fecha se compra por separado.
   if (variasFechas) w.fechas_html = w.opciones_html;
   w.linea_ficha = variasFechas ? [w.precio_texto, w.cupos_texto].filter(Boolean).join(' · ') : w.linea;

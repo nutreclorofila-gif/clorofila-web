@@ -24,3 +24,5 @@ La tanda anterior salió el 24/12 (PR 55).
 14. **Talleres:** nombra los cuatro alfajores que se hacen, cuenta en qué talleres se reciben las recetas y suma la pregunta «¿Cómo se paga?».
 15. **Pastas:** suma las 12 cuotas, y cada fecha tiene su botón «Comprar». El botón de antes compraba solo la del martes.
 16. **Curso, pago con tarjeta:** la página de gracias pide el cobro y lleva a Mercado Pago, como ya hace la gift card. Hoy el formulario abre una dirección de Google que da error a quien tiene varias cuentas abiertas. Si algo falla, la persona ve cómo probar de nuevo o transferir. Empieza a usarse cuando Inscripciones cambie la dirección en Tally, después de publicar.
+17. **Tapeo y pastas:** cada fecha es su propio botón de compra, arriba y abajo. En el celular, la barra fija dice «Elegir fecha» y lleva a las dos opciones; antes compraba siempre la primera.
+18. **Curso, tarjeta rechazada:** aparece «Probar de nuevo con tarjeta» arriba de todo, con el mismo cobro que ya tenía esa inscripción.
