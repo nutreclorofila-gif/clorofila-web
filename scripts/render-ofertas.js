@@ -492,10 +492,13 @@ function listaFechas(o, sufijo) {
   // Agotada, la fecha se sigue mostrando (es informacion util: dice cuando es
   // y que no hay lugar) pero el enlace lleva a preguntar, no a comprar.
   var destino = ventaMuda(o.estado) ? o.wa_link : (o.link_compra || o.wa_link_1 || o.wa_link);
+  // Con dos fechas el cupo iba solo en la primera, como si la otra no tuviera.
+  // Es el mismo para todas y ya figura arriba, en «Lugares».
+  var hayOtra = !!(o.segunda_fecha && o.segunda_fecha.texto);
   var items = [
     '<li><a href="' + enlace(destino) + '" target="_blank" rel="noopener noreferrer" data-producto="' + sufijo + '">' +
       '<strong>' + escapar(o.fecha_texto) + '</strong>' +
-      '<span>' + escapar([o.horario_texto, (o.estado === 'ultimos' || o.primera_ultimos) ? 'Últimos lugares' : o.cupos_texto].filter(Boolean).join(' · ')) + '</span></a></li>'
+      '<span>' + escapar([o.horario_texto, (o.estado === 'ultimos' || o.primera_ultimos) ? 'Últimos lugares' : (hayOtra && o.estado !== 'agotado' ? '' : o.cupos_texto)].filter(Boolean).join(' · ')) + '</span></a></li>'
   ];
   // Cómo se marca una fecha que no es la primera: llena o con pocos lugares.
   // Nunca se publica cuántos quedan.
@@ -685,7 +688,7 @@ for (const [id, w] of Object.entries(datos.talleres)) {
   // botón yendo a WhatsApp (14/10).
   w.tiene_compra = (!ventaMuda(w.estado) && w.link_compra) ? 'si' : 'no';
   w.nota_compra = w.tiene_compra === 'si'
-    ? 'Con la compra de la entrada ya tenés tu lugar. Si preferís, coordinamos por WhatsApp.'
+    ? 'Con la compra de la entrada ya tenés tu lugar. Con tarjeta podés pagar en hasta 12 cuotas. Si preferís, coordinamos por WhatsApp.'
     : 'Escribinos por WhatsApp: te confirmamos el lugar y coordinamos el pago.';
   if (w.segunda_fecha && w.segunda_fecha.texto && !fechaLlena(w.segunda_fecha) && w.estado !== 'sin-fecha') {
     // Con otro horario se dice cuál: «también el jueves 4» se leía a la misma hora.
@@ -697,7 +700,9 @@ for (const [id, w] of Object.entries(datos.talleres)) {
      alcanza la línea de siempre con su botón. */
   const variasFechas = w.tiene_segunda === 'si' && !ventaMuda(w.estado);
   // Cada renglón termina en «Comprar» cuando lleva a la entrada; sin link de venta o llena, no lo promete.
-  w.opciones_html = variasFechas ? w.fechas_html.replace(/(<li><a href="https:\/\/www\.tikzet\.com[\s\S]*?)<\/a><\/li>/g, '$1<b>Comprar</b></a></li>').replace(' · Cupo de ' + w.cupos_total + ' personas', '') : '';
+  w.opciones_html = variasFechas ? w.fechas_html.replace(/(<li><a href="https:\/\/www\.tikzet\.com[\s\S]*?)<\/a><\/li>/g, '$1<b>Comprar</b></a></li>') : '';
+  // /pastas usa la misma lista: ahí también cada fecha se compra por separado.
+  if (variasFechas) w.fechas_html = w.opciones_html;
   w.linea_ficha = variasFechas ? [w.precio_texto, w.cupos_texto].filter(Boolean).join(' · ') : w.linea;
 }
 

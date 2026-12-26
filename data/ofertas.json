@@ -208,7 +208,7 @@
       "_leeme_tipo": "Es un curso de tres clases (Leo, 23/12), no un taller de una noche. tipo «curso» cambia «el taller de» por «el curso de». clases_iso lista los días de cada opción: el build controla que coincidan con el texto.",
       "mes_a_confirmar": {
         "mes": "febrero",
-        "hasta_iso": "2027-02-28"
+        "hasta_iso": "2027-02-10"
       }
     },
     "helados": {

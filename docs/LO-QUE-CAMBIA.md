@@ -21,3 +21,6 @@ La tanda anterior salió el 24/12 (PR 55).
 10. **Privacidad:** el título queda separado del texto.
 11. **Aviso de cookies:** «Rechazar» es más chico y más apagado; «Aceptar» no cambia.
 12. **Guía del tofu:** una de las fuentes cambió de título y de dirección; el enlace va directo a la nueva.
+13. **Tapeo:** suma que incluye el recetario y que con tarjeta se paga en hasta 12 cuotas. Tikzet ya lo decía y la web no.
+14. **Talleres:** nombra los cuatro alfajores que se hacen, cuenta en qué talleres se reciben las recetas y suma la pregunta «¿Cómo se paga?».
+15. **Pastas:** suma las 12 cuotas, y cada fecha tiene su botón «Comprar». El botón de antes compraba solo la del martes.
