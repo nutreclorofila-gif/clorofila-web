@@ -27,3 +27,4 @@ La tanda anterior salió el 24/12 (PR 55).
 17. **Tapeo y pastas:** cada fecha es su propio botón de compra, arriba y abajo. En el celular, la barra fija dice «Elegir fecha» y lleva a las dos opciones; antes compraba siempre la primera.
 18. **Curso, tarjeta rechazada:** aparece «Probar de nuevo con tarjeta» arriba de todo, con el mismo cobro que ya tenía esa inscripción.
 19. **Portada, próximas fechas:** cada tarjeta dice el mes, los dos horarios de un taller van en renglones separados, y el texto de arriba cuenta que hay clases a la noche y a la mañana. Antes empezaba por los talleres sin fecha.
+20. **Volver atrás desde Mercado Pago:** en el curso y en las gift cards, quien toca «atrás» encuentra la página de gracias con su botón para pagar. Antes a veces se la salteaba.
