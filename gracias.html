@@ -603,8 +603,18 @@ figcaption{margin-bottom:1.1rem}
         try { window.sessionStorage.setItem('curso_forma_' + window.__envioPago, JSON.stringify({ forma: q.get('forma') || '', medio: q.get('medio') || '' })); } catch (e) { /* sin almacenamiento, igual paga */ }
         // Queda en esta pestaña para quien vuelve atrás: el mismo link sirve.
         try { history.replaceState({ envioPago: window.__envioPago, linkPago: d.link }, '', location.href); } catch (e) { /* sin historial, igual paga */ }
-        window.location.href = d.link;
+        saltarAPagar(d.link);
       }).catch(function () { clearTimeout(reloj); fallo(); });
+  }
+  /* Si se salta antes de que la página termine de cargar, el navegador la saca
+     del historial y quien vuelve atrás desde Mercado Pago no la encuentra.
+     Se espera la carga, con un tope de 3 segundos. */
+  function saltarAPagar(link) {
+    var fue = false;
+    function saltar() { if (fue) return; fue = true; window.location.href = link; }
+    if (document.readyState === 'complete') { setTimeout(saltar, 0); return; }
+    window.addEventListener('load', function () { setTimeout(saltar, 0); });
+    setTimeout(saltar, 3000);
   }
   function baseCobros() {
     // Con &amb=prueba se usa el despliegue de pruebas, que cobra en el sandbox.
@@ -769,7 +779,7 @@ figcaption{margin-bottom:1.1rem}
         ponerMonto(d.monto);
         if (window.__gcFaltaPagar) document.querySelector('[data-bajada]').textContent = 'Te llevamos a Mercado Pago para pagar ' + montoVisible() + '.';
       }
-      window.location.href = d.link;
+      saltarAPagar(d.link);
     }).catch(function () { clearTimeout(reloj); sinCobro(); });
   }
   if (bloque) bloque.classList.add('activo');
