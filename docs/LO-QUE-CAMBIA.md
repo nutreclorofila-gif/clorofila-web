@@ -1,9 +1,22 @@
 # Lo que cambia con la próxima publicación
 
-Rama `claude/web-acumulado`, al 24/12/2026. Sin publicar.
+Rama `claude/web-acumulado`, al 26/12/2026. Sin publicar.
 La tanda anterior salió el 24/12 (PR 55).
 
-1. **Guías:** las comillas son iguales a las del resto del sitio, y los grados y porcentajes no se separan de su número.
-2. **Guías de fermentación, masa madre y pan sin gluten:** la invitación al taller empieza por lo que se trabaja, sin la pregunta «¿Querés aprender esto haciendo…?».
-3. **Privacidad:** el título queda separado del texto.
-4. **Aviso de cookies:** «Rechazar» es más chico y más apagado; «Aceptar» no cambia.
+**Fechas de febrero (lo más importante):**
+
+1. **Los 12 talleres de febrero** aparecen con su día, su horario, su precio y su botón para comprar en Tikzet: helados, tapeo, quesos vegetales, pan, pastas y alfajores. Hoy la web dice «Febrero, día a confirmar».
+2. **Taller de helados:** es nuevo en la página de talleres y en la portada.
+3. **Quesos vegetales** figura como tres clases, con el contenido aprobado el 25/12.
+4. **Talleres:** van en orden de fecha y cada uno muestra sus dos opciones, la de la noche y la de la mañana siguiente.
+5. **Portada:** cada taller ocupa una sola tarjeta en las próximas fechas, con sus dos horarios.
+6. **Google y ChatGPT** reciben las dos fechas de cada taller, con su precio y su enlace.
+7. **Fermentación** no tiene fecha: pasa de «Próximas fechas en febrero» a «Se abre por demanda».
+
+**Retoques anteriores:**
+
+8. **Guías:** las comillas son iguales a las del resto del sitio, y los grados y porcentajes no se separan de su número.
+9. **Guías de fermentación, masa madre y pan sin gluten:** la invitación al taller empieza por lo que se trabaja, sin la pregunta «¿Querés aprender esto haciendo…?».
+10. **Privacidad:** el título queda separado del texto.
+11. **Aviso de cookies:** «Rechazar» es más chico y más apagado; «Aceptar» no cambia.
+12. **Guía del tofu:** una de las fuentes cambió de título y de dirección; el enlace va directo a la nueva.

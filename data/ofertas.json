@@ -1,23 +1,23 @@
 {
   "_leeme": "Este archivo manda sobre las fechas, precios y estado de cada propuesta. Editalo y publicá: la web se regenera sola. Ver docs/editar-ofertas.md antes de tocarlo. No se publica cuántos lugares quedan: es un dato que depende de que alguien lo actualice a mano.",
   "proximas_fechas": {
-    "_leeme": "Lo que dicen el tapeo y los talleres cuando no tienen fecha abierta. Leo, 12/12: «en febrero volvemos con todos los talleres». Vale hasta hasta_iso; después el sitio vuelve solo a «se abre según la demanda». Con mes vacío, también. Al cargar una fecha en un taller, ese taller muestra su fecha y no esto.",
-    "mes": "febrero",
+    "_leeme": "Lo que dicen el tapeo y los talleres cuando no tienen fecha abierta. Leo, 12/12: «en febrero volvemos con todos los talleres». Vale hasta hasta_iso; después el sitio vuelve solo a «se abre según la demanda». Con mes vacío, también. Al cargar una fecha en un taller, ese taller muestra su fecha y no esto. 26/12: vacío, porque las fechas de febrero ya están cargadas una por una; fermentación, que no tiene, vuelve a «se abre por demanda».",
+    "mes": "",
     "hasta_iso": "2027-02-28"
   },
   "tapeo": {
-    "estado": "agotado",
-    "_leeme_estado": "22/10: el 23/10 se llenó. Con la primera fecha agotada y otra con lugar después, la web muestra como primera la siguiente con lugar.",
+    "estado": "abierto",
+    "_leeme_estado": "26/12: viernes 5 y 19 de febrero de 2027 (Leo, 25/12, publicados en Tikzet con «Si publicalos»). Con la primera fecha agotada y otra con lugar después, la web muestra como primera la siguiente con lugar.",
     "_estados_posibles": "sin-fecha | abierto | ultimos | agotado",
-    "fecha_iso": "2026-10-23",
-    "fecha_texto": "viernes 23 de octubre",
+    "fecha_iso": "2027-02-05",
+    "fecha_texto": "viernes 5 de febrero",
     "hora": "19:00",
     "hora_fin": "22:30",
     "precio": "$2.600 por persona",
     "precio_num": "2600",
     "_leeme_venta_desde": "venta_desde: el día que se abrió la venta de esta fecha (AAAA-MM-DD). Google lo lee como validFrom de la oferta. Al cargar una fecha nueva, poné el día en que la publicás. El 2/10 es cuando entraron el 23 y el 30 a este archivo.",
-    "venta_desde": "2026-10-02",
-    "link_compra": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-1432",
+    "venta_desde": "2026-12-25",
+    "link_compra": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-617d",
     "cupos_total": 12,
     "lugar": "Maldonado 1976 esq. Blanes · Parque Rodó",
     "menu": [
@@ -45,58 +45,14 @@
       }
     ],
     "segunda_fecha": {
-      "iso": "2026-10-30",
-      "texto": "viernes 30 de octubre",
+      "iso": "2027-02-19",
+      "texto": "viernes 19 de febrero",
       "hora_inicio": "19:00",
       "hora_fin": "22:30",
-      "venta_desde": "2026-10-02",
-      "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-e10f",
-      "estado": "agotado",
-      "_leeme_estado": "22/10: el 30/10 se llenó (12 de 12 en la Master; Tikzet da soldOut). Si una fecha que no es la primera se llena, se marca con estado agotado dentro de esa misma fecha."
+      "venta_desde": "2026-12-25",
+      "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-90cb"
     },
-    "mas_fechas": [
-      {
-        "iso": "2026-11-13",
-        "texto": "viernes 13 de noviembre",
-        "hora_inicio": "19:00",
-        "hora_fin": "22:30",
-        "venta_desde": "2026-10-14",
-        "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-1ed7",
-        "estado": "agotado",
-        "_leeme_estado": "12/11: en Tikzet figura «Stock agotado» (verificado). Antes: 5/11, quedaba 1 lugar de 12."
-      },
-      {
-        "iso": "2026-11-20",
-        "texto": "viernes 20 de noviembre",
-        "hora_inicio": "19:00",
-        "hora_fin": "22:30",
-        "venta_desde": "2026-10-22",
-        "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-f424",
-        "estado": "agotado",
-        "_leeme_estado": "9/11: Leo decidió que esa noche es un grupo privado. En Tikzet figura soldOut. La única anotada pasó al 27/11 (aviso de Inscripciones)."
-      },
-      {
-        "iso": "2026-11-27",
-        "texto": "viernes 27 de noviembre",
-        "hora_inicio": "19:00",
-        "hora_fin": "22:30",
-        "venta_desde": "2026-10-14",
-        "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-8062",
-        "estado": "agotado",
-        "_leeme_estado": "25/11: Leo pasó esa noche al viernes 4/12; en Tikzet el 27/11 figura agotado (aviso de la secretaria)."
-      },
-      {
-        "iso": "2026-12-18",
-        "texto": "viernes 18 de diciembre",
-        "hora_inicio": "19:00",
-        "hora_fin": "22:30",
-        "venta_desde": "2026-11-21",
-        "link": "https://www.tikzet.com/events/cena-y-taller-de-tapeo-clorofila-4e08",
-        "_leeme": "3/12: el viernes 4/12 se canceló y los anotados pasaron a esta fecha (Leo: «Ok pasalo para el 18/12», aviso de Inscripciones). Evento de Tikzet 7daaeca1. 12 lugares, $2.600.",
-        "estado": "agotado",
-        "_leeme_estado": "16/12: se vendió el último lugar; Tikzet en 0 (aviso de la tarea «Aviso: se llenó una fecha»)."
-      }
-    ],
+    "mas_fechas": [],
     "_leeme_mas_fechas": "mas_fechas: las fechas que vienen después de la segunda, en orden. Cuando pasa una fecha, la siguiente se corre sola (en el build y en el navegador, con estados.json). Sin link de Tikzet («link»: null), el botón de esa fecha lleva a WhatsApp."
   },
   "curso": {
@@ -173,63 +129,139 @@
       "nombre": "Pan sin gluten con masa madre",
       "nombre_corto": "Pan sin gluten",
       "linea_corta": "Trabajamos la hidratación, la fermentación y la miga, con masa madre real y sin aditivos.",
-      "estado": "sin-fecha",
-      "fecha_iso": "",
-      "fecha_texto": "Sin fecha confirmada",
+      "estado": "abierto",
+      "fecha_iso": "2027-02-16",
+      "fecha_texto": "martes 16 de febrero",
       "hora": "19:00 a 22:30 h",
       "precio": "$2.600",
       "cupos_total": 12,
       "hora_inicio": "19:00",
       "hora_fin": "22:30",
       "precio_num": "2600",
-      "venta_desde": "2026-10-14",
-      "link_compra": "https://www.tikzet.com/events/taller-de-pan-sin-gluten-con-masa-madre"
+      "venta_desde": "2026-12-25",
+      "link_compra": "https://www.tikzet.com/events/taller-de-panes-sin-gluten-clorofila",
+      "segunda_fecha": {
+        "iso": "2027-02-17",
+        "texto": "miércoles 17 de febrero",
+        "hora_inicio": "10:00",
+        "hora_fin": "13:30",
+        "venta_desde": "2026-12-25",
+        "link": "https://www.tikzet.com/events/taller-de-panes-sin-gluten-clorofila-4d2f"
+      },
+      "_leeme_estado": "26/12: fechas de febrero de 2027 aprobadas por Leo el 25/12 y publicadas en Tikzet ese día. Ver Secretaria/trabajo/tikzet-febrero-2027.md."
     },
     "pastas-sin-gluten": {
       "nombre": "Pastas sin gluten",
       "nombre_corto": "Pastas sin gluten",
       "linea_corta": "Amasás, estirás y armás cada forma vos.",
       "estado": "abierto",
-      "fecha_iso": "2026-12-19",
-      "fecha_texto": "sábado 19 de diciembre",
-      "hora": "15:00 a 18:30 h",
-      "hora_inicio": "15:00",
-      "hora_fin": "18:30",
+      "fecha_iso": "2027-02-23",
+      "fecha_texto": "martes 23 de febrero",
+      "hora": "19:00 a 22:30 h",
+      "hora_inicio": "19:00",
+      "hora_fin": "22:30",
       "precio": "$2.700",
       "precio_num": "2700",
-      "venta_desde": "2026-12-03",
+      "venta_desde": "2026-12-25",
       "cupos_total": 12,
-      "link_compra": "https://www.tikzet.com/events/taller-de-pastas-sin-gluten-b69f",
-      "_leeme_estado": "3/12: fecha nueva, sábado 19/12 de 15 a 18:30 (dato de Inscripciones, Tikzet 3/12: 12 de 12 libres)."
+      "link_compra": "https://www.tikzet.com/events/taller-de-pastas-sin-gluten-clorofila",
+      "_leeme_estado": "26/12: fechas de febrero de 2027 aprobadas por Leo el 25/12 y publicadas en Tikzet ese día. Ver Secretaria/trabajo/tikzet-febrero-2027.md.",
+      "segunda_fecha": {
+        "iso": "2027-02-24",
+        "texto": "miércoles 24 de febrero",
+        "hora_inicio": "10:00",
+        "hora_fin": "13:30",
+        "venta_desde": "2026-12-25",
+        "link": "https://www.tikzet.com/events/taller-de-pastas-sin-gluten-clorofila-1681"
+      }
     },
     "alfajores": {
       "nombre": "Alfajores sin gluten",
       "nombre_enlace": "Alfajores sin gluten",
       "nombre_corto": "Alfajores",
       "linea_corta": "Armás la masa, la ganache y los rellenos con técnica pastelera.",
-      "_leeme_estado": "16/11: la fecha pasó del martes 24/11 al martes 15/12, pedido de Leo. No había anotados; el link de Tikzet es el mismo.",
+      "_leeme_estado": "26/12: fechas de febrero de 2027 aprobadas por Leo el 25/12 y publicadas en Tikzet ese día. Ver Secretaria/trabajo/tikzet-febrero-2027.md.",
       "estado": "abierto",
-      "fecha_iso": "2026-12-15",
-      "fecha_texto": "martes 15 de diciembre",
+      "fecha_iso": "2027-02-25",
+      "fecha_texto": "jueves 25 de febrero",
       "hora": "19:00 a 22:30 h",
       "precio": "$2.600",
       "cupos_total": 12,
       "hora_inicio": "19:00",
       "hora_fin": "22:30",
       "precio_num": "2600",
-      "venta_desde": "2026-10-14",
-      "link_compra": "https://www.tikzet.com/events/taller-de-alfajores-veganos-y-sin-gluten"
+      "venta_desde": "2026-12-25",
+      "link_compra": "https://www.tikzet.com/events/taller-de-alfajores-veganos-y-sin-gluten-e665",
+      "segunda_fecha": {
+        "iso": "2027-02-26",
+        "texto": "viernes 26 de febrero",
+        "hora_inicio": "10:00",
+        "hora_fin": "13:30",
+        "venta_desde": "2026-12-25",
+        "link": "https://www.tikzet.com/events/taller-de-alfajores-veganos-y-sin-gluten-40e1"
+      }
     },
     "quesos-vegetales": {
       "nombre": "Quesos vegetales",
       "nombre_corto": "Quesos vegetales",
-      "linea_corta": "Partimos del cajú y otras semillas para llegar a piezas madurables.",
-      "estado": "sin-fecha",
-      "fecha_iso": "",
-      "fecha_texto": "Sin fecha confirmada",
-      "hora": "",
-      "precio": "",
-      "cupos_total": 10
+      "linea_corta": "Son tres clases. Cada uno hace su propio queso de horma y lo sigue de principio a fin.",
+      "estado": "abierto",
+      "fecha_iso": "2027-02-10",
+      "fecha_texto": "miércoles 10, 17 y 24 de febrero",
+      "hora": "19:00 a 21:00 h",
+      "precio": "$3.600 las tres clases",
+      "cupos_total": 12,
+      "hora_inicio": "19:00",
+      "hora_fin": "21:00",
+      "precio_num": "3600",
+      "venta_desde": "2026-12-25",
+      "link_compra": "https://www.tikzet.com/events/curso-de-quesos-vegetales-3-clases-clorofila",
+      "segunda_fecha": {
+        "iso": "2027-02-11",
+        "texto": "jueves 11, 18 y 25 de febrero",
+        "hora_inicio": "10:00",
+        "hora_fin": "12:00",
+        "venta_desde": "2026-12-25",
+        "link": "https://www.tikzet.com/events/curso-de-quesos-vegetales-3-clases-clorofila-7ce9",
+        "clases_iso": [
+          "2027-02-11",
+          "2027-02-18",
+          "2027-02-25"
+        ]
+      },
+      "_leeme_estado": "26/12: fechas de febrero de 2027 aprobadas por Leo el 25/12 y publicadas en Tikzet ese día. Ver Secretaria/trabajo/tikzet-febrero-2027.md.",
+      "tipo": "curso",
+      "clases_iso": [
+        "2027-02-10",
+        "2027-02-17",
+        "2027-02-24"
+      ],
+      "_leeme_tipo": "Es un curso de tres clases (Leo, 23/12), no un taller de una noche. tipo «curso» cambia «el taller de» por «el curso de». clases_iso lista los días de cada opción: el build controla que coincidan con el texto."
+    },
+    "helados": {
+      "nombre": "Helados",
+      "nombre_corto": "Helados",
+      "linea_corta": "Hacemos cuatro helados cremosos y un sorbete de frutas.",
+      "estado": "abierto",
+      "fecha_iso": "2027-02-03",
+      "fecha_texto": "miércoles 3 de febrero",
+      "hora": "19:00 a 22:00 h",
+      "hora_inicio": "19:00",
+      "hora_fin": "22:00",
+      "precio": "$2.600",
+      "precio_num": "2600",
+      "cupos_total": 12,
+      "venta_desde": "2026-12-25",
+      "link_compra": "https://www.tikzet.com/events/taller-de-helados-clorofila",
+      "segunda_fecha": {
+        "iso": "2027-02-04",
+        "texto": "jueves 4 de febrero",
+        "hora_inicio": "10:00",
+        "hora_fin": "13:00",
+        "venta_desde": "2026-12-25",
+        "link": "https://www.tikzet.com/events/taller-de-helados-clorofila-2731"
+      },
+      "_leeme_estado": "26/12: fechas de febrero de 2027 aprobadas por Leo el 25/12 y publicadas en Tikzet ese día. Ver Secretaria/trabajo/tikzet-febrero-2027.md."
     },
     "buncheo": {
       "nombre": "Domingo de Buncheo",

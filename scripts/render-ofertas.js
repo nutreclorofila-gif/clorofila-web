@@ -74,6 +74,28 @@ const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', '
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio',
   'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
+/* «El miércoles 3» o «los miércoles 10, 17 y 24»: el curso de quesos son tres
+   clases y con «el» fijo la frase quedaba mal (26/12). */
+function variosDias(texto) { return /\d,\s*\d/.test(String(texto || '')); }
+function elDia(texto) { return (variosDias(texto) ? 'los ' : 'el ') + texto; }
+function delDia(texto) { return (variosDias(texto) ? 'de los ' : 'del ') + texto; }
+
+/* Una opción de varias clases («miércoles 10, 17 y 24 de febrero») lista sus
+   días en clases_iso: cada uno tiene que caer en ese día y estar en el texto. */
+function revisarClases(donde, clases, iso, texto) {
+  if (!clases) return;
+  const esperado = clases.map(function (c) { return new Date(c + 'T00:00:00'); });
+  const dias = esperado.map(function (d) { return d.getDate(); });
+  const frase = DIAS[esperado[0].getDay()] + ' ' + dias.slice(0, -1).join(', ') + ' y ' + dias[dias.length - 1] +
+    ' de ' + MESES[esperado[0].getMonth()];
+  const mismoDia = esperado.every(function (d) { return d.getDay() === esperado[0].getDay(); });
+  if (clases[0] !== iso || !mismoDia || frase !== texto) {
+    console.error('✗ Las clases no coinciden con el texto en data/ofertas.json (' + donde + ')');
+    console.error('  El texto dice «' + texto + '» y los días cargados dan «' + frase + '».');
+    process.exit(1);
+  }
+}
+
 function revisarFecha(donde, iso, texto) {
   if (!iso || !texto) return;
   // "setiembre" y "septiembre" conviven en Uruguay: las dos valen.
@@ -158,6 +180,7 @@ function correrSegunda(o, campoHora) {
     // anterior vendía la entrada de una noche que ya pasó.
     o.link_compra = s.link || null;
     if (s.venta_desde) o.venta_desde = s.venta_desde;
+    if (s.clases_iso) o.clases_iso = s.clases_iso;
     // Que se haya llenado una noche no llena la siguiente.
     o.estado = s.estado || (o.estado === 'agotado' || o.estado === 'ultimos' ? 'abierto' : o.estado);
   }
@@ -293,6 +316,8 @@ Object.keys(datos.talleres).forEach(function (k) {
   const t = datos.talleres[k];
   if (!t || typeof t !== 'object') return;
   revisarFecha('talleres.' + k, t.fecha_iso, t.fecha_texto);
+  if (t.fecha_iso) revisarClases('talleres.' + k, t.clases_iso, t.fecha_iso, t.fecha_texto);
+  if (t.segunda_fecha) revisarClases('talleres.' + k + '.segunda_fecha', t.segunda_fecha.clases_iso, t.segunda_fecha.iso, t.segunda_fecha.texto);
   if (t.segunda_fecha) revisarFecha('talleres.' + k + '.segunda_fecha', t.segunda_fecha.iso, t.segunda_fecha.texto);
   (t.mas_fechas || []).forEach(function (f, i) { revisarFecha('talleres.' + k + '.mas_fechas.' + i, f.iso, f.texto); });
 });
@@ -392,10 +417,19 @@ function desde(iso) {
   return /^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? iso + 'T00:00:00-03:00' : '';
 }
 
+// «miércoles 3 o jueves 4 de febrero»: las dos opciones en un renglón.
+function cuandoCorto(w) {
+  if (!w.opciones_html) return w.fecha_texto;
+  const mesDe = function (x) { return String(x).replace(/^.* de /, ' de '); };
+  const m1 = mesDe(w.fecha_texto), m2 = mesDe(w.segunda_fecha.texto);
+  const curso = w.tipo === 'curso';
+  return (curso ? 'desde el ' : '') + fechaCorta(w.fecha_texto) + (m1 === m2 ? '' : m1) + ' o ' + (curso ? 'el ' : '') + fechaCorta(w.segunda_fecha.texto) + m2;
+}
+
 function fechaCorta(texto) {
   if (!texto) return '';
   const partes = String(texto).trim().split(/\s+/);
-  return partes.slice(0, 2).join(' ');
+  return partes.slice(0, 2).join(' ').replace(/,$/, '');
 }
 
 t.cta_link = (!ventaMuda(t.estado) && t.link_compra) ? t.link_compra : t.wa_link;
@@ -554,6 +588,8 @@ t.calendario_html = [
 /* Cada taller usa exactamente las mismas reglas que el tapeo. */
 for (const [id, w] of Object.entries(datos.talleres)) {
   if (id.startsWith('_')) { delete datos.talleres[id]; continue; }
+  // Quesos vegetales son tres clases: «el curso de», no «el taller de».
+  w.tipo_texto = w.tipo === 'curso' ? 'curso' : 'taller';
 
   w.estado_texto =
     w.estado === 'agotado' ? 'Agotado' :
@@ -578,7 +614,9 @@ for (const [id, w] of Object.entries(datos.talleres)) {
     w.estado === 'sin-fecha' ? (MES_PROX ? 'próximas fechas en ' + MES_PROX + ', con el día a confirmar' : 'sin fecha abierta por ahora; se abre según la demanda') :
     w.estado === 'agotado'   ? 'fecha ' + w.fecha_texto + ', sin lugares disponibles' :
     'próxima fecha ' + [w.fecha_texto, w.hora, w.precio].filter(Boolean).join(', ') +
-      (w.cupos_total ? ', solo ' + w.cupos_total + ' lugares' : '');
+      (w.segunda_fecha && w.segunda_fecha.texto && !fechaLlena(w.segunda_fecha)
+        ? '; también ' + elDia(w.segunda_fecha.texto) + ', ' + horarioDe(w.segunda_fecha, w.hora) : '') +
+      (w.cupos_total ? '; cupo de ' + w.cupos_total + ' personas' : '');
 
   // Igual que en el tapeo: el aviso de «sin fecha» solo existe cuando no hay fecha.
   w.aviso_sin_fecha = w.estado === 'sin-fecha'
@@ -591,22 +629,22 @@ for (const [id, w] of Object.entries(datos.talleres)) {
 
   w.wa_link = waBase + encodeURIComponent(
     w.estado === 'sin-fecha' || w.estado === 'agotado'
-      ? 'Hola Leonardo, me interesa el taller de ' + w.nombre + '. Avisame cuando abran fecha.'
-      : 'Hola Leonardo, quiero reservar un lugar en el taller de ' + w.nombre + ' del ' + w.fecha_texto + '.'
+      ? 'Hola Leonardo, me interesa el ' + w.tipo_texto + ' de ' + w.nombre + '. Avisame cuando abran fecha.'
+      : 'Hola Leonardo, quiero reservar un lugar en el ' + w.tipo_texto + ' de ' + w.nombre + ' ' + delDia(w.fecha_texto) + '.'
   );
   if (!ventaMuda(w.estado) && w.segunda_fecha && w.segunda_fecha.texto) {
     w.wa_link_2 = waBase + encodeURIComponent(
-      'Hola Leonardo, quiero reservar un lugar en el taller de ' + w.nombre + ' del ' + w.segunda_fecha.texto + '.'
+      'Hola Leonardo, quiero reservar un lugar en el ' + w.tipo_texto + ' de ' + w.nombre + ' ' + delDia(w.segunda_fecha.texto) + '.'
     );
     (w.mas_fechas || []).forEach(function (f) {
       f.wa_link = waBase + encodeURIComponent(
-        'Hola Leonardo, quiero reservar un lugar en el taller de ' + w.nombre + ' del ' + f.texto + '.'
+        'Hola Leonardo, quiero reservar un lugar en el ' + w.tipo_texto + ' de ' + w.nombre + ' ' + delDia(f.texto) + '.'
       );
     });
   }
   // El botón de al lado dice "preguntar": tiene que preguntar.
   w.pregunta_link = waBase + encodeURIComponent(
-    'Hola Leonardo, tengo una pregunta sobre el taller de ' + w.nombre + '.'
+    'Hola Leonardo, tengo una pregunta sobre el ' + w.tipo_texto + ' de ' + w.nombre + '.'
   );
   w.nav_cta = ventaMuda(w.estado) ? 'Avisame' : 'Reservar';
   w.wa_texto =
@@ -623,7 +661,7 @@ for (const [id, w] of Object.entries(datos.talleres)) {
   w.tiene_segunda = (w.segunda_fecha && w.segunda_fecha.texto) ? 'si' : 'no';
   w.fechas_titulo = w.tiene_segunda === 'si' ? 'Elegí tu fecha' : 'La próxima fecha';
   w.segunda_texto = otraConLugar(w)
-    ? '¿No podés ese día? También hay fecha el ' + otraConLugar(w).texto + '.' : '';
+    ? '¿No podés ese día? También hay fecha ' + elDia(otraConLugar(w).texto) + '.' : '';
   w.segunda_link = (otraConLugar(w) && otraConLugar(w).link) || '';
 
   w.fechas_html = listaFechas(w, 'taller-' + id);
@@ -635,7 +673,7 @@ for (const [id, w] of Object.entries(datos.talleres)) {
      («Avisame cuando haya fecha del taller de…») y siguió diciendo eso cuando
      el botón pasó a «Reservar mi lugar» (14/10). Va el nombre corto: un botón
      no lleva «veganos». */
-  w.cta_aria = w.cta_texto + ': taller de ' + (w.nombre_enlace || w.nombre_corto || w.nombre);
+  w.cta_aria = w.cta_texto + ': ' + w.tipo_texto + ' de ' + (w.nombre_enlace || w.nombre_corto || w.nombre);
   // «Comprás la entrada y ya está» iba fijo en /pastas y seguía ahí con el
   // botón yendo a WhatsApp (14/10).
   w.tiene_compra = (!ventaMuda(w.estado) && w.link_compra) ? 'si' : 'no';
@@ -643,8 +681,17 @@ for (const [id, w] of Object.entries(datos.talleres)) {
     ? 'Con la compra de la entrada ya tenés tu lugar. Si preferís, coordinamos por WhatsApp.'
     : 'Escribinos por WhatsApp: te confirmamos el lugar y coordinamos el pago.';
   if (w.segunda_fecha && w.segunda_fecha.texto && !fechaLlena(w.segunda_fecha) && w.estado !== 'sin-fecha') {
-    w.linea += ' · también el ' + w.segunda_fecha.texto;
+    // Con otro horario se dice cuál: «también el jueves 4» se leía a la misma hora.
+    const otroHorario = horarioDe(w.segunda_fecha, w.hora);
+    w.linea += ' · también ' + elDia(w.segunda_fecha.texto) + (otroHorario !== w.hora ? ', ' + otroHorario : '');
   }
+  /* En /talleres cada fecha tiene su botón de compra: el de noche y el de la
+     mañana siguiente son dos entradas distintas (26/12). Con una sola fecha
+     alcanza la línea de siempre con su botón. */
+  const variasFechas = w.tiene_segunda === 'si' && !ventaMuda(w.estado);
+  // Cada renglón termina en «Comprar» cuando lleva a la entrada; sin link de venta o llena, no lo promete.
+  w.opciones_html = variasFechas ? w.fechas_html.replace(/(<li><a href="https:\/\/www\.tikzet\.com[\s\S]*?)<\/a><\/li>/g, '$1<b>Comprar</b></a></li>').replace(' · Cupo de ' + w.cupos_total + ' personas', '') : '';
+  w.linea_ficha = variasFechas ? [w.precio_texto, w.cupos_texto].filter(Boolean).join(' · ') : w.linea;
 }
 
 // llms.txt nombraba los talleres como «se abren según la demanda» aunque
@@ -1223,12 +1270,19 @@ for (const [id, w] of Object.entries(datos.talleres)) {
   // agenda con un link a un ancla que no existe.
   if (w.publicar === false) continue;
   if (w.estado === 'sin-fecha' || !w.fecha_iso) continue;
+  /* El mismo taller de noche y a la mañana siguiente va en una sola tarjeta:
+     con los cinco talleres de febrero por duplicado, la agenda de la portada
+     llegaba a quince tarjetas (26/12). */
+  const seJuntan = !ventaMuda(w.estado) && !!w.segunda_fecha && !!w.segunda_fecha.texto && !fechaLlena(w.segunda_fecha) &&
+    (new Date(w.segunda_fecha.iso) - new Date(w.fecha_iso)) <= 864e5;
   agenda.push({
-    iso: w.fecha_iso, nombre: w.nombre, fecha: w.fecha_texto, hora: w.hora,
-    precio: w.precio, estado: w.estado, etiqueta: w.estado_texto,
+    iso: w.fecha_iso, nombre: w.tipo === 'curso' ? 'Curso de ' + w.nombre.charAt(0).toLowerCase() + w.nombre.slice(1) : w.nombre,
+    fecha: w.fecha_texto,
+    hora: w.hora + (seJuntan ? ', o ' + w.segunda_fecha.texto + ' · ' + horarioDe(w.segunda_fecha, w.hora) : ''),
+    precio: w.precio, estado: w.estado, etiqueta: seJuntan ? 'Dos horarios a elegir' : w.estado_texto,
     link: (id === 'pastas-sin-gluten') ? '/pastas' : '/talleres#' + id, cta: 'Ver el taller'
   });
-  if (w.segunda_fecha && w.segunda_fecha.texto && !fechaLlena(w.segunda_fecha)) {
+  if (!seJuntan && w.segunda_fecha && w.segunda_fecha.texto && !fechaLlena(w.segunda_fecha)) {
     agenda.push({
       iso: (w.segunda_fecha.iso || w.fecha_iso) + '-b', nombre: w.nombre, fecha: w.segunda_fecha.texto,
       hora: horarioDe(w.segunda_fecha, w.hora), precio: w.precio, estado: 'abierto', etiqueta: 'Segunda fecha',
@@ -1330,9 +1384,9 @@ datos.tiene_agenda = agenda.length ? 'si' : 'no';
   // El curso trae la fecha como frase («Arranca el miércoles 10…»).
   const fecha = prox ? prox.fecha.replace(/^Arranca el /i, '') : '';
   datos.portada_proximo_html = prox
-    ? 'La próxima fecha abierta es ' + (/^cena/i.test(nombre) ? 'la ' : taller && !/^(taller|domingo)/i.test(nombre) ? 'el taller de ' : 'el ') +
-      '<a href="' + enlace(prox.link) + '" class="enlace-vivo" data-producto="agenda">' + escapar(nombre) + '</a> del ' +
-      escapar(fecha) + '.' + (prox.precio ? ' Cuesta ' + escapar(prox.precio) + '.' : '') + ' <a href="#agenda" class="enlace-vivo">Ver todas las fechas</a>.'
+    ? 'La próxima fecha abierta es ' + (/^cena/i.test(nombre) ? 'la ' : taller && !/^(taller|domingo|curso)/i.test(nombre) ? 'el taller de ' : 'el ') +
+      '<a href="' + enlace(prox.link) + '" class="enlace-vivo" data-producto="agenda">' + escapar(nombre) + '</a> ' +
+      escapar(delDia(fecha)) + '.' + (prox.precio ? ' Cuesta ' + escapar(prox.precio) + '.' : '') + ' <a href="#agenda" class="enlace-vivo">Ver todas las fechas</a>.'
     : '';
 }
 /* La portada pedía "Reservar" y "Ver próximas fechas" aunque en la agenda ya
@@ -1376,7 +1430,11 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
 {
   const conFecha = [];
   const sinFecha = [];
-  for (const [id, w] of Object.entries(datos.talleres)) {
+  // Los que tienen fecha, por orden de fecha (26/12).
+  const enOrden = Object.entries(datos.talleres).sort(function (a, b) {
+    return (a[1].fecha_iso || '9999') < (b[1].fecha_iso || '9999') ? -1 : (a[1].fecha_iso || '9999') > (b[1].fecha_iso || '9999') ? 1 : 0;
+  });
+  for (const [id, w] of enOrden) {
     if (w.publicar === false || !w.nombre) continue;
     const destino = (id === 'pastas-sin-gluten') ? '/pastas' : '/talleres#' + id;
     const abierto = w.estado !== 'sin-fecha' && w.fecha_iso;
@@ -1386,7 +1444,7 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
       // Es un enlace: si el nombre lleva «veganos», va nombre_enlace.
       '<strong>' + escapar(w.nombre_enlace || w.nombre) + '</strong>' +
       (w.linea_corta ? '<span>' + escapar(w.linea_corta) + '</span>' : '') +
-      (abierto ? '<small>' + escapar(w.fecha_texto) + '</small>' : '') +
+      (abierto ? '<small>' + escapar(cuandoCorto(w)) + '</small>' : '') +
       '</a>'
     );
   }
@@ -1400,9 +1458,13 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
   }).sort(function (a, b) { return a[1].fecha_iso < b[1].fecha_iso ? -1 : 1; }).map(function (par) {
     const id = par[0], w = par[1];
     const producto = (id === 'pastas-sin-gluten') ? 'pastas' : 'taller-' + id;
-    return '<li><a href="' + enlace(w.cta_link) + '" target="_blank" rel="noopener noreferrer" data-producto="' + producto + '">' +
+    // Con dos fechas se elige más abajo, en su ficha; con una va directo a la compra.
+    const dos = w.opciones_html !== '';
+    const destino = dos ? (id === 'pastas-sin-gluten' ? '/pastas' : '#' + id) : w.cta_link;
+    const cuando = cuandoCorto(w);
+    return '<li><a href="' + enlace(destino) + '"' + (dos ? '' : ' target="_blank" rel="noopener noreferrer"') + ' data-producto="' + producto + '">' +
       '<strong>' + escapar(w.nombre_enlace || w.nombre) + '</strong>' +
-      '<span>' + escapar(w.fecha_texto) + (w.precio_texto ? ' · ' + escapar(w.precio_texto) : '') + '</span></a></li>';
+      '<span>' + escapar(cuando) + (w.precio_texto ? ' · ' + escapar(w.precio_texto) : '') + '</span></a></li>';
   }).join('');
   /* Sin ningún taller con fecha, va el curso si está a la venta. Los anuncios
      de Google por «curso de cocina» y «clases de cocina» caen en /talleres, y
@@ -1443,15 +1505,15 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
     : 'que todavía no tienen fecha se abren por demanda. Dejanos tu interés y te avisamos cuando abramos uno.';
   // La carta de la portada: cuándo son los talleres, en pocas palabras (22/12).
   datos.talleres_cuando = conFecha.length ? 'Hay fechas abiertas' : (MES_PROX ? 'Próximas fechas en ' + MES_PROX : 'Se abren según la demanda');
-  datos.talleres_bajada = 'Cada taller de cocina trabaja una sola técnica en una clase, de la primera mezcla hasta la mesa. '
-    + 'Los ingredientes van incluidos. '
+  datos.talleres_bajada = 'Cada taller de cocina trabaja una sola técnica, de la primera mezcla hasta la mesa. '
+    + 'Casi todos son de una sola clase. Los ingredientes van incluidos. '
     + (conFecha.length === 0
         ? (MES_PROX ? FRASE_PROX + ' Escribinos y te avisamos apenas salgan.' : 'Ahora mismo ninguno tiene fecha: los abrimos según la demanda y te avisamos.')
         : conFecha.length === 1
           ? 'Un taller tiene fecha abierta; los otros se abren según la demanda.'
           // «Hay 3 con fecha abierta» se leía sin sustantivo (revisión del 20/10).
-          : ({ 2: 'Dos', 3: 'Tres', 4: 'Cuatro', 5: 'Cinco' }[conFecha.length] || String(conFecha.length)) +
-            ' talleres tienen fecha abierta; los otros se abren según la demanda.');
+          : ({ 2: 'Dos', 3: 'Tres', 4: 'Cuatro', 5: 'Cinco', 6: 'Seis' }[conFecha.length] || String(conFecha.length)) +
+            ' tienen fecha abierta' + (sinFecha.length === 0 ? '.' : sinFecha.length === 1 ? '; el otro se abre según la demanda.' : '; los otros se abren según la demanda.'));
 }
 
 /* ---- A dónde lleva "Experiencias" en el menú ----
@@ -1856,7 +1918,9 @@ for (const archivo of archivos) {
            marcha, Google seguía leyendo grupos con primera clase el 7 y el 8/10.
            Sin ninguno, el curso queda sin hasCourseInstance, y el molde de
            abajo permite volver a armarlos cuando se cargue la próxima. */
-        if (nodo['@type'] === 'Course' && (Array.isArray(nodo.hasCourseInstance) ||
+        // Los talleres también son Course y, con dos fechas, traen una lista: esa no es la de los grupos del curso (26/12).
+        const esTaller = /\/talleres#|\/pastas/.test(String(nodo.url || '') + String(nodo['@id'] || ''));
+        if (!esTaller && nodo['@type'] === 'Course' && (Array.isArray(nodo.hasCourseInstance) ||
             /\/(curso|programa)#course$/.test(nodo['@id'] || ''))) {
           const molde = (nodo.hasCourseInstance || [])[0] || {
             '@type': 'CourseInstance', courseMode: 'Onsite',
@@ -2026,15 +2090,36 @@ for (const archivo of archivos) {
             /* La fecha del taller no llegaba al CourseInstance: Google veía el
                taller de pan o el de alfajores sin día, aunque la página lo
                muestra arriba de todo. Sin fecha (o vencida) no se escribe. */
+            /* Una instancia por fecha: Google veía solo la noche y no la mañana
+               siguiente (26/12). Se rehacen siempre desde la primera. */
+            const molde = [].concat(nodo.hasCourseInstance || [])[0];
+            const segundaT = taller.estado !== 'sin-fecha' && taller.segunda_fecha && taller.segunda_fecha.iso && !fechaLlena(taller.segunda_fecha)
+              ? taller.segunda_fecha : null;
+            if (molde) nodo.hasCourseInstance = molde;
             [].concat(nodo.hasCourseInstance || []).forEach(function (inst) {
               if (taller.fecha_iso && taller.estado !== 'sin-fecha' && taller.hora_inicio && taller.hora_fin) {
                 inst.startDate = taller.fecha_iso + 'T' + taller.hora_inicio + ':00-03:00';
                 inst.endDate = taller.fecha_iso + 'T' + taller.hora_fin + ':00-03:00';
-                if (nodo.offers) inst.offers = Object.assign({}, nodo.offers);
+                if (taller.clases_iso) {
+                  inst.endDate = taller.clases_iso[taller.clases_iso.length - 1] + 'T' + taller.hora_fin + ':00-03:00';
+                  inst.courseWorkload = 'PT' + (minsT * taller.clases_iso.length / 60) + 'H';
+                }
+                if (nodo.offers) inst.offers = Object.assign({}, nodo.offers, taller.link_compra ? { url: taller.link_compra } : {});
               } else {
                 delete inst.startDate; delete inst.endDate; delete inst.offers;
               }
             });
+            if (molde && segundaT && molde.startDate) {
+              const otra = JSON.parse(JSON.stringify(molde));
+              const dias = segundaT.clases_iso || [segundaT.iso];
+              otra.startDate = segundaT.iso + 'T' + segundaT.hora_inicio + ':00-03:00';
+              otra.endDate = dias[dias.length - 1] + 'T' + segundaT.hora_fin + ':00-03:00';
+              if (otra.offers) {
+                if (segundaT.link) otra.offers.url = segundaT.link;
+                if (otra.offers.validThrough) otra.offers.validThrough = otra.startDate;
+              }
+              nodo.hasCourseInstance = [molde, otra];
+            }
           }
           tocado = true;
         }
