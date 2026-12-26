@@ -18,8 +18,12 @@
     /* Al recargar, el envío ya no está en la dirección: queda en el historial de
        esta pestaña, que no sale a ningún lado, solo para preguntar si pagó (24/12). */
     window.__envioPago = window.__gcPedido.envio || (history.state && history.state.envioPago) || '';
-    if (q.has('email') || q.has('envio') || q.has('nombre')) {
+    /* Mercado Pago devuelve sus datos en la dirección, y external_reference trae
+       el envío adentro: también se sacan. */
+    var deMP = ['external_reference', 'preference_id', 'payment_id', 'collection_id', 'merchant_order_id'].filter(function (k) { return q.has(k); });
+    if (q.has('email') || q.has('envio') || q.has('nombre') || deMP.length) {
       q.delete('email'); q.delete('envio'); q.delete('nombre');
+      deMP.forEach(function (k) { q.delete(k); });
       history.replaceState({ envioPago: window.__envioPago, linkPago: (history.state && history.state.linkPago) || '' }, '', u.pathname + (q.toString() ? '?' + q.toString() : '') + u.hash);
     }
   } catch (e) { window.__gcPedido = window.__gcPedido || { envio: '', email: '', nombre: '' }; }
@@ -427,6 +431,13 @@ figcaption{margin-bottom:1.1rem}
       if (!linkDeMercadoPago(guardado)) guardado = '';
       var tr = forma && !pago && !cobrar && !guardado && document.querySelector({ tarjeta: '[data-gc-tarjeta]', transferencia: '[data-gc-transferencia]', whatsapp: '[data-gc-whatsapp]' }[forma]);
       if (tr) tr.hidden = false;
+      /* Vuelta de un pago rechazado: la dirección no trae el monto y sin él no
+         hay cobro. Quedó guardado en esta pestaña al ir a pagar, sin mail ni nombre. */
+      if (pago === 'rechazado' && pedido.envio) {
+        var antes = null;
+        try { antes = JSON.parse(window.sessionStorage.getItem('gc_pedido_' + pedido.envio)); } catch (e) { /* sin almacenamiento */ }
+        ['forma', 'monto', 'actividad'].forEach(function (k) { if (antes && antes[k] && !qs.get(k)) qs.set(k, antes[k]); });
+      }
       // Con tapeo, pastas o curso vale el precio fijo de ofertas.json, no el
       // monto tipeado: quien escribió 260 no tiene que transferir 260 (4/12).
       ponerMonto(precioFijo(qs.get('actividad')) || qs.get('monto'));
@@ -804,6 +815,8 @@ figcaption{margin-bottom:1.1rem}
       }
       // Queda en esta pestaña para quien vuelve atrás: el mismo link sirve.
       try { history.replaceState({ envioPago: window.__envioPago, linkPago: d.link }, '', location.href); } catch (e) { /* sin historial, igual paga */ }
+      // Si vuelve rechazado, se pide el mismo cobro con el mismo monto.
+      try { window.sessionStorage.setItem('gc_pedido_' + pedido.envio, JSON.stringify({ forma: qs.get('forma') || '', monto: qs.get('monto') || '', actividad: qs.get('actividad') || '' })); } catch (e) { /* sin almacenamiento, igual paga */ }
       saltarAPagar(d.link);
     }).catch(function () { clearTimeout(reloj); sinCobro(); });
   }

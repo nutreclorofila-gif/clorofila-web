@@ -27,6 +27,7 @@ La tanda anterior salió el 24/12 (PR 55).
 17. **Tapeo y pastas:** cada fecha es su propio botón de compra, arriba y abajo. En el celular, la barra fija dice «Elegir fecha» y lleva a las dos opciones; antes compraba siempre la primera.
 18. **Curso, tarjeta rechazada:** aparece «Probar de nuevo con tarjeta» arriba de todo, con el mismo cobro que ya tenía esa inscripción.
 19. **Portada, próximas fechas:** cada tarjeta dice el mes, los dos horarios de un taller van en renglones separados, y el texto de arriba cuenta que hay clases a la noche y a la mañana. Antes empezaba por los talleres sin fecha.
-20. **Volver atrás desde Mercado Pago:** en el curso y en las gift cards, quien toca «atrás» encuentra la página de gracias con su botón para pagar. Antes a veces se la salteaba.
+20. **Volver de Mercado Pago sin pagar:** con «Volver a la tienda», la persona llega a la página de gracias con su botón para pagar, en el curso y en las gift cards. El botón «atrás» depende del navegador: Chrome se saltea esa página si la persona no tocó nada en ella, y vuelve a la anterior.
 21. **Curso, grupo de los sábados:** aclara que en marzo las clases son el 13 y el 20, porque el 27 es Semana de Turismo. Está en el curso, el programa, contacto y la página de gracias.
-22. **Gift card con tarjeta:** «Ir a pagar» y «Probar de nuevo con tarjeta» van arriba de la foto, a la vista en el celular. Quien vuelve atrás encuentra su mismo enlace de pago, con el monto cargado.
+22. **Gift card con tarjeta:** «Ir a pagar» y «Probar de nuevo con tarjeta» van arriba de la foto, a la vista en el celular. Si la página se recarga, conserva su enlace de pago con el monto.
+23. **Medición:** los datos que agrega Mercado Pago al volver se sacan de la dirección, porque uno traía el número de envío.
