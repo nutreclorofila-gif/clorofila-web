@@ -284,7 +284,11 @@ function fechasTapeo(t) {
   const siguen = [].concat(t.segunda_fecha || [], t.mas_fechas || []).filter(function (s) {
     return s && s.texto && !fechaLlena(s) && (!s.hora_inicio || s.hora_inicio === t.hora) && (!s.hora_fin || s.hora_fin === t.hora_fin);
   });
-  return unirCon([t.fecha_texto].concat(siguen.map(function (s) { return s.texto; })), 'y');
+  // «jueves 4 y viernes 19 de febrero»: el mes se dice una vez si es el mismo.
+  const fechas = [t.fecha_texto].concat(siguen.map(function (s) { return s.texto; }));
+  const mes = (fechas[fechas.length - 1].match(/ de [a-zé]+$/) || [''])[0];
+  const unMes = mes && fechas.every(function (f) { return f.endsWith(mes); });
+  return unirCon(fechas.map(function (f, i) { return unMes && i < fechas.length - 1 ? f.slice(0, -mes.length) : f; }), 'y');
 }
 
 // Una sola línea con lo que decide la reserva, igual que los talleres. En
@@ -1385,9 +1389,10 @@ datos.agenda_html = agenda.map(function (e) {
     (e.cuenta ? ' data-inicio-iso="' + escapar(e.cuenta) + '"' : '') + '>' +
     '<span class="agenda-etiqueta"' + (e.cuenta ? ' data-cuenta' : '') + '>' +
       escapar(e.etiqueta) + '</span>' +
-    '<span class="agenda-dia" aria-hidden="true">' + (dia || '') + '</span>' +
+    '<span class="agenda-dia" aria-hidden="true">' + (dia || '') + (/^\d{4}-\d{2}-\d{2}/.test(e.iso) && e.iso.indexOf('9999') !== 0 && e.estado !== 'sin-fecha' ? '<small>' + MESES[parseInt(e.iso.slice(5, 7), 10) - 1] + '</small>' : '') + '</span>' +
     '<p class="agenda-nombre">' + escapar(e.nombre) + '</p>' +
-    '<p class="agenda-cuando">' + escapar(e.fecha) + (e.hora ? ' · ' + escapar(e.hora) : '') + '</p>' +
+    // Dos horarios, un renglón para cada uno: juntos eran una frase de corrido.
+    '<p class="agenda-cuando">' + escapar(e.fecha) + (e.hora ? ', ' + escapar(e.hora).replace(', o ', '<br>o ').replace(/ · /g, ', ').replace(/\d\d:\d\d a \d\d:\d\d h/g, '<span class="hora">$&</span>') : '') + '</p>' +
     /* El precio ya se juntaba acá arriba y no se imprimía: la agenda decía qué
        y cuándo, pero no cuánto, y ese es de los tres el que más se busca. Ya
        está publicado en cada página; acá solo se muestra un clic antes. Lo que
@@ -1524,7 +1529,15 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
      distinguían nada entre uno y otro. */
   /* Sin «el día entero» ni «te llevás a casa»: pastas dura tres horas y media
      y lo que se cocina se comparte al cierre (Tikzet, 3/10). */
-  datos.talleres_aviso = MES_PROX ? 'tienen sus próximas fechas en ' + MES_PROX + '. Dejanos tu interés y te avisamos apenas salgan.'
+  /* Debajo de «Próximas fechas» se empezaba por los que no tienen. Si todos los
+     que tienen fecha van de noche y de mañana, se cuenta eso (26/12). */
+  const vendidos = Object.values(datos.talleres).filter(function (w) { return w && w.publicar !== false && w.tiene_fecha === 'si'; });
+  const deNoche = function (h) { return parseInt(h, 10) >= 18; }, deManana = function (h) { return parseInt(h, 10) < 12; };
+  const nocheYManana = vendidos.length > 1 && vendidos.every(function (w) {
+    return !ventaMuda(w.estado) && w.segunda_fecha && !fechaLlena(w.segunda_fecha) && deNoche(w.hora_inicio) && deManana(w.segunda_fecha.hora_inicio);
+  });
+  datos.talleres_aviso = nocheYManana ? 'con fecha se hacen a la noche y también a la mañana. Elegís el horario que te quede mejor.'
+    : MES_PROX ? 'tienen sus próximas fechas en ' + MES_PROX + '. Dejanos tu interés y te avisamos apenas salgan.'
     : 'que todavía no tienen fecha se abren por demanda. Dejanos tu interés y te avisamos cuando abramos uno.';
   // Con uno a la espera del día no vale «se abre según la demanda». No se lo
   // nombra: el título de la página ya dice cuáles son (npm run texto lo frena).
