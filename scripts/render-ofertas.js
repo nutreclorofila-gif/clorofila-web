@@ -1007,7 +1007,8 @@ datos.curso.horarios_chip_calc = intensivo ? '3 meses, o ' + (NUM[semanasIntensi
 // Leo lo dice así en el texto del curso 2027: «segundo y cuarto sábado de cada mes».
 const ritmoQuincenal = quincenal ? (quincenal.ritmo || 'cada quince días') : '';
 // El mes en que las fechas se corren (marzo de 2027, por Semana de Turismo).
-const notaQuincenal = quincenal && quincenal.nota_fechas ? ' ' + quincenal.nota_fechas : '';
+// Se retira sola cuando el grupo ya empezó.
+const notaQuincenal = quincenal && quincenal.nota_fechas && quincenal.estado === 'abierto' ? ' ' + quincenal.nota_fechas : '';
 datos.curso.cursada_boleta = intensivo
   // «El curso dura tres meses» no vale para el intensivo: los tres meses van con cada grupo.
   ? [
