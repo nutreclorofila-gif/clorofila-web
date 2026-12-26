@@ -478,11 +478,12 @@ figcaption{margin-bottom:1.1rem}
   /* Curso con tarjeta (26/12). El formulario manda acá con envio, forma, medio y
      email. Decide el webhook: con link se va a Mercado Pago; con cobro en false
      (transferencia o gift card) queda la página de siempre. */
-  function cursoConTarjeta() {
-    var q = new URLSearchParams(location.search);
+  function cursoConTarjeta(q) {
+    q = q || new URLSearchParams(location.search);
     return /^\s*tarjeta/i.test(q.get('medio') || '') || /cuotas con tarjeta/i.test(q.get('forma') || '');
   }
   function armarCurso() {
+    if (elegido === 'curso' && pago === 'rechazado') { cursoRechazado(); return; }
     if (elegido !== 'curso' || pago) return;
     var q = new URLSearchParams(location.search), pedido = window.__gcPedido || {};
     if (!q.get('forma') || !window.__envioPago) return;
@@ -492,6 +493,39 @@ figcaption{margin-bottom:1.1rem}
     var link = history.state && history.state.linkPago;
     if (linkDeMercadoPago(link)) mostrarIrAPagar(link, '');
     else cursoSinLink(q, '');
+  }
+  /* Vuelta de Mercado Pago sin pagar: rechazó la tarjeta o tocó «Volver a la
+     tienda». La dirección trae solo el envío. La forma elegida quedó guardada en
+     esta pestaña; sin ella, el webhook devuelve el cobro que ya tenía ese envío. */
+  function cursoRechazado() {
+    esconderCalendario();
+    if (!window.__envioPago) return;
+    var q = new URLSearchParams(), g = null;
+    try { g = JSON.parse(window.sessionStorage.getItem('curso_forma_' + window.__envioPago)); } catch (e) { /* sin almacenamiento */ }
+    q.set('forma', (g && g.forma) || 'total');
+    q.set('medio', (g && g.medio) || 'tarjeta');
+    if (new URLSearchParams(location.search).get('amb') === 'prueba') q.set('amb', 'prueba');
+    ponerBotones();
+    ofrecerReintento(q, '');
+  }
+  function esconderCalendario() {
+    bloque.querySelectorAll('[data-calendario]').forEach(function (a) { a.hidden = true; });
+  }
+  function ponerBotones() {
+    // Pegado al título: debajo de la foto, en el celular no se veía.
+    var botones = document.querySelector('[data-curso-pago]');
+    document.querySelector('[data-bajada]').insertAdjacentElement('afterend', botones);
+    botones.hidden = false;
+  }
+  function ofrecerReintento(q, email) {
+    var re = document.querySelector('[data-curso-reintentar]');
+    re.hidden = false;
+    re.onclick = function () {
+      re.hidden = true;
+      var tr = document.querySelector('[data-gc-transferencia]');
+      if (tr) tr.hidden = true;
+      pedirCobroCurso(q, email);
+    };
   }
   function linkDeMercadoPago(l) {
     try { return /^https:/.test(l) && /(^|\.)(mercadopago\.com(\.uy)?|mercadolibre\.com|mpago\.la)$/.test(new URL(l).hostname); }
@@ -503,11 +537,8 @@ figcaption{margin-bottom:1.1rem}
     var tilde = document.querySelector('.tilde');
     if (tilde) tilde.hidden = true;
     // Agendar la primera clase va después de pagar.
-    bloque.querySelectorAll('[data-calendario]').forEach(function (a) { a.hidden = true; });
-    // Pegado al título: debajo de la foto, en el celular no se veía.
-    var botones = document.querySelector('[data-curso-pago]');
-    document.querySelector('[data-bajada]').insertAdjacentElement('afterend', botones);
-    botones.hidden = false;
+    esconderCalendario();
+    ponerBotones();
   }
   function mostrarIrAPagar(link, monto) {
     var m = String(monto || '').replace(/\D/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -524,7 +555,6 @@ figcaption{margin-bottom:1.1rem}
     var m = ((q.get('forma') || '').match(/\$\s?[\d.]*\d/) || [''])[0];
     cursoFaltaPagar('No pudimos abrir el pago con tarjeta. Probá de nuevo, o transferí' + (m ? ' ' + m : '') + ' con los datos de abajo y mandanos el comprobante.');
     var tr = document.querySelector('[data-gc-transferencia]');
-    var re = document.querySelector('[data-curso-reintentar]');
     if (tr) {
       tr.hidden = false;
       bloque.insertBefore(tr, bloque.querySelector(':scope > .acciones'));
@@ -534,15 +564,10 @@ figcaption{margin-bottom:1.1rem}
         wa.setAttribute('data-producto', 'curso');
       }
     }
-    re.hidden = false;
-    re.onclick = function () {
-      re.hidden = true;
-      if (tr) tr.hidden = true;
-      pedirCobroCurso(q, email);
-    };
+    ofrecerReintento(q, email);
   }
   function pedirCobroCurso(q, email) {
-    var listo = false, tarjeta = cursoConTarjeta();
+    var listo = false, tarjeta = cursoConTarjeta(q);
     if (tarjeta) {
       cursoFaltaPagar('Estamos abriendo Mercado Pago. Tarda unos segundos: esperá sin cerrar esta página.');
       document.querySelector('[data-bajada]').setAttribute('role', 'status');
@@ -573,6 +598,8 @@ figcaption{margin-bottom:1.1rem}
         listo = true;
         clearTimeout(reloj);
         mostrarIrAPagar(d.link, d.monto);
+        // Si vuelve rechazado, se le pide el mismo cobro: total o por mes.
+        try { window.sessionStorage.setItem('curso_forma_' + window.__envioPago, JSON.stringify({ forma: q.get('forma') || '', medio: q.get('medio') || '' })); } catch (e) { /* sin almacenamiento, igual paga */ }
         // Queda en esta pestaña para quien vuelve atrás: el mismo link sirve.
         try { history.replaceState({ envioPago: window.__envioPago, linkPago: d.link }, '', location.href); } catch (e) { /* sin historial, igual paga */ }
         window.location.href = d.link;
