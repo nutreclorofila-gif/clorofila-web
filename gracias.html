@@ -422,7 +422,10 @@ figcaption{margin-bottom:1.1rem}
       var pedido = window.__gcPedido || {};
       // Quien vuelve de Mercado Pago no pide otro cobro solo: únicamente con el botón.
       var cobrar = forma === 'tarjeta' && !pago && pedido.envio;
-      var tr = forma && !pago && !cobrar && document.querySelector({ tarjeta: '[data-gc-tarjeta]', transferencia: '[data-gc-transferencia]', whatsapp: '[data-gc-whatsapp]' }[forma]);
+      // Volvió atrás o recargó, y el pago no figura: el mismo link, sin crear otro.
+      var guardado = forma === 'tarjeta' && !pago && !pedido.envio && history.state && history.state.linkPago;
+      if (!linkDeMercadoPago(guardado)) guardado = '';
+      var tr = forma && !pago && !cobrar && !guardado && document.querySelector({ tarjeta: '[data-gc-tarjeta]', transferencia: '[data-gc-transferencia]', whatsapp: '[data-gc-whatsapp]' }[forma]);
       if (tr) tr.hidden = false;
       // Con tapeo, pastas o curso vale el precio fijo de ofertas.json, no el
       // monto tipeado: quien escribió 260 no tiene que transferir 260 (4/12).
@@ -435,8 +438,15 @@ figcaption{margin-bottom:1.1rem}
         var man = document.querySelector('[data-gc-link-manual]');
         if (re) {
           re.hidden = false;
+          // Pegado al título, como en el curso: debajo de la foto no se veía.
+          var caja = document.createElement('div');
+          caja.className = 'gc-transferencia';
+          caja.setAttribute('data-gc-otra-vez', '');
+          caja.innerHTML = '<div class="acciones"></div>';
+          caja.firstChild.appendChild(re);
+          document.querySelector('[data-bajada]').insertAdjacentElement('afterend', caja);
           if (man) man.className = man.className.replace('btn-primario', 'btn-linea');
-          re.addEventListener('click', function () { re.hidden = true; pedirCobro(qs, pedido); });
+          re.addEventListener('click', function () { re.hidden = true; caja.hidden = true; pedirCobro(qs, pedido); });
         }
       }
       if (cobrar) pedirCobro(qs, pedido);
@@ -444,6 +454,13 @@ figcaption{margin-bottom:1.1rem}
          de Mercado Pago, el título dice que falta pagar y la bajada dice qué
          hacer ahora. La confirmación por mail va después de los datos. */
       if (forma && !pago) marcarFaltaPagar(forma, cobrar);
+      if (guardado) {
+        subirIrAPagar();
+        var irG = document.querySelector('[data-gc-ir]');
+        irG.href = guardado;
+        irG.hidden = false;
+        document.querySelector('[data-bajada]').textContent = 'Pagás' + (montoVisible() ? ' ' + montoVisible() : '') + ' en Mercado Pago con el botón de abajo.';
+      }
     }
   }
   /* Que nadie pague dos veces (24/12). A una clienta le entró el pago y la
@@ -646,7 +663,7 @@ figcaption{margin-bottom:1.1rem}
   function mostrarPagado() {
     pago = 'ok';
     window.__gcFaltaPagar = false;
-    document.querySelectorAll('[data-gc-yendo], [data-gc-tarjeta], [data-gc-transferencia], [data-gc-whatsapp], [data-gc-reintentar], [data-curso-pago]').forEach(function (b) { b.hidden = true; });
+    document.querySelectorAll('[data-gc-yendo], [data-gc-tarjeta], [data-gc-transferencia], [data-gc-whatsapp], [data-gc-reintentar], [data-gc-otra-vez], [data-curso-pago]').forEach(function (b) { b.hidden = true; });
     document.querySelectorAll('[data-para="curso"] [data-calendario]').forEach(function (a) { a.hidden = false; });
     if (cursoSinPagar) { cursoSinPagar = false; medirGA(); medirMeta(); }
     document.querySelectorAll('.gc-despues').forEach(function (n) { n.remove(); });
@@ -736,12 +753,18 @@ figcaption{margin-bottom:1.1rem}
     }
     window.__gcFaltaPagar = true;
   }
+  // «Ir a pagar» va pegado al título: debajo de la foto, en el celular no se veía.
+  function subirIrAPagar() {
+    var yendo = document.querySelector('[data-gc-yendo]');
+    if (!yendo) return;
+    document.querySelector('[data-bajada]').insertAdjacentElement('afterend', yendo);
+    yendo.hidden = false;
+  }
   function pedirCobro(qs, pedido) {
     var yendo = document.querySelector('[data-gc-yendo]');
     var respaldo = document.querySelector('[data-gc-tarjeta]');
     var listo = false;
-    if (yendo && respaldo && respaldo.parentNode) respaldo.parentNode.insertBefore(yendo, respaldo);
-    if (yendo) yendo.hidden = false;
+    subirIrAPagar();
     function sinCobro() {
       if (listo || pago === 'ok') return;
       listo = true;
@@ -779,6 +802,8 @@ figcaption{margin-bottom:1.1rem}
         ponerMonto(d.monto);
         if (window.__gcFaltaPagar) document.querySelector('[data-bajada]').textContent = 'Te llevamos a Mercado Pago para pagar ' + montoVisible() + '.';
       }
+      // Queda en esta pestaña para quien vuelve atrás: el mismo link sirve.
+      try { history.replaceState({ envioPago: window.__envioPago, linkPago: d.link }, '', location.href); } catch (e) { /* sin historial, igual paga */ }
       saltarAPagar(d.link);
     }).catch(function () { clearTimeout(reloj); sinCobro(); });
   }

@@ -29,3 +29,4 @@ La tanda anterior salió el 24/12 (PR 55).
 19. **Portada, próximas fechas:** cada tarjeta dice el mes, los dos horarios de un taller van en renglones separados, y el texto de arriba cuenta que hay clases a la noche y a la mañana. Antes empezaba por los talleres sin fecha.
 20. **Volver atrás desde Mercado Pago:** en el curso y en las gift cards, quien toca «atrás» encuentra la página de gracias con su botón para pagar. Antes a veces se la salteaba.
 21. **Curso, grupo de los sábados:** aclara que en marzo las clases son el 13 y el 20, porque el 27 es Semana de Turismo. Está en el curso, el programa, contacto y la página de gracias.
+22. **Gift card con tarjeta:** «Ir a pagar» y «Probar de nuevo con tarjeta» van arriba de la foto, a la vista en el celular. Quien vuelve atrás encuentra su mismo enlace de pago, con el monto cargado.
