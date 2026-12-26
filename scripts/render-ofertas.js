@@ -497,6 +497,13 @@ function horarioDe(f, porDefecto) {
 
 // Cuando hay dos fechas, se muestran como opciones para elegir, no como
 // una nota al pie: son dos productos a la venta, no un detalle.
+// La aclaración de fechas va pegada a los días que aclara, antes del formato.
+function detalleConFechas(g) {
+  if (!g.nota_fechas) return g.detalle;
+  return g.formato && g.detalle.endsWith(g.formato)
+    ? g.detalle.slice(0, -g.formato.length) + g.nota_fechas + ' ' + g.formato
+    : g.detalle + ' ' + g.nota_fechas;
+}
 // Con varias fechas cada una es su botón: dice «Comprar» si lleva a la entrada.
 function conComprar(html) {
   return html.replace(/(<li><a href="https:\/\/www\.tikzet\.com[\s\S]*?)<\/a><\/li>/g, '$1<b>Comprar</b></a></li>');
@@ -911,7 +918,7 @@ datos.curso.grupos_html = visibles.map(function (g, i) {
     '<p class="grupo-dia">' + escapar(g.nombre) + '</p>' +
     '<p class="grupo-hora">' + escapar(g.horario) + '</p>' +
     '<p class="grupo-inicio">' + escapar(inicioDeGrupo(g)) + '</p>' +
-    (g.detalle ? '<p class="grupo-detalle">' + escapar(g.detalle) + '</p>' : '') +
+    (g.detalle ? '<p class="grupo-detalle">' + escapar(detalleConFechas(g)) + '</p>' : '') +
     /* Cada grupo abierto reserva por su cuenta. Con un botón único para los
        dos, el mensaje llegaba diciendo "me interesa el grupo de Miércoles ·
        Jueves" y había que preguntar cuál era antes de poder confirmar nada. */
@@ -999,18 +1006,20 @@ datos.curso.horarios_chip_calc = intensivo ? '3 meses, o ' + (NUM[semanasIntensi
 // La frase de la boleta de /curso, sin la parte de lo incluido.
 // Leo lo dice así en el texto del curso 2027: «segundo y cuarto sábado de cada mes».
 const ritmoQuincenal = quincenal ? (quincenal.ritmo || 'cada quince días') : '';
+// El mes en que las fechas se corren (marzo de 2027, por Semana de Turismo).
+const notaQuincenal = quincenal && quincenal.nota_fechas ? ' ' + quincenal.nota_fechas : '';
 datos.curso.cursada_boleta = intensivo
   // «El curso dura tres meses» no vale para el intensivo: los tres meses van con cada grupo.
   ? [
       semanales.length ? (semanales.length > 1 ? 'Los grupos de ' : 'El grupo de ') + losDias(semanales) +
         (semanales.length > 1 ? ' tienen' : ' tiene') + ' 12 clases de 2 horas, una por semana, durante tres meses.' : '',
-      quincenal ? 'El de ' + losDias([quincenal]) + ' tiene ' + quincenal.clases + ' encuentros de ' + duracion(quincenal) + ', ' + ritmoQuincenal + '.' + (quincenal.formato ? ' ' + quincenal.formato : '') : '',
+      quincenal ? 'El de ' + losDias([quincenal]) + ' tiene ' + quincenal.clases + ' encuentros de ' + duracion(quincenal) + ', ' + ritmoQuincenal + '.' + notaQuincenal + (quincenal.formato ? ' ' + quincenal.formato : '') : '',
       frasesIntensivo
     ].filter(Boolean).join(' ')
   : quincenal && semanales.length
   ? 'El curso dura tres meses. ' + (semanales.length > 1 ? 'Los grupos de ' : 'El grupo de ') + losDias(semanales) +
     (semanales.length > 1 ? ' tienen' : ' tiene') + ' 12 clases de 2 horas, una por semana. ' +
-    'El de ' + losDias([quincenal]) + ' tiene ' + quincenal.clases + ' encuentros de ' + duracion(quincenal) + ', ' + ritmoQuincenal + '.' + (quincenal.formato ? ' ' + quincenal.formato : '')
+    'El de ' + losDias([quincenal]) + ' tiene ' + quincenal.clases + ' encuentros de ' + duracion(quincenal) + ', ' + ritmoQuincenal + '.' + notaQuincenal + (quincenal.formato ? ' ' + quincenal.formato : '')
   : quincenal
   ? 'Son tres meses: ' + quincenal.clases + ' encuentros de ' + duracion(quincenal) + ', ' + ritmoQuincenal + ', ' +
     losDias([quincenal]) + '.'
@@ -1020,7 +1029,7 @@ datos.curso.cursada_programa = intensivo
   ? [
       semanales.length ? (semanales.length > 1 ? 'Los grupos de ' : 'El grupo de ') + losDias(semanales) +
         (semanales.length > 1 ? ' tienen' : ' tiene') + ' una clase por semana, 12 en total.' : '',
-      quincenal ? 'El de ' + losDias([quincenal]) + ' tiene ' + quincenal.clases + ' encuentros más largos, ' + ritmoQuincenal + '.' : '',
+      quincenal ? 'El de ' + losDias([quincenal]) + ' tiene ' + quincenal.clases + ' encuentros más largos, ' + ritmoQuincenal + '.' + notaQuincenal : '',
       frasesIntensivo,
       'Cada clase se apoya en la anterior.'
     ].filter(Boolean).join(' ')
@@ -1032,7 +1041,7 @@ datos.curso.cursada_programa = intensivo
       ? 'El grupo de los ' + semanales[0].nombre.toLowerCase() + ' tiene una clase por semana, 12 en total. '
       : '') +
     (semanales.length ? 'El de los ' : 'El grupo de los ') + quincenal.nombre.toLowerCase() + ' tiene ' +
-    quincenal.clases + ' encuentros más largos, ' + ritmoQuincenal + '. Cada mes se apoya en el anterior.'
+    quincenal.clases + ' encuentros más largos, ' + ritmoQuincenal + '.' + notaQuincenal + ' Cada mes se apoya en el anterior.'
   : 'Los grupos —' + datos.curso.grupos.map(function (g) { return g.nombre.toLowerCase(); }).join(' y ') +
     '— cursan cada uno 12 clases, una por semana, y cada mes se apoya en el anterior.';
 
@@ -2011,13 +2020,14 @@ for (const archivo of archivos) {
             inst.courseSchedule = {
               '@type': 'Schedule',
               // El segundo y el cuarto sábado caen siempre a 14 días entre sí
-              // en la edición de marzo 2027 (13 y 27/3, 10 y 24/4, 8 y 22/5).
+              // en la edición de marzo 2027, salvo el 27/3 (sin_clase_iso), que pasa al 20.
               repeatFrequency: g.frecuencia === 'quincenal' ? 'P2W' : 'P1W',
               repeatCount: g.clases || 12,
               startDate: g.inicio_iso,
               scheduleTimezone: 'America/Montevideo'
             };
             if (dia) inst.courseSchedule.byDay = 'https://schema.org/' + dia;
+            if (g.sin_clase_iso) inst.courseSchedule.exceptDate = g.sin_clase_iso;
             /* El intensivo: tres días por semana, con fecha de cierre declarada
                (fin_iso). Ahí sí va endDate y no repeatCount, que contaría semanas. */
             if (!dia && variosDias.length > 1) {
