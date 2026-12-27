@@ -2,4 +2,8 @@
 
 Rama `claude/web-acumulado`. La tanda anterior salió el 26/12/2026 (PR 56).
 
-Todavía no hay cambios acumulados.
+**Página de empresas (`/team-building`), 27/12:**
+
+1. «Incluye» suma el recetario.
+2. «Cómo se coordina»: la fecha se reserva con una seña del 20 % del total, igual que en la página de grupos.
+3. Dos preguntas nuevas: «¿Se llevan las recetas?» y «¿Cómo se reserva y qué pasa si cancelamos?».
