@@ -11,3 +11,7 @@ Rama `claude/web-acumulado`. La tanda anterior salió el 26/12/2026 (PR 56).
 **Gift card (`/gift-card`), 29/12:**
 
 4. La lista de precios empieza por «Cena y Taller de Tapeo para dos», $5.200. Los precios y los nombres no cambian.
+
+**Los años de Leonardo, 29/12:**
+
+5. En siete páginas dice 25 años cocinando y 13 enseñando. El 1 de enero pasa solo a 26 y 14, sin publicar, si esta tanda salió antes. Las descripciones que lee Google cambian con la primera publicación del año.

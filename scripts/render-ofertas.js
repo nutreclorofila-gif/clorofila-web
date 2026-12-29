@@ -59,6 +59,8 @@ const hoy = (function () {
   return new Date(mvd.getUTCFullYear(), mvd.getUTCMonth(), mvd.getUTCDate());
 })();
 
+function aniosDesde(anio) { return hoy.getFullYear() - Number(anio); }
+
 function esPasado(iso) {
   if (!iso) return false;
   const d = new Date(iso + 'T00:00:00-03:00');
@@ -1702,6 +1704,12 @@ if (Array.isArray(datos.tapeo.menu) && datos.tapeo.menu.length) {
   });
 }
 
+/* ---- Los años de Leonardo ----
+   «25 años cocinando, 13 enseñando» estaba escrito a mano en ocho archivos y
+   cada 1 de enero quedaba viejo. Ahora sale del año de inicio (29/12). */
+datos.estudio.cocina_anios = aniosDesde(datos.estudio.cocina_desde);
+datos.estudio.ensena_anios = aniosDesde(datos.estudio.ensena_desde);
+
 /* ---- Gift card (/gift-card) ----
    Los valores son los mismos precios de cada propuesta: no se cargan aparte,
    así una suba en el tapeo no deja la gift card con el precio viejo. Si una
@@ -1817,6 +1825,8 @@ if (!VALORES) {
       if (siguiente > hoy) dias.add(isoDe(siguiente));
     }
   })(crudo);
+  // El 1 de enero suman uno los años de Leonardo.
+  dias.add((hoy.getFullYear() + 1) + '-01-01');
   if (dias.size) {
     try {
       const base = valoresDel(isoDe(hoy));
@@ -1919,6 +1929,18 @@ for (const archivo of archivos) {
         usadas.add('s ' + ruta_);
       });
       return 'data-set="' + pares + '" ' + escritos.join(' ') + limpio;
+    }
+  );
+
+  /* Los años de Leonardo en las descripciones y en los datos para Google: ahí
+     no entra una marca, así que se corrigen por la frase. Los lee un robot, y
+     se ponen al día con la primera publicación del año. */
+  salida = salida.replace(
+    /<meta\b[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/g,
+    function (bloque) {
+      return bloque
+        .replace(/\b\d+(?= años (?:cocinando|de (?:experiencia|oficio|cocina)\b))/g, String(datos.estudio.cocina_anios))
+        .replace(/\b\d+(?= (?:años )?enseñando)/g, String(datos.estudio.ensena_anios));
     }
   );
 

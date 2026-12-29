@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-// "25 años cocinando, 13 enseñando" está escrito a mano en once lugares de
-// seis páginas, y el 1 de enero los tres números quedan viejos de golpe sin
-// que nadie toque nada. Ya nos pasó con las reseñas de Google: el número
-// escrito a mano se queda atrás y no hay forma de darse cuenta mirando.
+// "25 años cocinando, 13 enseñando" sale del año de inicio desde el 29/12/2026
+// (render-ofertas.js), y el 1 de enero suma uno solo. Esto es la red por si
+// alguien vuelve a escribir el número a mano: se queda atrás y no hay forma de
+// darse cuenta mirando. Ya nos pasó con las reseñas de Google.
 //
 // Este chequeo compara lo que dicen las páginas contra los años de inicio
 // que están en data/ofertas.json (bloque "estudio"), y corta el build si
@@ -20,7 +20,10 @@ if (!e) {
   process.exit(1);
 }
 
-const anioActual = new Date().getFullYear();
+// Con OFERTAS_HOY=AAAA-MM-DD se prueba otra fecha, igual que en render-ofertas.js.
+// Sin eso, el año es el de Montevideo.
+const anioActual = Number((process.env.OFERTAS_HOY ||
+  new Date(Date.now() - 3 * 3600000).toISOString()).slice(0, 4));
 const esperado = {
   ensena: anioActual - e.ensena_desde,
   cocina: anioActual - e.cocina_desde,
@@ -36,12 +39,15 @@ const patrones = [
   [/(\d+)\s+años?\s+enseñando/g, 'ensena'],
   [/(\d+)\s+enseñando/g, 'ensena'],
   [/(\d+)\s+años?\s+cocinando/g, 'cocina'],
-  [/(\d+)\s+años?\s+de\s+experiencia/g, 'cocina'],
+  [/(\d+)\s+años?\s+de\s+(?:experiencia|oficio|cocina)\b/g, 'cocina'],
+  [/\bcocina\s+hace\s+(\d+)/gi, 'cocina'],
+  [/\benseña\s+hace\s+(\d+)/gi, 'ensena'],
 ];
 
 const fallas = [];
 for (const archivo of archivos) {
-  const texto = fs.readFileSync(path.join(raiz, archivo), 'utf8');
+  // Las marcas <!--o:…--> parten la frase: se sacan antes de buscar.
+  const texto = fs.readFileSync(path.join(raiz, archivo), 'utf8').replace(/<!--\/?o\b[^>]*-->/g, '');
   for (const [re, cual] of patrones) {
     re.lastIndex = 0;
     let m;
@@ -71,7 +77,8 @@ if (fallas.length) {
   console.error(
     'Números de antigüedad que quedaron viejos (cambian solos al pasar el año):\n  ' +
       fallas.join('\n  ') +
-      '\n\n  Corregilos en esas líneas. Los años de inicio están en data/ofertas.json → "estudio".'
+      '\n\n  Corré: npm run ofertas. Si sigue, esa línea tiene el número escrito a mano:\n' +
+      '  va con <!--o:estudio.cocina_anios--> o <!--o:estudio.ensena_anios-->.'
   );
   process.exit(1);
 }

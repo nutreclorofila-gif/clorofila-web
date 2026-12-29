@@ -298,7 +298,7 @@
     "resenas": 54
   },
   "estudio": {
-    "_leeme": "Los años que el sitio dice de Clorofila y de Leonardo. No se escriben en años sino en el año de inicio, para que npm test avise cuando cambia el año y el texto de las páginas quede viejo. Ver scripts/check-antiguedad.js.",
+    "_leeme": "Los años que el sitio dice de Clorofila y de Leonardo. Se carga el año de inicio y la cuenta sale sola: render-ofertas.js escribe los años en las páginas y el 1 de enero suman uno sin publicar. scripts/check-antiguedad.js controla que ninguna página los tenga escritos a mano con otro número.",
     "fundacion": 2013,
     "ensena_desde": 2013,
     "cocina_desde": 2001,
