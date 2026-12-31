@@ -8,9 +8,9 @@ Rama `claude/web-acumulado`. La tanda anterior salió el 26/12/2026 (PR 56).
 2. «Cómo se coordina»: la fecha se reserva con una seña del 20 % del total, igual que en la página de grupos.
 3. Dos preguntas nuevas: «¿Se llevan las recetas?» y «¿Cómo se reserva y qué pasa si cancelamos?».
 
-**Gift card (`/gift-card`), 29/12:**
+**Gift card (`/gift-card`), 31/12:**
 
-4. La lista de precios empieza por «Cena y Taller de Tapeo para dos», $5.200. Los precios y los nombres no cambian.
+4. La lista de precios ya no muestra «Cena y Taller de Tapeo para dos», $5.200: se elige en el formulario, antes de pagar. Leo, 31/12: «queda como medio caro».
 
 **Los años de Leonardo, 29/12:**
 
