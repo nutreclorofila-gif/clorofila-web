@@ -15,3 +15,7 @@ Rama `claude/web-acumulado`. La tanda anterior salió el 26/12/2026 (PR 56).
 **Los años de Leonardo, 29/12:**
 
 5. En siete páginas dice 25 años cocinando y 13 enseñando. El 1 de enero pasa solo a 26 y 14, sin publicar, si esta tanda salió antes. Las descripciones que lee Google cambian con la primera publicación del año.
+
+**Curso (`/curso`), 31/12:**
+
+6. Los grupos de los miércoles y los jueves avisan que el 24 y el 25 de marzo no hay clase, porque es Semana de Turismo. Ya lo decía el de los sábados. También lo leen Google y ChatGPT.
